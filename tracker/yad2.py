@@ -129,6 +129,9 @@ def main(path):
     state["meta"]["last_run"] = ts
     R.save_json(R.STATE, state)
     R.export_dashboard(state, cfg)
+    if status == 0:
+        from . import alerts
+        alerts.emit(alerts.listing_alerts(state, cfg, new_events), log)
     return status
 
 

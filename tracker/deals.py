@@ -76,12 +76,14 @@ def main(path):
     else:
         baseline = not state["deals"] or bool(got.get("backfill"))   # history, not "newly reported"
         added = 0
+        fresh = []
         for r in got.get("rows") or []:
             d = parse_row(r)
             if d["key"] in state["deals"]:
                 continue
             d.update(first_seen=ts, baseline=baseline)
             state["deals"][d["key"]] = d
+            fresh.append(d)
             added += 1
         state["runs"].append({"ts": ts, "ok": True, "new": 0 if baseline else added, "total_reported": got.get("total")})
         log(f"[deals] {added} deals {'saved as the starting point' if baseline else 'newly reported'}, "
@@ -95,6 +97,9 @@ def main(path):
                        "source_url": "https://www.nadlan.gov.il/?view=neighborhood&id=65210428&page=deals",
                        "runs": state["runs"][-30:], "deals": deals}, compact=True)
     R.save_json(KNOWN, {"keys": [d["key"] for d in deals[:300]]}, compact=True)
+    if status == 0:
+        from . import alerts
+        alerts.emit(alerts.deal_alerts(fresh, R.load_json(R.CONFIG, {})), log)
     return status
 
 

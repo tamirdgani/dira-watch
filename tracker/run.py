@@ -313,6 +313,7 @@ def main():
     state = load_json(STATE, {"listings": {}, "events": [], "meta": {"runs": []}})
     ts = now_iso()
     run = {"ts": ts, "sources": {}}
+    this_run_events = []
     pruned = prune_out_of_area(state, cfg)
     if pruned:
         log(f"area: {pruned} tracked listings are outside the configured area now - removed from tracking")
@@ -353,6 +354,7 @@ def main():
         except Exception as e:
             log(f"[{name}] details FAILED: {e}")
         new_events = state["events"][n_events:]
+        this_run_events += new_events
         run["sources"][name] = {"ok": True, "healthy": healthy, "fetched": len(items), "total_reported": total,
                                 "in_area": len(area_items), "events": len(new_events),
                                 "pages": [r["slug"] for r in read]}
@@ -366,6 +368,8 @@ def main():
     state["meta"]["last_run"] = ts
     save_json(STATE, state)
     export_dashboard(state, cfg)
+    from . import alerts
+    alerts.emit(alerts.listing_alerts(state, cfg, this_run_events), log)
     return 0 if any_ok else 1
 
 

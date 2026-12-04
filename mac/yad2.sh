@@ -12,12 +12,15 @@ STATE_FILE="logs/.last-state-yad2"
 exec > >(tee -a "$LOG") 2>&1
 echo "=== yad2 $(date '+%Y-%m-%d %H:%M:%S') ==="
 
+notify_alert() { local t=${2//\"/\'} s=${1//\"/\'}
+  /usr/bin/osascript -e "display notification \"$t\" with title \"מעקב דירות\" subtitle \"$s\" sound name \"Glass\"" || true; }
 notify() { local t=${2//\"/\'} s=${1//\"/\'}
   /usr/bin/osascript -e "display notification \"$t\" with title \"מעקב דירות · יד2\" subtitle \"$s\" sound name \"Funk\"" || true; }
 
 git pull -q --rebase --autostash || echo "git pull failed (continuing with local copy)"
 out=$(/usr/bin/python3 -m tracker.yad2 "$IN" 2>&1); status=$?
 echo "$out"
+echo "$out" | grep "^ALERT" | while IFS=$'\t' read -r _ sub msg; do notify_alert "$sub" "$msg"; done
 cp "$IN" logs/yad2-last.json 2>/dev/null
 
 problem=""
