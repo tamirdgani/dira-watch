@@ -40,7 +40,7 @@
   }
 
   const slim = (it) => ({
-    t: it.token, pr: it.price ?? null,
+    t: it.token, pr: it.price || null,
     r: it.additionalDetails?.roomsCount ?? null, m: it.additionalDetails?.squareMeter ?? null,
     f: it.address?.house?.floor ?? null, st: it.address?.street?.text || '', h: it.address?.house?.number ?? '',
     n: it.address?.neighborhood?.text || '', la: it.address?.coords?.lat ?? null, lo: it.address?.coords?.lon ?? null,
@@ -51,8 +51,9 @@
   const fresh = [], prices = {};
   for (const [t, it] of items) {
     if (t in known.active) {
-      if (it.price != null && it.price !== known.active[t]) prices[t] = it.price;
-    } else if (it.price == null || it.price <= MAX_PRICE) {
+      const pr = it.price || null;                       // Yad2 sends 0 for "no price"
+      if (pr !== (known.active[t] || null)) prices[t] = pr;
+    } else if (!it.price || it.price <= MAX_PRICE) {
       fresh.push(slim(it));
     }
   }
