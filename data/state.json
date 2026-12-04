@@ -31,7 +31,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:AzbLFgTSf7q"
   },
   "madlan:kgfBVF4sxoQ": {
    "address": "ישראל גלילי 18, חולון",
@@ -64,7 +65,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:kgfBVF4sxoQ"
   },
   "madlan:V172ORZQDI4": {
    "address": "הגאולים 52, חולון",
@@ -97,7 +99,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:V172ORZQDI4"
   },
   "madlan:alJcqbjbUYd": {
    "address": "אילונה פהר 5, חולון",
@@ -136,7 +139,8 @@
      "event": "priceDrop"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:alJcqbjbUYd"
   },
   "madlan:jwUe9MKavqt": {
    "address": "גולדה מאיר 27, חולון",
@@ -169,7 +173,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:jwUe9MKavqt"
   },
   "madlan:vfdOrsoW6vO": {
    "address": "פנחס לבון 24, חולון",
@@ -202,7 +207,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:vfdOrsoW6vO"
   },
   "madlan:63htx15J7ND": {
    "address": "ההדס 8, חולון",
@@ -235,7 +241,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:63htx15J7ND"
   },
   "madlan:uH155F9IrCM": {
    "address": "אהוד מנור 6, חולון",
@@ -268,7 +275,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:uH155F9IrCM"
   },
   "madlan:qdBHneIh1ms": {
    "address": "יגאל ידין 12, חולון",
@@ -307,7 +315,8 @@
      "event": "priceDrop"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:qdBHneIh1ms"
   },
   "madlan:Pf2pW1fmpPI": {
    "address": "גולדה מאיר 27, חולון",
@@ -340,7 +349,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:Pf2pW1fmpPI"
   },
   "madlan:vMNDKDRBLlX": {
    "address": "נעמי שמר 4, חולון",
@@ -373,7 +383,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:vMNDKDRBLlX"
   },
   "madlan:TWPEGGRLbVF": {
    "address": "פנחס אילון 6, חולון",
@@ -406,7 +417,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:TWPEGGRLbVF"
   },
   "madlan:bQxLscKZjpl": {
    "address": "גולדה מאיר 12, חולון",
@@ -439,7 +451,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:bQxLscKZjpl"
   },
   "madlan:CJJ5BRM7hJj": {
    "address": "גולדה מאיר 15, חולון",
@@ -472,7 +485,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:CJJ5BRM7hJj"
   },
   "madlan:OVZIYSJ4uf5": {
    "address": "יגאל ידין 25, חולון",
@@ -505,7 +519,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:OVZIYSJ4uf5"
   },
   "madlan:gnXQc3IxVVX": {
    "address": "גולדה מאיר 36, חולון",
@@ -544,7 +559,8 @@
      "event": "priceDrop"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:gnXQc3IxVVX"
   },
   "madlan:vjbFC9N5OGv": {
    "address": "שושנה דמארי 2, חולון",
@@ -577,7 +593,8 @@
      "event": "new"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:vjbFC9N5OGv"
   },
   "yad2:hcj0itqa": {
    "address": "גאולים, חולון",
@@ -616,7 +633,8 @@
     "secure_room": true,
     "renovated": true,
     "ts": "2026-12-04T11:24:15Z"
-   }
+   },
+   "group": "yad2:hcj0itqa"
   },
   "yad2:mlmqmbzv": {
    "address": "שושנה דמארי, חולון",
@@ -648,7 +666,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:mlmqmbzv"
   },
   "yad2:oi7f6axh": {
    "address": "גולדה מאיר, חולון",
@@ -692,7 +711,8 @@
     "חניה",
     "ממ\"ד",
     "בהזדמנות"
-   ]
+   ],
+   "group": "yad2:oi7f6axh"
   },
   "yad2:cmkem7yk": {
    "address": "החרצית 20, חולון",
@@ -736,7 +756,8 @@
     "3 כיווני אוויר",
     "חניה",
     "ממ\"ד"
-   ]
+   ],
+   "group": "yad2:cmkem7yk"
   },
   "yad2:rg6so6gq": {
    "address": "גאולים 35, חולון",
@@ -779,7 +800,8 @@
    "tags": [
     "3 כיווני אוויר",
     "בהזדמנות"
-   ]
+   ],
+   "group": "yad2:rg6so6gq"
   },
   "yad2:buvwknyd": {
    "address": "הדס, חולון",
@@ -822,7 +844,8 @@
    "tags": [
     "חניה",
     "ממ\"ד"
-   ]
+   ],
+   "group": "madlan:63htx15J7ND"
   },
   "yad2:k1up4ghv": {
    "address": "גאולים 35, חולון",
@@ -854,7 +877,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:k1up4ghv"
   },
   "yad2:rgr287ay": {
    "address": "יעקב פיכמן 5, חולון",
@@ -893,7 +917,8 @@
     "secure_room": true,
     "renovated": null,
     "ts": "2026-12-04T11:24:15Z"
-   }
+   },
+   "group": "yad2:rgr287ay"
   },
   "yad2:qsmuuv5o": {
    "address": "אמיר דרורי 2, חולון",
@@ -932,7 +957,8 @@
     "secure_room": true,
     "renovated": true,
     "ts": "2026-12-04T11:27:04Z"
-   }
+   },
+   "group": "yad2:qsmuuv5o"
   },
   "yad2:updr1r3t": {
    "address": "היינץ כהן 6, חולון",
@@ -964,7 +990,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:updr1r3t"
   },
   "yad2:1pgfe65d": {
    "address": "ישראל גלילי 18, חולון",
@@ -996,7 +1023,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:1pgfe65d"
   },
   "yad2:7uekgdbq": {
    "address": "אילונה פהר 14, חולון",
@@ -1035,7 +1063,8 @@
     "secure_room": true,
     "renovated": true,
     "ts": "2026-12-04T11:27:04Z"
-   }
+   },
+   "group": "yad2:7uekgdbq"
   },
   "yad2:gf2ciqxt": {
    "address": "היינץ כהן 6, חולון",
@@ -1074,7 +1103,8 @@
     "secure_room": true,
     "renovated": null,
     "ts": "2026-12-04T11:27:04Z"
-   }
+   },
+   "group": "yad2:gf2ciqxt"
   },
   "yad2:j3ocu9gc": {
    "address": "דגניה 9, חולון",
@@ -1106,7 +1136,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:j3ocu9gc"
   },
   "yad2:xubv74tw": {
    "address": "יעקב פיכמן 5, חולון",
@@ -1145,7 +1176,8 @@
     "secure_room": true,
     "renovated": true,
     "ts": "2026-12-04T11:27:04Z"
-   }
+   },
+   "group": "yad2:xubv74tw"
   },
   "yad2:tvdgn25b": {
    "address": "נורית, חולון",
@@ -1177,7 +1209,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:tvdgn25b"
   },
   "yad2:mt1bses1": {
    "address": "אהוד מנור, חולון",
@@ -1216,7 +1249,8 @@
     "secure_room": true,
     "renovated": true,
     "ts": "2026-12-04T11:27:04Z"
-   }
+   },
+   "group": "yad2:mt1bses1"
   },
   "yad2:cfh74cyi": {
    "address": "חולון",
@@ -1255,7 +1289,8 @@
     "secure_room": true,
     "renovated": true,
     "ts": "2026-12-04T11:27:04Z"
-   }
+   },
+   "group": "yad2:cfh74cyi"
   },
   "yad2:3jobh2qk": {
    "address": "חולון",
@@ -1287,7 +1322,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:3jobh2qk"
   },
   "yad2:9tjq1qp1": {
    "address": "יגאל ידין 12, חולון",
@@ -1319,7 +1355,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:qdBHneIh1ms"
   },
   "yad2:fy3t4s8i": {
    "address": "אהוד מנור, חולון",
@@ -1351,7 +1388,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:fy3t4s8i"
   },
   "yad2:57coftf9": {
    "address": "חולון",
@@ -1383,7 +1421,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:57coftf9"
   },
   "yad2:cexa3hlb": {
    "address": "הדס, חולון",
@@ -1415,7 +1454,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:cexa3hlb"
   },
   "yad2:53sjm3ph": {
    "address": "עוזי חיטמן, חולון",
@@ -1447,7 +1487,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:53sjm3ph"
   },
   "yad2:ybfetsnd": {
    "address": "חולון",
@@ -1479,7 +1520,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:ybfetsnd"
   },
   "yad2:m9ixjbv4": {
    "address": "מנחם בגין, חולון",
@@ -1511,7 +1553,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:m9ixjbv4"
   },
   "yad2:2bu4zsun": {
    "address": "חולון",
@@ -1543,7 +1586,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:2bu4zsun"
   },
   "yad2:js3w4fpu": {
    "address": "חולון",
@@ -1575,7 +1619,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:bQxLscKZjpl"
   },
   "yad2:llfy6icd": {
    "address": "יעקב פיכמן, חולון",
@@ -1607,7 +1652,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:llfy6icd"
   },
   "yad2:iw8oqpio": {
    "address": "חולון",
@@ -1639,7 +1685,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "madlan:bQxLscKZjpl"
   },
   "yad2:fhgwfpru": {
    "address": "גאולים, חולון",
@@ -1671,7 +1718,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:fhgwfpru"
   },
   "yad2:qpg4oajv": {
    "address": "עוזי חיטמן, חולון",
@@ -1703,7 +1751,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:53sjm3ph"
   },
   "yad2:7z8yjmag": {
    "address": "יעקב פיכמן, חולון",
@@ -1735,7 +1784,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:7z8yjmag"
   },
   "yad2:x8fgs81t": {
    "address": "נעמי שמר, חולון",
@@ -1767,7 +1817,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:x8fgs81t"
   },
   "yad2:tdgamde7": {
    "address": "דוד אלעזר, חולון",
@@ -1799,7 +1850,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:tdgamde7"
   },
   "yad2:4sgue8eq": {
    "address": "יעקב פיכמן, חולון",
@@ -1831,7 +1883,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:4sgue8eq"
   },
   "yad2:d5bvwzyo": {
    "address": "חולון",
@@ -1863,7 +1916,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:d5bvwzyo"
   },
   "yad2:gcy0zbho": {
    "address": "חולון",
@@ -1895,7 +1949,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:gcy0zbho"
   },
   "yad2:ijcvm7kr": {
    "address": "חולון",
@@ -1927,7 +1982,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:ijcvm7kr"
   },
   "yad2:lvnkzjzv": {
    "address": "פנחס אילון, חולון",
@@ -1959,7 +2015,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:lvnkzjzv"
   },
   "yad2:g9vavd2y": {
    "address": "הדס, חולון",
@@ -1991,7 +2048,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:g9vavd2y"
   },
   "yad2:x8aamejz": {
    "address": "נחמיה תמרי, חולון",
@@ -2023,7 +2081,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:x8aamejz"
   },
   "yad2:jyyfx6bt": {
    "address": "יגאל ידין, חולון",
@@ -2055,7 +2114,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:jyyfx6bt"
   },
   "yad2:1brhgy1r": {
    "address": "אהוד מנור, חולון",
@@ -2087,7 +2147,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:1brhgy1r"
   },
   "yad2:6atwe1wh": {
    "address": "ראובן ברקת 23, חולון",
@@ -2119,7 +2180,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:6atwe1wh"
   },
   "yad2:p5fhsw9t": {
    "address": "חולון",
@@ -2151,7 +2213,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:p5fhsw9t"
   },
   "yad2:ve397c92": {
    "address": "הדס, חולון",
@@ -2183,7 +2246,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:ve397c92"
   },
   "yad2:3o5gjgqp": {
    "address": "יעקב פיכמן, חולון",
@@ -2215,7 +2279,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:3o5gjgqp"
   },
   "yad2:0gntpm04": {
    "address": "חולון",
@@ -2247,7 +2312,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:0gntpm04"
   },
   "yad2:408ek4h8": {
    "address": "הדס, חולון",
@@ -2279,7 +2345,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:408ek4h8"
   },
   "yad2:uzf0uklm": {
    "address": "הדס, חולון",
@@ -2311,7 +2378,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:uzf0uklm"
   },
   "yad2:gxyt1mky": {
    "address": "אילונה פהר 13, חולון",
@@ -2343,7 +2411,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:gxyt1mky"
   },
   "yad2:jeasqu46": {
    "address": "יעקב פיכמן, חולון",
@@ -2375,7 +2444,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:jeasqu46"
   },
   "yad2:j85juwvi": {
    "address": "עוזי חיטמן 3, חולון",
@@ -2407,7 +2477,8 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "group": "yad2:j85juwvi"
   }
  },
  "events": [
