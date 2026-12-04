@@ -72,7 +72,7 @@ def main(path):
         state["runs"].append({"ts": ts, "ok": False, "error": got.get("reason")})
         status = 1
     else:
-        baseline = not state["deals"]
+        baseline = not state["deals"] or bool(got.get("backfill"))   # history, not "newly reported"
         added = 0
         for r in got.get("rows") or []:
             d = parse_row(r)

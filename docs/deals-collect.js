@@ -3,7 +3,11 @@
 // Read-only. It reads the table the page shows and pages with the page's own "next" button. If the table does
 // not load (for example the site asks for a human check), it stops and reports it; it never tries to pass one.
 (async () => {
-  const PAGES = 3;                                   // 10 deals a page, newest deal date first
+  // 10 deals a page, newest deal date first. Daily: 3 pages. A one-time backfill sets window.__ddUntil
+  // ('YYYY-MM-DD') and pages on until the deals are older than that (at most 80 pages).
+  const UNTIL = window.__ddUntil || null;
+  const PAGES = UNTIL ? 80 : 3;
+  const iso = (d) => { const [dd, mm, yy] = (d || '').split('/'); return yy ? `${yy}-${mm}-${dd}` : ''; };
   const KNOWN = 'https://tamirdgani.github.io/dira-watch/deals-known.json';
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
@@ -43,6 +47,7 @@
       seen.add(key);
       fresh.push(JSON.stringify([c[1], c[2], c[3], price, c[5], c[6], c[7], c[8], c[9] || '', /לא סטנדרטי/.test(c[4]) ? 1 : 0]));
     }
+    if (UNTIL && rows.every((c) => iso(c[3]) && iso(c[3]) < UNTIL)) break;
     if (p < PAGES) {
       const next = [...document.querySelectorAll('button, a')].find((b) => clean(b.innerText) === 'הבא');
       if (!next || next.disabled) break;
@@ -50,5 +55,5 @@
       await sleep(1500 + Math.random() * 1500);
     }
   }
-  return { ok: true, v: 1, at: new Date().toISOString(), total, pages, knownOk, rows: fresh };
+  return { ok: true, v: 1, at: new Date().toISOString(), total, pages, knownOk, backfill: !!UNTIL, rows: fresh };
 })();
