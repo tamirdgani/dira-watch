@@ -447,7 +447,8 @@ const SRC={madlan:'מדלן',yad2:'יד2'};
 const srcTag=l=>' '+(l.sources||[l.source]).map(x=>`<span class="src src-${esc(x)}" title="${(l.sources||[]).length>1?'הדירה מפורסמת באתרים: '+l.sources.map(y=>SRC[y]).join(' ו'):''}">${SRC[x]||esc(x)}</span>`).join('');
 const ROOM_SPLITS={'':l=>true,'4':l=>l.rooms<5,'5':l=>l.rooms>=5};
 /* ================================================================== marks: favourite, hidden, note
-   Kept in this browser only (localStorage). Saved per ad id, so a mark follows the apartment on every site. */
+   Kept in localStorage and, when sync is set up, shared through Supabase (see "sync" below).
+   Saved per ad id, so a mark follows the apartment on every site. */
 const MARKS_KEY=DEMO?'dw-marks-demo':'dw-marks';   // the demo never touches the real marks
 let MARKS=(()=>{try{return JSON.parse(localStorage.getItem(MARKS_KEY))||{}}catch(e){return {}}})();
 for(const k of ['fav','hidden','notes'])MARKS[k]??={};
@@ -458,7 +459,84 @@ const isHidden=l=>!!l&&mids(l).some(i=>MARKS.hidden[i]);
 const noteOf=l=>(l&&mids(l).map(i=>MARKS.notes[i]).find(Boolean))||'';
 const hideTime=l=>Math.max(0,...mids(l).map(i=>+MARKS.hidden[i]||0));
 const favTime=l=>Math.max(0,...mids(l).map(i=>+MARKS.fav[i]||0));
-function setMark(kind,l,val){for(const i of mids(l)){if(val)MARKS[kind][i]=kind==='notes'?val:Date.now();else delete MARKS[kind][i]}saveMarks()}
+function setMark(kind,l,val){for(const i of mids(l)){if(val)MARKS[kind][i]=kind==='notes'?val:Date.now();else delete MARKS[kind][i];syncQueue(kind,i)}saveMarks();syncSoon()}
+/* ================================================================== sync: the same marks on every device
+   Marks are also kept in Supabase, one row per (kind, ad). A device joins with the household link
+   (?join=<code>); the code goes in a header and is the only key to the rows. Local changes wait in a
+   queue (kept in localStorage, so nothing is lost offline) until they reach the server; the server's
+   newer rows are pulled on load, when the page comes back to the front, and every 30 seconds. */
+const SYNC_URL='', SYNC_KEY='';   // Supabase project URL and its public (anon / publishable) key
+const SYNC_LS='dw-sync';
+const SY=Object.assign({code:null,since:null,joined:false,pending:{},at:null,err:''},
+  (()=>{try{return DEMO?null:JSON.parse(localStorage.getItem(SYNC_LS))}catch(e){return null}})()||{});
+const saveSync=()=>{if(!DEMO)try{localStorage.setItem(SYNC_LS,JSON.stringify(SY))}catch(e){}};
+(()=>{const q=new URLSearchParams(location.search),c=q.get('join');if(!c||DEMO)return;
+  if(/^[A-Za-z0-9]{24,64}$/.test(c)&&c!==SY.code)Object.assign(SY,{code:c,since:null,joined:false,err:''});
+  q.delete('join');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);saveSync()})();
+const syncOn=()=>!!(SYNC_URL&&SYNC_KEY&&SY.code&&!DEMO);
+function syncQueue(kind,id){if(DEMO||!SY.code)return;const v=MARKS[kind][id];SY.pending[kind+'|'+id]=v==null?null:String(v);saveSync()}
+async function sb(path,opt={}){
+  const h={apikey:SYNC_KEY,'x-household':SY.code,'Content-Type':'application/json',...(opt.headers||{})};
+  if(SYNC_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SYNC_KEY;
+  const r=await fetch(SYNC_URL.replace(/\/$/,'')+'/rest/v1/'+path,{...opt,headers:h});
+  if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,140));
+  return r.status===204?null:r.json().catch(()=>null);
+}
+const rowOf=(k,v)=>{const[kind,...rest]=k.split('|');return {household:SY.code,kind,ad_id:rest.join('|'),value:v,deleted:v==null}};
+async function syncPush(){
+  const keys=Object.keys(SY.pending);if(!keys.length)return;
+  const sent=Object.fromEntries(keys.map(k=>[k,SY.pending[k]]));
+  await sb('dw_marks?on_conflict=household,kind,ad_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(keys.map(k=>rowOf(k,sent[k])))});
+  for(const k of keys)if(SY.pending[k]===sent[k])delete SY.pending[k];   // changed again meanwhile -> keep it queued
+  saveSync();
+}
+async function syncJoin(){
+  // first time on this device: offer everything it already has, without overwriting what is on the server
+  const rows=[];for(const kind of ['fav','hidden','notes'])for(const[id,v]of Object.entries(MARKS[kind]))if(v!=null&&v!=='')rows.push(rowOf(kind+'|'+id,String(v)));
+  for(let i=0;i<rows.length;i+=500)await sb('dw_marks?on_conflict=household,kind,ad_id',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify(rows.slice(i,i+500))});
+  SY.joined=true;SY.since=null;saveSync();
+}
+async function syncPull(){
+  const since=SY.since?'&updated_at=gte.'+encodeURIComponent(new Date(Date.parse(SY.since)-5000).toISOString()):'';
+  const rows=await sb('dw_marks?select=kind,ad_id,value,deleted,updated_at&order=updated_at.asc&limit=5000'+since)||[];
+  let changed=false;
+  for(const r of rows){
+    if(!MARKS[r.kind]||(r.kind+'|'+r.ad_id) in SY.pending)continue;   // an unsent local change wins
+    const cur=MARKS[r.kind][r.ad_id];
+    if(r.deleted||r.value==null||r.value===''){if(cur!=null){delete MARKS[r.kind][r.ad_id];changed=true}}
+    else{const v=r.kind==='notes'?r.value:(+r.value||Date.now());if(String(cur)!==String(v)){MARKS[r.kind][r.ad_id]=v;changed=true}}
+    if(!SY.since||r.updated_at>SY.since)SY.since=r.updated_at;
+  }
+  return changed;
+}
+let syncBusy=false,syncTimer=null;
+async function syncNow(){
+  if(!syncOn()||syncBusy)return;syncBusy=true;
+  try{
+    if(!SY.joined)await syncJoin();
+    await syncPush();
+    const changed=await syncPull();
+    SY.at=new Date().toISOString();SY.err='';saveSync();
+    if(changed){saveMarks();if(D&&!(document.activeElement&&document.activeElement.tagName==='TEXTAREA')){const open=st.drawer;render();if(open)openDrawer(open)}}
+    else if(st.route==='settings'&&D)render();
+  }catch(e){SY.err=String(e.message||e);saveSync();if(st.route==='settings'&&D)render()}
+  finally{syncBusy=false}
+}
+function syncSoon(){clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,600)}
+if(!DEMO){
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
+  window.addEventListener('online',syncNow);
+  setInterval(()=>{if(document.visibilityState==='visible')syncNow()},30000);
+}
+const syncLink=()=>location.origin+location.pathname+'?join='+SY.code;
+function syncStatus(){
+  if(DEMO)return 'במצב ההדגמה הסימונים לא מסונכרנים.';
+  if(!SYNC_URL||!SYNC_KEY)return 'הסנכרון עוד לא הוגדר.';
+  if(!SY.code)return 'המכשיר הזה לא מחובר. פותחים בו את קישור ההצטרפות, והסימונים יתאחדו.';
+  if(SY.err)return `לא הצלחנו להתחבר לסנכרון (${esc(SY.err.slice(0,80))}). הסימונים נשמרים במכשיר ויישלחו כשהחיבור יחזור.`;
+  const n=Object.keys(SY.pending).length;
+  return `מחובר. ${SY.at?`עודכן ${dateLabel(SY.at)} ${timeLabel(SY.at)}`:'מתחבר…'}${n?` · ${n} שינויים ממתינים לשליחה`:''}`;
+}
 const starBtn=l=>`<span class="mk ${isFav(l)?'on':''}" role="button" tabindex="0" data-mark="fav" data-id="${esc(l.id)}" title="${isFav(l)?'הסרה מהמועדפות':'הוספה למועדפות'}">${ic('star',15)}</span>`;
 /* ------------------------------------------------------------------ phone cards
    On a phone every list shows the same calm card: photo on top (one status label, the star), then price,
@@ -581,6 +659,7 @@ function boot(){
     if(e.key==='Escape'){closeDrawer();toggleNav(false)}
   });
   route();
+  syncNow();
 }
 function route(){
   const r=(location.hash.replace(/^#\/?/,'')||'overview').split('?')[0];
@@ -1000,16 +1079,25 @@ function pageFavorites(){
       <div class="price-line"><span class="price">${ils(l.price)}</span>${vsTag(l)}</div><div class="facts">${factsLine(l)}</div>
       ${noteOf(l)?`<div class="note-line">“${esc(noteOf(l))}”</div>`:''}</div></button>`;
   $('#page').innerHTML=header('מועדפות',favs.length?`${act.length} ${act.length===1?'דירה מועדפת':'דירות מועדפות'}`:'עדיין אין מועדפות',
-    'דירות שסימנת בכוכב. הסימונים וההערות נשמרים במכשיר הזה בלבד.')+
+    syncOn()?'דירות שסימנתם בכוכב. הסימונים וההערות משותפים לכל המכשירים המחוברים.':'דירות שסימנת בכוכב. הסימונים וההערות נשמרים במכשיר הזה בלבד.')+
     (favs.length?`<div class="fav-grid">${act.map(card).join('')}</div>${gone.length?`<div class="day kicker" style="padding:20px 2px 8px">ירדו מהפרסום</div><div class="fav-grid">${gone.map(card).join('')}</div>`:''}`
       :`<section class="card">${emptyState('אין עדיין דירות מועדפות','לוחצים על הכוכב ליד דירה ברשימות, בכרטיסיות או בחלון הדירה, והיא תופיע כאן.')}</section>`);
   document.querySelectorAll('.apt-card').forEach(c=>c.onclick=()=>openDrawer(c.dataset.id));
+}
+function bindSync(){
+  const sh=$('#syShare'),nw=$('#syNow'),off=$('#syOff');
+  if(sh)sh.onclick=async()=>{const u=syncLink();
+    try{if(navigator.share){await navigator.share({title:'מעקב דירות',text:'הצטרפות לסימונים המשותפים',url:u});return}await navigator.clipboard.writeText(u);sh.textContent='הקישור הועתק'}
+    catch(e){if(e.name!=='AbortError')prompt('הקישור:',u)}};
+  if(nw)nw.onclick=()=>{nw.textContent='מסנכרן…';syncNow()};
+  if(off)off.onclick=()=>{if(!confirm('לנתק את המכשיר הזה מהסנכרון? הסימונים יישארו בו, אבל שינויים חדשים לא יעברו בין המכשירים.'))return;
+    Object.assign(SY,{code:null,since:null,joined:false,pending:{},at:null,err:''});saveSync();render()};
 }
 function bindMarksBackup(){
   const ex=$('#mkExport'),im=$('#mkImport');
   if(ex)ex.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(MARKS,null,1)],{type:'application/json'}));
     a.download=`dira-marks-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove()};
-  if(im)im.onchange=async()=>{try{const x=JSON.parse(await im.files[0].text());for(const k of ['fav','hidden','notes'])Object.assign(MARKS[k],x[k]||{});saveMarks();render()}catch(e){alert('הקובץ לא נקרא: '+e.message)}};
+  if(im)im.onchange=async()=>{try{const x=JSON.parse(await im.files[0].text());for(const k of ['fav','hidden','notes']){Object.assign(MARKS[k],x[k]||{});for(const i of Object.keys(x[k]||{}))syncQueue(k,i)}saveMarks();syncSoon();render()}catch(e){alert('הקובץ לא נקרא: '+e.message)}};
 }
 function pageSettings(){
   const runs=[...D.runs].reverse().slice(0,20);
@@ -1024,6 +1112,8 @@ function pageSettings(){
      <dt>בדיקת פרטים</dt><dd>${detailsStatus()}</dd>
      <dt>מקורות</dt><dd>מדלן: קריית אילון${(D.pages_config?.nearby||[]).length?` ועוד ${D.pages_config.nearby.length===1?'שכונה סמוכה':D.pages_config.nearby.length+' שכונות סמוכות'} בסבב`:''}, פעמיים ביום מהמק.<br>יד2: קריית אילון, כל שעה בין 08:00 ל-20:00, מהכרום שלך.</dd>
      <dt>מודעה נמחקה</dt><dd>אחרי שתי בדיקות רצופות שבהן לא הופיעה</dd>
+     <dt>סנכרון</dt><dd><div>${syncStatus()}</div>${syncOn()?`<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="syShare">${navigator.share?'שליחת קישור הצטרפות':'העתקת קישור הצטרפות'}</button><button class="btn" id="syNow">סנכרון עכשיו</button><button class="btn" id="syOff">ניתוק המכשיר הזה</button></div>
+       <div class="caption muted" style="margin-top:6px">מי שפותח את הקישור רואה ועורך את אותן מועדפות, מוסתרות והערות. שולחים אותו רק למי שמחפש איתך.</div>`:''}</dd>
      <dt>סימונים במכשיר</dt><dd>${Object.keys(MARKS.fav).length} מועדפות, ${Object.keys(MARKS.hidden).length} מוסתרות, ${Object.keys(MARKS.notes).length} הערות (לפי מודעה).
        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="mkExport">ייצוא לקובץ</button><label class="btn" style="cursor:pointer">ייבוא מקובץ<input type="file" id="mkImport" accept="application/json" hidden></label></div>
        <div class="caption muted" style="margin-top:6px">להעברת הסימונים למכשיר אחר. ייבוא מוסיף לסימונים הקיימים ולא מוחק אותם.</div></dd></dl></section>
@@ -1043,7 +1133,7 @@ function render(){
   const r=ROUTES[st.route];
   if(st.route==='active')pageActive();
   else if(st.route==='map')pageMap();
-  else if(st.route==='settings'){pageSettings();bindMarksBackup()}
+  else if(st.route==='settings'){pageSettings();bindMarksBackup();bindSync()}
   else if(st.route==='deals')pageDeals();
   else if(st.route==='favorites')pageFavorites();
   else if(st.route==='hidden')pageHidden();
