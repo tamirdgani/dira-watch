@@ -1,5 +1,2247 @@
 {
- "listings": {},
+ "listings": {
+  "madlan:AzbLFgTSf7q": {
+   "address": "אהרון יריב 8, חולון",
+   "street": "אהרון יריב",
+   "street_number": "8",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.00949968333334,
+   "lng": 34.78055466666667,
+   "rooms": 5,
+   "area": 126,
+   "floor": "7",
+   "condition": "asNew",
+   "building_class": "flat",
+   "poc": "private",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/bulletins/186738-8ac57c9d-9447-4793-b78c-d068ad2ba00a.jpg",
+   "url": "https://www.madlan.co.il/listings/AzbLFgTSf7q",
+   "source_first_seen": "2026-12-01T17:13:53.000Z",
+   "id": "madlan:AzbLFgTSf7q",
+   "source": "madlan",
+   "price": 2880000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-01T17:13:56Z",
+     "price": 2880000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:kgfBVF4sxoQ": {
+   "address": "ישראל גלילי 18, חולון",
+   "street": "ישראל גלילי",
+   "street_number": "18",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.013566,
+   "lng": 34.779915,
+   "rooms": 4,
+   "area": 108,
+   "floor": "5",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "private",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/bulletins/20261120_113533-d4087e0a-b66c-4e2f-80bf-80a5841e0595.jpg",
+   "url": "https://www.madlan.co.il/listings/kgfBVF4sxoQ",
+   "source_first_seen": "2026-11-26T09:34:43.000Z",
+   "id": "madlan:kgfBVF4sxoQ",
+   "source": "madlan",
+   "price": 2950000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-26T09:34:49Z",
+     "price": 2950000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:V172ORZQDI4": {
+   "address": "הגאולים 52, חולון",
+   "street": "הגאולים",
+   "street_number": "52",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.013764355934136,
+   "lng": 34.783265613018365,
+   "rooms": 3,
+   "area": 97,
+   "floor": "6",
+   "condition": "asNew",
+   "building_class": "flat",
+   "poc": "private",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/bulletins/145136-98e8dd98-474a-4e01-a118-ae9ae63b10c7.jpg",
+   "url": "https://www.madlan.co.il/listings/V172ORZQDI4",
+   "source_first_seen": "2026-09-28T11:03:23.000Z",
+   "id": "madlan:V172ORZQDI4",
+   "source": "madlan",
+   "price": 2380000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-28T11:03:26Z",
+     "price": 2380000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:alJcqbjbUYd": {
+   "address": "אילונה פהר 5, חולון",
+   "street": "אילונה פהר",
+   "street_number": "5",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.01025547777778,
+   "lng": 34.77759942222221,
+   "rooms": 4,
+   "area": 100,
+   "floor": "5",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/IMG-20260121-WA0055-523441c7-c427-4e8d-ac7c-36a8b33b7ea8.jpg",
+   "url": "https://www.madlan.co.il/listings/alJcqbjbUYd",
+   "source_first_seen": "2026-01-18T09:16:19.000Z",
+   "id": "madlan:alJcqbjbUYd",
+   "source": "madlan",
+   "price": 2750000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-10-11T14:32:44Z",
+     "price": 2800000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-12-01T10:58:11Z",
+     "price": 2750000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:jwUe9MKavqt": {
+   "address": "גולדה מאיר 27, חולון",
+   "street": "גולדה מאיר",
+   "street_number": "27",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0106918,
+   "lng": 34.7844939,
+   "rooms": 4,
+   "area": 105,
+   "floor": "1",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "private",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/bulletins/df712875-6fe3-4dee-a54c-ab00ddbc67a7-009bff83-3b6f-4ad3-8adc-05d7a83788f7.jpeg",
+   "url": "https://www.madlan.co.il/listings/jwUe9MKavqt",
+   "source_first_seen": "2026-08-29T14:04:55.000Z",
+   "id": "madlan:jwUe9MKavqt",
+   "source": "madlan",
+   "price": 2980000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-08-29T14:04:59Z",
+     "price": 2980000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:vfdOrsoW6vO": {
+   "address": "פנחס לבון 24, חולון",
+   "street": "פנחס לבון",
+   "street_number": "24",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0089934,
+   "lng": 34.77229500000001,
+   "rooms": 4,
+   "area": 110,
+   "floor": "5",
+   "condition": "new",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/66107856-6342-4097-855a-5415d0798451-0ee12b8f-4bc8-4d4c-8779-df7fe9f36eab.jpg",
+   "url": "https://www.madlan.co.il/listings/vfdOrsoW6vO",
+   "source_first_seen": "2026-06-18T16:40:17.000Z",
+   "id": "madlan:vfdOrsoW6vO",
+   "source": "madlan",
+   "price": 2450000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-09T11:30:59Z",
+     "price": 2450000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:jRvsxdYNO11": {
+   "address": "הגאולים 46, חולון",
+   "street": "הגאולים",
+   "street_number": "46",
+   "neighbourhood": "נאות שושנים",
+   "lat": 32.0147463,
+   "lng": 34.783445,
+   "rooms": 3.5,
+   "area": 90,
+   "floor": "3",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/WhatsApp_Image_2026-09-11_at_11.15.32_(2)-a9753f67-8971-45fe-840c-b98b66bece8f.jpeg",
+   "url": "https://www.madlan.co.il/listings/jRvsxdYNO11",
+   "source_first_seen": "2026-09-16T10:06:07.000Z",
+   "id": "madlan:jRvsxdYNO11",
+   "source": "madlan",
+   "price": 2090000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-16T10:06:12Z",
+     "price": 2150000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-10-14T11:53:02Z",
+     "price": 2090000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:63htx15J7ND": {
+   "address": "ההדס 8, חולון",
+   "street": "ההדס",
+   "street_number": "8",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.00611039375,
+   "lng": 34.7783191375,
+   "rooms": 5,
+   "area": 135,
+   "floor": "8",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/1093f7cb-bd61-4cd5-a368-f34f62a74b53-309514e8-fb37-4332-8bb2-3498d14ec585.jpg",
+   "url": "https://www.madlan.co.il/listings/63htx15J7ND",
+   "source_first_seen": "2026-11-22T08:51:36.000Z",
+   "id": "madlan:63htx15J7ND",
+   "source": "madlan",
+   "price": 3090000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-22T08:51:45Z",
+     "price": 3090000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:uH155F9IrCM": {
+   "address": "אהוד מנור 6, חולון",
+   "street": "אהוד מנור",
+   "street_number": "6",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0056339183834,
+   "lng": 34.775457076270634,
+   "rooms": 4,
+   "area": 115,
+   "floor": "3",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": null,
+   "url": "https://www.madlan.co.il/listings/uH155F9IrCM",
+   "source_first_seen": "2026-09-01T16:17:48.000Z",
+   "id": "madlan:uH155F9IrCM",
+   "source": "madlan",
+   "price": 2599990,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-09T18:37:48Z",
+     "price": 2599990,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:qdBHneIh1ms": {
+   "address": "יגאל ידין 12, חולון",
+   "street": "יגאל ידין",
+   "street_number": "12",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.01113331056934,
+   "lng": 34.78417969628015,
+   "rooms": 5,
+   "area": 122,
+   "floor": "4",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/1-c50cb080-af44-41d4-b3de-2a5b5de49cfe.jpg",
+   "url": "https://www.madlan.co.il/listings/qdBHneIh1ms",
+   "source_first_seen": "2026-06-07T15:25:32.000Z",
+   "id": "madlan:qdBHneIh1ms",
+   "source": "madlan",
+   "price": 2670000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-15T16:26:51Z",
+     "price": 2790000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-10-22T06:54:06Z",
+     "price": 2670000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:Pf2pW1fmpPI": {
+   "address": "גולדה מאיר 27, חולון",
+   "street": "גולדה מאיר",
+   "street_number": "27",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0106918,
+   "lng": 34.7844939,
+   "rooms": 5,
+   "area": 110,
+   "floor": "9",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/WhatsApp_Image_2026-10-18_at_11.29.37-59f50423-bd79-4d15-82c3-caabdd272a65.jpeg",
+   "url": "https://www.madlan.co.il/listings/Pf2pW1fmpPI",
+   "source_first_seen": "2026-10-18T08:50:13.000Z",
+   "id": "madlan:Pf2pW1fmpPI",
+   "source": "madlan",
+   "price": 2850000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-10-18T08:50:16Z",
+     "price": 2850000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:vMNDKDRBLlX": {
+   "address": "נעמי שמר 4, חולון",
+   "street": "נעמי שמר",
+   "street_number": "4",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.00571555438607,
+   "lng": 34.77215784354409,
+   "rooms": 4,
+   "area": 112,
+   "floor": "2",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/3c051ef7-4e60-4b1d-9e4c-ed637fe454f6-0ec96fe0-f063-4e75-a7fa-88d8f2c2eef7.jfif",
+   "url": "https://www.madlan.co.il/listings/vMNDKDRBLlX",
+   "source_first_seen": "2026-06-21T11:27:22.000Z",
+   "id": "madlan:vMNDKDRBLlX",
+   "source": "madlan",
+   "price": 2690000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-10-14T10:31:54Z",
+     "price": 2690000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:TWPEGGRLbVF": {
+   "address": "פנחס אילון 6, חולון",
+   "street": "פנחס אילון",
+   "street_number": "6",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0090387,
+   "lng": 34.7774967,
+   "rooms": 5,
+   "area": 118,
+   "floor": "6",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/IMG_7813-84f53583-4706-427c-b36d-5b8be57b32cb.png",
+   "url": "https://www.madlan.co.il/listings/TWPEGGRLbVF",
+   "source_first_seen": "2026-07-09T09:17:24.000Z",
+   "id": "madlan:TWPEGGRLbVF",
+   "source": "madlan",
+   "price": 3050000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-27T14:08:50Z",
+     "price": 3050000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:bQxLscKZjpl": {
+   "address": "גולדה מאיר 12, חולון",
+   "street": "גולדה מאיר",
+   "street_number": "12",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.01137482000001,
+   "lng": 34.77888375714286,
+   "rooms": 5,
+   "area": 132,
+   "floor": "7",
+   "condition": "asNew",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/738d042f-78c3-4005-b5ae-51293a608fcd-d342a7e7-3a25-4da6-b238-e045391a4866.jfif",
+   "url": "https://www.madlan.co.il/listings/bQxLscKZjpl",
+   "source_first_seen": "2026-04-21T08:55:36.000Z",
+   "id": "madlan:bQxLscKZjpl",
+   "source": "madlan",
+   "price": 3090000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-24T14:35:10Z",
+     "price": 3090000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:CJJ5BRM7hJj": {
+   "address": "גולדה מאיר 15, חולון",
+   "street": "גולדה מאיר",
+   "street_number": "15",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0114013,
+   "lng": 34.7817689,
+   "rooms": 5,
+   "area": 120,
+   "floor": "7",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/e255dfea-23c1-4ecf-b36c-f3641d540187-6d544fd9-a1db-4228-913d-b6a9626ce2c8.jfif",
+   "url": "https://www.madlan.co.il/listings/CJJ5BRM7hJj",
+   "source_first_seen": "2026-02-16T17:15:34.000Z",
+   "id": "madlan:CJJ5BRM7hJj",
+   "source": "madlan",
+   "price": 3090000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-24T14:33:11Z",
+     "price": 3090000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:OVZIYSJ4uf5": {
+   "address": "יגאל ידין 25, חולון",
+   "street": "יגאל ידין",
+   "street_number": "25",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0119841,
+   "lng": 34.7826734,
+   "rooms": 4,
+   "area": 110,
+   "floor": "5",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/7f3a4e0b-4941-42c9-bd86-95f772fbc2d6-2c7fa503-e254-478a-b0b0-3bcad506825c.jfif",
+   "url": "https://www.madlan.co.il/listings/OVZIYSJ4uf5",
+   "source_first_seen": "2026-08-25T09:14:59.000Z",
+   "id": "madlan:OVZIYSJ4uf5",
+   "source": "madlan",
+   "price": 2550000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-08-25T09:15:27Z",
+     "price": 2550000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:0g74MRCB83a": {
+   "address": "גולדה מאיר 3, חולון",
+   "street": "גולדה מאיר",
+   "street_number": "3",
+   "neighbourhood": "שדרת המגדלים",
+   "lat": 32.0128853,
+   "lng": 34.775877,
+   "rooms": 4,
+   "area": 98,
+   "floor": "5",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/IMG_5551-25df55cc-0f5c-414e-ac47-7c405dbc0372.jpeg",
+   "url": "https://www.madlan.co.il/listings/0g74MRCB83a",
+   "source_first_seen": "2026-04-12T14:18:42.000Z",
+   "id": "madlan:0g74MRCB83a",
+   "source": "madlan",
+   "price": 2750000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-05-20T14:34:47Z",
+     "price": 2750000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:gnXQc3IxVVX": {
+   "address": "גולדה מאיר 36, חולון",
+   "street": "גולדה מאיר",
+   "street_number": "36",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.010613,
+   "lng": 34.7840985,
+   "rooms": 5,
+   "area": 115,
+   "floor": "8",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletin/gnXQc3IxVVX/y2qnR.jpg",
+   "url": "https://www.madlan.co.il/listings/gnXQc3IxVVX",
+   "source_first_seen": "2024-07-11T08:33:48.000Z",
+   "id": "madlan:gnXQc3IxVVX",
+   "source": "madlan",
+   "price": 3095000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2024-07-11T08:33:51Z",
+     "price": 3190000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2025-03-18T14:29:14Z",
+     "price": 3095000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:RyjEhtQQwpk": {
+   "address": "ביאליק 118, חולון",
+   "street": "ביאליק",
+   "street_number": "118",
+   "neighbourhood": "שיכון חדש",
+   "lat": 32.01272850289882,
+   "lng": 34.77207258845174,
+   "rooms": 5,
+   "area": 120,
+   "floor": "1",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "private",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/bulletins/6110d955-c8ea-41b5-94f4-4ada7fdc70f0-8ee3e39c-5dff-49c4-8116-3dd37f4be24c.jpeg",
+   "url": "https://www.madlan.co.il/listings/RyjEhtQQwpk",
+   "source_first_seen": "2026-11-24T10:34:43.000Z",
+   "id": "madlan:RyjEhtQQwpk",
+   "source": "madlan",
+   "price": 2999990,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-24T10:34:49Z",
+     "price": 2999990,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:JSkRdE2vfiM": {
+   "address": "אנילביץ 33, חולון",
+   "street": "אנילביץ",
+   "street_number": "33",
+   "neighbourhood": "שיכון ותיקים",
+   "lat": 32.00799234546252,
+   "lng": 34.77052714785336,
+   "rooms": 3.5,
+   "area": 80,
+   "floor": "1",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/c3d61b8a-ebbe-4349-b14f-495a8f79fe3a-9429945d-0c0a-4e1c-b173-3980b81481c6.jfif",
+   "url": "https://www.madlan.co.il/listings/JSkRdE2vfiM",
+   "source_first_seen": "2026-09-03T12:06:53.000Z",
+   "id": "madlan:JSkRdE2vfiM",
+   "source": "madlan",
+   "price": 1790000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-10-19T13:49:28Z",
+     "price": 1790000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:vjl0pOdJTvR": {
+   "address": "פנחס לבון 7, חולון",
+   "street": "פנחס לבון",
+   "street_number": "7",
+   "neighbourhood": "שיכון חדש",
+   "lat": 32.0095942,
+   "lng": 34.7701802,
+   "rooms": 3.5,
+   "area": 75,
+   "floor": "8",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/21f438e9-39f0-4998-9e38-1d73fe803750-205b20df-5100-4f60-b1db-0ad69dcf21fd.jpeg",
+   "url": "https://www.madlan.co.il/listings/vjl0pOdJTvR",
+   "source_first_seen": "2026-10-11T07:50:01.000Z",
+   "id": "madlan:vjl0pOdJTvR",
+   "source": "madlan",
+   "price": 2180000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-10-11T07:50:05Z",
+     "price": 2180000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:2H0UDxUfkzc": {
+   "address": "גאולים 35, חולון",
+   "street": "גאולים",
+   "street_number": "35",
+   "neighbourhood": "נאות שושנים",
+   "lat": 32.01503581895244,
+   "lng": 34.78409482100933,
+   "rooms": 4,
+   "area": 90,
+   "floor": "4",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "private",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/bulletins/דירה_1-9cab2640-99c4-4927-a0a7-8ba9eb5d767e.jpg",
+   "url": "https://www.madlan.co.il/listings/2H0UDxUfkzc",
+   "source_first_seen": "2026-12-02T11:48:16.000Z",
+   "id": "madlan:2H0UDxUfkzc",
+   "source": "madlan",
+   "price": 2100000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-02T11:48:20Z",
+     "price": 2100000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:H6UkMlnNQIM": {
+   "address": "דוד אלעזר 47, חולון",
+   "street": "דוד אלעזר",
+   "street_number": "47",
+   "neighbourhood": "קריית שרת",
+   "lat": 32.00867593393026,
+   "lng": 34.78514170413806,
+   "rooms": 5,
+   "area": 144,
+   "floor": "5",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/logo-6-6ef60117-9433-4ca0-9710-cabe4bc8b8a3.jpg",
+   "url": "https://www.madlan.co.il/listings/H6UkMlnNQIM",
+   "source_first_seen": "2026-08-25T13:16:34.000Z",
+   "id": "madlan:H6UkMlnNQIM",
+   "source": "madlan",
+   "price": 2890000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-12T12:07:50Z",
+     "price": 2920000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-12-01T15:05:52Z",
+     "price": 2890000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:K03lHlsRXDR": {
+   "address": "הופיין 56, חולון",
+   "street": "הופיין",
+   "street_number": "56",
+   "neighbourhood": "שיכון חדש",
+   "lat": 32.01322984599337,
+   "lng": 34.771947523510725,
+   "rooms": 3.5,
+   "area": 97,
+   "floor": "1",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "private",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/bulletins/תמונה1-2222af74-3d5a-482a-b315-e3495eb1bbe4.jpg",
+   "url": "https://www.madlan.co.il/listings/K03lHlsRXDR",
+   "source_first_seen": "2026-11-19T23:41:47.000Z",
+   "id": "madlan:K03lHlsRXDR",
+   "source": "madlan",
+   "price": 2300000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-19T23:41:52Z",
+     "price": 2300000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:7EdiTwHxSJl": {
+   "address": "כהן היינץ 6, חולון",
+   "street": "כהן היינץ",
+   "street_number": "6",
+   "neighbourhood": "שדרת המגדלים",
+   "lat": 32.0159927,
+   "lng": 34.7763075,
+   "rooms": 3,
+   "area": 75,
+   "floor": "13",
+   "condition": "asNew",
+   "building_class": "flat",
+   "poc": "private",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/bulletins/20241202_164700-ed1481b4-fb24-40d8-8082-16370df72810.jpg",
+   "url": "https://www.madlan.co.il/listings/7EdiTwHxSJl",
+   "source_first_seen": "2026-11-11T08:32:19.000Z",
+   "id": "madlan:7EdiTwHxSJl",
+   "source": "madlan",
+   "price": 2800000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-11T08:32:25Z",
+     "price": 2800000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:SQyFzqxWTAJ": {
+   "address": "התחיה 28, חולון",
+   "street": "התחיה",
+   "street_number": "28",
+   "neighbourhood": "נאות שושנים",
+   "lat": 32.01416902172306,
+   "lng": 34.78311178195586,
+   "rooms": 3,
+   "area": 90,
+   "floor": "2",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/WhatsApp_Image_2026-11-30_at_11.05.35-a63530ae-4927-4b5b-a56b-0e730c8de504.jpeg",
+   "url": "https://www.madlan.co.il/listings/SQyFzqxWTAJ",
+   "source_first_seen": "2026-12-01T10:29:43.000Z",
+   "id": "madlan:SQyFzqxWTAJ",
+   "source": "madlan",
+   "price": 2000000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-01T10:29:48Z",
+     "price": 2000000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:hMHokY1MlVc": {
+   "address": "התחיה 23, חולון",
+   "street": "התחיה",
+   "street_number": "23",
+   "neighbourhood": "נאות שושנים",
+   "lat": 32.0149512,
+   "lng": 34.7824624,
+   "rooms": 4,
+   "area": 81,
+   "floor": "7",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/2-509814a3-a3e2-473e-b884-900a8ee395e0.png",
+   "url": "https://www.madlan.co.il/listings/hMHokY1MlVc",
+   "source_first_seen": "2026-11-12T13:47:08.000Z",
+   "id": "madlan:hMHokY1MlVc",
+   "source": "madlan",
+   "price": 1850000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-12T13:47:15Z",
+     "price": 1950000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-11-30T14:46:28Z",
+     "price": 1850000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:uXv7WVJQTMz": {
+   "address": "אהרונוביץ 43, חולון",
+   "street": "אהרונוביץ",
+   "street_number": "43",
+   "neighbourhood": "שיכון ותיקים",
+   "lat": 32.009387853177365,
+   "lng": 34.7694378324977,
+   "rooms": 4,
+   "area": 80,
+   "floor": "4",
+   "condition": "asNew",
+   "building_class": "flat",
+   "poc": "private",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/bulletins/1-7a11d6e7-3c35-48e8-b8e9-010846f2ca1e.png",
+   "url": "https://www.madlan.co.il/listings/uXv7WVJQTMz",
+   "source_first_seen": "2026-05-27T12:35:34.000Z",
+   "id": "madlan:uXv7WVJQTMz",
+   "source": "madlan",
+   "price": 2430000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-27T05:35:21Z",
+     "price": 2430000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-11-27T05:35:49Z",
+     "price": 2340000,
+     "by": "source",
+     "event": "priceDrop"
+    },
+    {
+     "date": "2026-11-27T06:01:46Z",
+     "price": 2430000,
+     "by": "source",
+     "event": "priceUp"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:CCdwbrjOmt7": {
+   "address": "השר משה שפירא 3, חולון",
+   "street": "השר משה שפירא",
+   "street_number": "3",
+   "neighbourhood": "נווה רמז",
+   "lat": 32.0120923070355,
+   "lng": 34.77420416692771,
+   "rooms": 4,
+   "area": 90,
+   "floor": "3",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "private",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/bulletins/1000234307-30911b34-dc44-4719-a682-43d2610f1a14.jpg",
+   "url": "https://www.madlan.co.il/listings/CCdwbrjOmt7",
+   "source_first_seen": "2026-09-08T11:04:16.000Z",
+   "id": "madlan:CCdwbrjOmt7",
+   "source": "madlan",
+   "price": 2460000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-10-03T11:06:15Z",
+     "price": 2499000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-10-29T12:12:46Z",
+     "price": 2479000,
+     "by": "source",
+     "event": "priceDrop"
+    },
+    {
+     "date": "2026-10-29T18:08:33Z",
+     "price": 2679000,
+     "by": "source",
+     "event": "priceUp"
+    },
+    {
+     "date": "2026-10-29T18:09:09Z",
+     "price": 2475000,
+     "by": "source",
+     "event": "priceDrop"
+    },
+    {
+     "date": "2026-11-18T17:27:25Z",
+     "price": 2470000,
+     "by": "source",
+     "event": "priceDrop"
+    },
+    {
+     "date": "2026-11-18T17:27:50Z",
+     "price": 2460000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:CvYk8JgfpRB": {
+   "address": "קרן היסוד 35, חולון",
+   "street": "קרן היסוד",
+   "street_number": "35",
+   "neighbourhood": "קריית שרת",
+   "lat": 32.008687,
+   "lng": 34.785295,
+   "rooms": 4,
+   "area": 105,
+   "floor": "5",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/dbfb2010-7be7-4b4f-b5c1-f106eb01312b-7c4af064-07f5-46e7-8503-4865ab17bee0.jpg",
+   "url": "https://www.madlan.co.il/listings/CvYk8JgfpRB",
+   "source_first_seen": "2026-08-31T07:49:01.000Z",
+   "id": "madlan:CvYk8JgfpRB",
+   "source": "madlan",
+   "price": 2290000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-26T11:34:09Z",
+     "price": 2290000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:ugwu1qLoc0L": {
+   "address": "הברקת 19, חולון",
+   "street": "הברקת",
+   "street_number": "19",
+   "neighbourhood": "",
+   "lat": 32.0098018,
+   "lng": 34.7754608,
+   "rooms": 5,
+   "area": 132,
+   "floor": "1",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/2a194192-41b3-46a5-ac81-3f7082f7253d-5d8e625a-12ab-497c-9b3d-7bbc3ae63ccf.jpg",
+   "url": "https://www.madlan.co.il/listings/ugwu1qLoc0L",
+   "source_first_seen": "2026-08-09T07:36:44.000Z",
+   "id": "madlan:ugwu1qLoc0L",
+   "source": "madlan",
+   "price": 2930000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-26T11:34:09Z",
+     "price": 2930000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:9CSqfB4KS8U": {
+   "address": "התחיה 8, חולון",
+   "street": "התחיה",
+   "street_number": "8",
+   "neighbourhood": "נאות שושנים",
+   "lat": 32.015969174999995,
+   "lng": 34.78157635,
+   "rooms": 4,
+   "area": 80,
+   "floor": "1",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "private",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/bulletins/סלון-018161b7-ce81-445b-a5bd-2b38f81fec63.jpg",
+   "url": "https://www.madlan.co.il/listings/9CSqfB4KS8U",
+   "source_first_seen": "2026-06-18T18:46:16.000Z",
+   "id": "madlan:9CSqfB4KS8U",
+   "source": "madlan",
+   "price": 2420000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-06-18T19:01:46Z",
+     "price": 2420000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:qJxrxZwKSAe": {
+   "address": "בובר 3, חולון",
+   "street": "בובר",
+   "street_number": "3",
+   "neighbourhood": "נווה רמז",
+   "lat": 32.009432117398894,
+   "lng": 34.771721407255235,
+   "rooms": 4,
+   "area": 95,
+   "floor": "1",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/fd3583a6-5c0b-46f3-ac00-02786e38af1e-92800ca9-9902-43ec-91cd-b5551784dea2.jfif",
+   "url": "https://www.madlan.co.il/listings/qJxrxZwKSAe",
+   "source_first_seen": "2026-03-15T11:12:44.000Z",
+   "id": "madlan:qJxrxZwKSAe",
+   "source": "madlan",
+   "price": 2290000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-26T09:40:06Z",
+     "price": 2290000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:XhczqEAKHX5": {
+   "address": "ויצמן 75, חולון",
+   "street": "ויצמן",
+   "street_number": "75",
+   "neighbourhood": "קרית עבודה",
+   "lat": 32.01391288249146,
+   "lng": 34.77016246331658,
+   "rooms": 4,
+   "area": 90,
+   "floor": "3",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/WhatsApp_Image_2026-10-28_at_12.31.34-e884c21d-6cd8-448d-9303-6fa84008cc77.jpeg",
+   "url": "https://www.madlan.co.il/listings/XhczqEAKHX5",
+   "source_first_seen": "2026-10-08T10:06:28.000Z",
+   "id": "madlan:XhczqEAKHX5",
+   "source": "madlan",
+   "price": 2020000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-10-08T10:06:33Z",
+     "price": 2160000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-10-11T15:04:30Z",
+     "price": 2090000,
+     "by": "source",
+     "event": "priceDrop"
+    },
+    {
+     "date": "2026-10-14T07:10:55Z",
+     "price": 2080000,
+     "by": "source",
+     "event": "priceDrop"
+    },
+    {
+     "date": "2026-10-15T08:10:11Z",
+     "price": 2070000,
+     "by": "source",
+     "event": "priceDrop"
+    },
+    {
+     "date": "2026-10-19T08:49:29Z",
+     "price": 2050000,
+     "by": "source",
+     "event": "priceDrop"
+    },
+    {
+     "date": "2026-11-25T08:27:21Z",
+     "price": 2020000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:Tp09mhU7Weq": {
+   "address": "קדמן 12, חולון",
+   "street": "קדמן",
+   "street_number": "12",
+   "neighbourhood": "נווה רמז",
+   "lat": 32.01225205364731,
+   "lng": 34.77274507226655,
+   "rooms": 3.5,
+   "area": 80,
+   "floor": "2",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/1-33cdd8cd-b70b-4224-9ee9-8a7a114b7ba6.jpg",
+   "url": "https://www.madlan.co.il/listings/Tp09mhU7Weq",
+   "source_first_seen": "2026-06-09T05:53:51.000Z",
+   "id": "madlan:Tp09mhU7Weq",
+   "source": "madlan",
+   "price": 2050000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-23T14:17:18Z",
+     "price": 2050000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:xOgwDk5fbUJ": {
+   "address": "התחיה 28, חולון",
+   "street": "התחיה",
+   "street_number": "28",
+   "neighbourhood": "נאות שושנים",
+   "lat": 32.01416902172306,
+   "lng": 34.78311178195586,
+   "rooms": 3,
+   "area": 90,
+   "floor": "4",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/yad2_photo_1-f3a4db3a-e3c8-4b28-bb23-447314f4882e.jpg",
+   "url": "https://www.madlan.co.il/listings/xOgwDk5fbUJ",
+   "source_first_seen": "2026-09-16T14:28:37.000Z",
+   "id": "madlan:xOgwDk5fbUJ",
+   "source": "madlan",
+   "price": 2090000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-16T14:28:42Z",
+     "price": 2175000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-10-11T14:32:25Z",
+     "price": 2090000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:0KqHW4u2QHO": {
+   "address": "קדמן 14, חולון",
+   "street": "קדמן",
+   "street_number": "14",
+   "neighbourhood": "נווה רמז",
+   "lat": 32.01208436756526,
+   "lng": 34.77270328024703,
+   "rooms": 4,
+   "area": 110,
+   "floor": "1",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/WhatsApp_Image_2026-08-13_at_12.07.55-d23f9659-0e45-44cc-8d33-d428943a2ffd.jpeg",
+   "url": "https://www.madlan.co.il/listings/0KqHW4u2QHO",
+   "source_first_seen": "2026-08-13T10:44:33.000Z",
+   "id": "madlan:0KqHW4u2QHO",
+   "source": "madlan",
+   "price": 2390000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-22T09:28:51Z",
+     "price": 2390000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:yv0jdQWksoR": {
+   "address": "ההסתדרות 147, חולון",
+   "street": "ההסתדרות",
+   "street_number": "147",
+   "neighbourhood": "רסקו ב",
+   "lat": 32.0153019,
+   "lng": 34.7848582,
+   "rooms": 3,
+   "area": 68,
+   "floor": "3",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/1-0c8f7817-86fa-436f-92bf-2f64797355dd.jpg",
+   "url": "https://www.madlan.co.il/listings/yv0jdQWksoR",
+   "source_first_seen": "2026-11-03T09:41:56.000Z",
+   "id": "madlan:yv0jdQWksoR",
+   "source": "madlan",
+   "price": 1690000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-03T09:42:03Z",
+     "price": 1750000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-11-22T08:45:30Z",
+     "price": 1690000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:QKoHiuDqvDU": {
+   "address": "גולומב 60, חולון",
+   "street": "גולומב",
+   "street_number": "60",
+   "neighbourhood": "קרית עבודה",
+   "lat": 32.015932784062024,
+   "lng": 34.77454061770838,
+   "rooms": 3,
+   "area": 98,
+   "floor": "0",
+   "condition": "preserved",
+   "building_class": "cottage",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/1-68ef2ab6-e447-4791-95df-7cb60d06f769.jpg",
+   "url": "https://www.madlan.co.il/listings/QKoHiuDqvDU",
+   "source_first_seen": "2026-07-20T08:21:39.000Z",
+   "id": "madlan:QKoHiuDqvDU",
+   "source": "madlan",
+   "price": 2700000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-22T07:47:27Z",
+     "price": 2850000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-11-05T11:40:42Z",
+     "price": 3300000,
+     "by": "source",
+     "event": "priceUp"
+    },
+    {
+     "date": "2026-11-22T07:30:30Z",
+     "price": 2700000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:zGgGdy0DhCp": {
+   "address": "התחיה 8, חולון",
+   "street": "התחיה",
+   "street_number": "8",
+   "neighbourhood": "נאות שושנים",
+   "lat": 32.015969174999995,
+   "lng": 34.78157635,
+   "rooms": 4,
+   "area": 86,
+   "floor": "1",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/53216e6f-1cab-4fed-8258-d92fa83f8ac6-0d90c90a-e20d-48ed-b6c2-e7b0fbacbbfe.jpg",
+   "url": "https://www.madlan.co.il/listings/zGgGdy0DhCp",
+   "source_first_seen": "2026-09-09T08:35:06.000Z",
+   "id": "madlan:zGgGdy0DhCp",
+   "source": "madlan",
+   "price": 2150000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-10-11T12:23:30Z",
+     "price": 2280000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-11-18T09:47:38Z",
+     "price": 2150000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:GdyuelgbZWT": {
+   "address": "ביאליק 93, חולון",
+   "street": "ביאליק",
+   "street_number": "93",
+   "neighbourhood": "נווה רמז",
+   "lat": 32.0132909,
+   "lng": 34.7722244,
+   "rooms": 3.5,
+   "area": 90,
+   "floor": "1",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/447aee32-433b-4660-bca5-41f098df1f6f-2f005854-32b6-4fa7-8836-632c64204aa2.jpg",
+   "url": "https://www.madlan.co.il/listings/GdyuelgbZWT",
+   "source_first_seen": "2026-11-18T06:46:37.000Z",
+   "id": "madlan:GdyuelgbZWT",
+   "source": "madlan",
+   "price": 2180000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-18T06:46:44Z",
+     "price": 2180000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:lZoOlQeGyD6": {
+   "address": "ראובן ברקת 23, חולון",
+   "street": "ראובן ברקת",
+   "street_number": "23",
+   "neighbourhood": "שדרת המגדלים",
+   "lat": 32.0083044,
+   "lng": 34.7744278,
+   "rooms": 4,
+   "area": 110,
+   "floor": "4",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/1-a1e88c4d-a485-49c6-9e63-8f13935214ef.jpg",
+   "url": "https://www.madlan.co.il/listings/lZoOlQeGyD6",
+   "source_first_seen": "2026-07-14T10:13:39.000Z",
+   "id": "madlan:lZoOlQeGyD6",
+   "source": "madlan",
+   "price": 2870000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-23T14:17:29Z",
+     "price": 2950000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-10-01T07:22:49Z",
+     "price": 2870000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:X7VKWt5heSk": {
+   "address": "התחיה 22, חולון",
+   "street": "התחיה",
+   "street_number": "22",
+   "neighbourhood": "נאות שושנים",
+   "lat": 32.0147743268215,
+   "lng": 34.782071016060115,
+   "rooms": 4,
+   "area": 100,
+   "floor": "1",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/1-3c0f2fcf-dd6a-4c86-b8b2-47bdd717e0a7.jpg",
+   "url": "https://www.madlan.co.il/listings/X7VKWt5heSk",
+   "source_first_seen": "2026-07-08T11:12:13.000Z",
+   "id": "madlan:X7VKWt5heSk",
+   "source": "madlan",
+   "price": 2520000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-23T14:17:21Z",
+     "price": 2520000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:wdeMbS2ezeg": {
+   "address": "התחייה 19, חולון",
+   "street": "התחייה",
+   "street_number": "19",
+   "neighbourhood": "נאות שושנים",
+   "lat": 32.0151496,
+   "lng": 34.7821486,
+   "rooms": 3,
+   "area": 60,
+   "floor": "1",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/1-aa333bcf-24bd-41ba-9921-887e20760b27.jpg",
+   "url": "https://www.madlan.co.il/listings/wdeMbS2ezeg",
+   "source_first_seen": "2026-09-24T05:59:02.000Z",
+   "id": "madlan:wdeMbS2ezeg",
+   "source": "madlan",
+   "price": 1780000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-24T05:59:07Z",
+     "price": 1920000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-10-13T06:16:28Z",
+     "price": 1780000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:XtnQc0bDIaw": {
+   "address": "ביאליק 112, חולון",
+   "street": "ביאליק",
+   "street_number": "112",
+   "neighbourhood": "קרית עבודה",
+   "lat": 32.01372410302701,
+   "lng": 34.77214453160776,
+   "rooms": 5,
+   "area": 100,
+   "floor": "2",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/93fd9ec8-c2b3-4afd-acbe-d32b1881ee61-a005680d-b49a-46c0-aed2-031c144a34be.jpg",
+   "url": "https://www.madlan.co.il/listings/XtnQc0bDIaw",
+   "source_first_seen": "2026-09-22T12:30:56.000Z",
+   "id": "madlan:XtnQc0bDIaw",
+   "source": "madlan",
+   "price": 2290000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-22T12:31:01Z",
+     "price": 2390000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-10-14T17:05:51Z",
+     "price": 2290000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:6neO6P4xkHx": {
+   "address": "פנחס לבון 20, חולון",
+   "street": "פנחס לבון",
+   "street_number": "20",
+   "neighbourhood": "שיכון ותיקים",
+   "lat": 32.008962569672775,
+   "lng": 34.77096820403274,
+   "rooms": 5,
+   "area": 105,
+   "floor": "3",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/ChatGPT_Image_Jun_29,_2026,_09_29_39_AM-8452bcd2-f337-42dd-aaea-29b0622519d7.png",
+   "url": "https://www.madlan.co.il/listings/6neO6P4xkHx",
+   "source_first_seen": "2026-06-29T06:42:05.000Z",
+   "id": "madlan:6neO6P4xkHx",
+   "source": "madlan",
+   "price": 2250000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-11-01T08:48:45Z",
+     "price": 2250000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:vjbFC9N5OGv": {
+   "address": "שושנה דמארי 2, חולון",
+   "street": "שושנה דמארי",
+   "street_number": "2",
+   "neighbourhood": "שדרת המגדלים",
+   "lat": 32.0089,
+   "lng": 34.7760019,
+   "rooms": null,
+   "area": 250,
+   "floor": null,
+   "condition": null,
+   "building_class": "land",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/file_000000005a5481f6a6022a46201efd32-050657fe-81b8-495c-b396-1ec3ca2d403a.png",
+   "url": "https://www.madlan.co.il/listings/vjbFC9N5OGv",
+   "source_first_seen": "2026-07-29T07:40:52.000Z",
+   "id": "madlan:vjbFC9N5OGv",
+   "source": "madlan",
+   "price": 1225000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-10-27T04:36:54Z",
+     "price": 1225000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:ru9o2fKM2Qc": {
+   "address": "גאולים 42, חולון",
+   "street": "גאולים",
+   "street_number": "42",
+   "neighbourhood": "נאות שושנים",
+   "lat": 32.01507770000001,
+   "lng": 34.7835488,
+   "rooms": 3,
+   "area": 87,
+   "floor": "2",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/9945A334-D26B-4A7C-9436-A3D1823E070D-7718b59f-6bb8-487d-b5c2-6c97b6ea182f.PNG",
+   "url": "https://www.madlan.co.il/listings/ru9o2fKM2Qc",
+   "source_first_seen": "2026-02-03T12:39:59.000Z",
+   "id": "madlan:ru9o2fKM2Qc",
+   "source": "madlan",
+   "price": 1680000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-10-04T08:37:13Z",
+     "price": 1730000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-10-21T05:46:16Z",
+     "price": 1680000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:7LZPR0XSJ0F": {
+   "address": "אהרונוביץ 49, חולון",
+   "street": "אהרונוביץ",
+   "street_number": "49",
+   "neighbourhood": "שיכון ותיקים",
+   "lat": 32.0087648,
+   "lng": 34.769174,
+   "rooms": 5,
+   "area": 104,
+   "floor": "8",
+   "condition": "asNew",
+   "building_class": "duplex",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/LOGO-15-2147d32d-c2d4-4744-b19e-744a3bbf8dc9.JPG",
+   "url": "https://www.madlan.co.il/listings/7LZPR0XSJ0F",
+   "source_first_seen": "2026-10-12T12:54:08.000Z",
+   "id": "madlan:7LZPR0XSJ0F",
+   "source": "madlan",
+   "price": 2990000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-10-12T12:54:12Z",
+     "price": 2990000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:DUfomddmVsV": {
+   "address": "קציר 8, חולון",
+   "street": "קציר",
+   "street_number": "8",
+   "neighbourhood": "נווה רמז",
+   "lat": 32.011433238187614,
+   "lng": 34.77294613769238,
+   "rooms": 4,
+   "area": 128,
+   "floor": "1",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/01_living_room-bac7fdf3-32b6-4406-b8f0-e03365224ed5.jpg",
+   "url": "https://www.madlan.co.il/listings/DUfomddmVsV",
+   "source_first_seen": "2026-07-29T14:24:20.000Z",
+   "id": "madlan:DUfomddmVsV",
+   "source": "madlan",
+   "price": 2260000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-27T13:09:45Z",
+     "price": 2350000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-10-14T11:53:28Z",
+     "price": 2260000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:HzdSIpCLhFR": {
+   "address": "חיים וייצמן 99, חולון",
+   "street": "חיים וייצמן",
+   "street_number": "99",
+   "neighbourhood": "קרית עבודה",
+   "lat": 32.0138928,
+   "lng": 34.7702077,
+   "rooms": 4,
+   "area": 94,
+   "floor": "2",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/DSC_5082-HDR-f4587651-6c99-4b52-ab4e-add773f91223.jpg",
+   "url": "https://www.madlan.co.il/listings/HzdSIpCLhFR",
+   "source_first_seen": "2026-09-16T06:23:04.000Z",
+   "id": "madlan:HzdSIpCLhFR",
+   "source": "madlan",
+   "price": 2190000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-16T06:23:09Z",
+     "price": 2280000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-10-14T07:56:19Z",
+     "price": 2190000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:poyF8SYwxSz": {
+   "address": "התחייה 19, חולון",
+   "street": "התחייה",
+   "street_number": "19",
+   "neighbourhood": "נאות שושנים",
+   "lat": 32.0151496,
+   "lng": 34.7821486,
+   "rooms": 3,
+   "area": 70,
+   "floor": "2",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/עיצוב_ללא_שם-9965413e-2101-4e69-b89a-41eeb127b31f.png",
+   "url": "https://www.madlan.co.il/listings/poyF8SYwxSz",
+   "source_first_seen": "2026-08-24T08:31:21.000Z",
+   "id": "madlan:poyF8SYwxSz",
+   "source": "madlan",
+   "price": 2090000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-29T06:36:12Z",
+     "price": 2090000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:MBq9AaHBody": {
+   "address": "ויצמן 86, חולון",
+   "street": "ויצמן",
+   "street_number": "86",
+   "neighbourhood": "קרית עבודה",
+   "lat": 32.0139175,
+   "lng": 34.7698227,
+   "rooms": 4,
+   "area": 94,
+   "floor": "2",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/DSC_5067-HDR-272ba6a3-545f-4d0d-81c5-36ede9351e43.jpg",
+   "url": "https://www.madlan.co.il/listings/MBq9AaHBody",
+   "source_first_seen": "2026-09-03T17:40:47.000Z",
+   "id": "madlan:MBq9AaHBody",
+   "source": "madlan",
+   "price": 2280000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-09-03T17:41:04Z",
+     "price": 2280000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:9q2NVbHH8iz": {
+   "address": "אהרונוביץ 19, חולון",
+   "street": "אהרונוביץ",
+   "street_number": "19",
+   "neighbourhood": "שיכון חדש",
+   "lat": 32.01182636832834,
+   "lng": 34.76980031148402,
+   "rooms": 4,
+   "area": 95,
+   "floor": "5",
+   "condition": "asNew",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/PHOTO-2026-06-15-11-30-53-8219179b-34ef-4e7a-9083-9cc963a12502.jpg",
+   "url": "https://www.madlan.co.il/listings/9q2NVbHH8iz",
+   "source_first_seen": "2026-06-17T13:45:12.000Z",
+   "id": "madlan:9q2NVbHH8iz",
+   "source": "madlan",
+   "price": 2495000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-08-31T06:22:10Z",
+     "price": 2495000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:ayFPNRjOFQQ": {
+   "address": "בר אילן 13, חולון",
+   "street": "בר אילן",
+   "street_number": "13",
+   "neighbourhood": "נווה רמז",
+   "lat": 32.00955726437788,
+   "lng": 34.772309609088225,
+   "rooms": 4,
+   "area": 100,
+   "floor": "1",
+   "condition": "toRenovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/IMG_6020-6fbaa26b-4a0e-4a5a-bfcf-c3385c9e0502.jpeg",
+   "url": "https://www.madlan.co.il/listings/ayFPNRjOFQQ",
+   "source_first_seen": "2026-08-18T18:35:14.000Z",
+   "id": "madlan:ayFPNRjOFQQ",
+   "source": "madlan",
+   "price": 2295000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-08-19T08:21:40Z",
+     "price": 2295000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:EjX73pIJP1T": {
+   "address": "אהרונוביץ 23, חולון",
+   "street": "אהרונוביץ",
+   "street_number": "23",
+   "neighbourhood": "שיכון חדש",
+   "lat": 32.0111372,
+   "lng": 34.7697696,
+   "rooms": 4,
+   "area": 102,
+   "floor": "5",
+   "condition": "renovated",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletins/IMG_6230-aac4bc0f-8997-493a-ab50-d8cb56f2d531.jpeg",
+   "url": "https://www.madlan.co.il/listings/EjX73pIJP1T",
+   "source_first_seen": "2026-06-05T08:41:57.000Z",
+   "id": "madlan:EjX73pIJP1T",
+   "source": "madlan",
+   "price": 2530000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-07-12T14:02:04Z",
+     "price": 2530000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:d02BlidFmaX": {
+   "address": "חנקין 119, חולון",
+   "street": "חנקין",
+   "street_number": "119",
+   "neighbourhood": "נאות שושנים",
+   "lat": 32.01456776534107,
+   "lng": 34.77862445816157,
+   "rooms": 2.5,
+   "area": 55,
+   "floor": "2",
+   "condition": "preserved",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletin/d02BlidFmaX/fuSKd.jpg",
+   "url": "https://www.madlan.co.il/listings/d02BlidFmaX",
+   "source_first_seen": "2024-11-05T10:48:04.000Z",
+   "id": "madlan:d02BlidFmaX",
+   "source": "madlan",
+   "price": 2400000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2025-01-01T13:08:27Z",
+     "price": 2400000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:ie1v1ptOpTQ": {
+   "address": "אהרונוביץ 55, חולון",
+   "street": "אהרונוביץ",
+   "street_number": "55",
+   "neighbourhood": "שיכון ותיקים",
+   "lat": 32.00814054032447,
+   "lng": 34.76899099119559,
+   "rooms": 3,
+   "area": 69,
+   "floor": "0",
+   "condition": "new",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletin/ie1v1ptOpTQ/b6flPQ.jpg",
+   "url": "https://www.madlan.co.il/listings/ie1v1ptOpTQ",
+   "source_first_seen": "2024-03-17T12:10:27.000Z",
+   "id": "madlan:ie1v1ptOpTQ",
+   "source": "madlan",
+   "price": 1990000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2024-03-17T12:10:30Z",
+     "price": 1890000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2024-05-08T09:56:35Z",
+     "price": 1930000,
+     "by": "source",
+     "event": "priceUp"
+    },
+    {
+     "date": "2024-12-29T12:36:17Z",
+     "price": 2010000,
+     "by": "source",
+     "event": "priceUp"
+    },
+    {
+     "date": "2026-05-24T07:00:06Z",
+     "price": 1990000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:hKDVZNpfFMO": {
+   "address": "פיכמן 29, חולון",
+   "street": "פיכמן",
+   "street_number": "29",
+   "neighbourhood": "שדרת המגדלים",
+   "lat": 32.0141575,
+   "lng": 34.7754369,
+   "rooms": 5,
+   "area": null,
+   "floor": "2",
+   "condition": "asNew",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletin/hKDVZNpfFMO/nzQT7.jpg",
+   "url": "https://www.madlan.co.il/listings/hKDVZNpfFMO",
+   "source_first_seen": "2024-02-19T10:39:26.000Z",
+   "id": "madlan:hKDVZNpfFMO",
+   "source": "madlan",
+   "price": 3090000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2024-02-19T10:39:28Z",
+     "price": 3230000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2024-03-10T08:52:51Z",
+     "price": 3190000,
+     "by": "source",
+     "event": "priceDrop"
+    },
+    {
+     "date": "2024-03-10T08:59:55Z",
+     "price": 3230000,
+     "by": "source",
+     "event": "priceUp"
+    },
+    {
+     "date": "2024-03-18T10:28:16Z",
+     "price": 3190000,
+     "by": "source",
+     "event": "priceDrop"
+    },
+    {
+     "date": "2024-06-13T06:37:43Z",
+     "price": 3150000,
+     "by": "source",
+     "event": "priceDrop"
+    },
+    {
+     "date": "2024-06-26T07:40:07Z",
+     "price": 3090000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:iWlFuRQyOnN": {
+   "address": "פיכמן 35, חולון",
+   "street": "פיכמן",
+   "street_number": "35",
+   "neighbourhood": "שדרת המגדלים",
+   "lat": 32.0141575,
+   "lng": 34.7754369,
+   "rooms": 4,
+   "area": 112,
+   "floor": "4",
+   "condition": "asNew",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletin/iWlFuRQyOnN/zpQze.jpg",
+   "url": "https://www.madlan.co.il/listings/iWlFuRQyOnN",
+   "source_first_seen": "2024-09-30T08:49:39.000Z",
+   "id": "madlan:iWlFuRQyOnN",
+   "source": "madlan",
+   "price": 3090000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2025-03-18T14:29:14Z",
+     "price": 3090000,
+     "by": "source",
+     "event": "new"
+    }
+   ],
+   "baseline": true
+  },
+  "madlan:cNQzlRPAYCC": {
+   "address": "סירקין 19, חולון",
+   "street": "סירקין",
+   "street_number": "19",
+   "neighbourhood": "שיכון חדש",
+   "lat": 32.011540104765835,
+   "lng": 34.76898250983706,
+   "rooms": 3,
+   "area": 75,
+   "floor": "6",
+   "condition": "asNew",
+   "building_class": "flat",
+   "poc": "agent",
+   "image": "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300//bulletin/cNQzlRPAYCC/bRnkap.jpg",
+   "url": "https://www.madlan.co.il/listings/cNQzlRPAYCC",
+   "source_first_seen": "2024-11-18T16:55:54.000Z",
+   "id": "madlan:cNQzlRPAYCC",
+   "source": "madlan",
+   "price": 2350000,
+   "status": "active",
+   "first_seen": "2026-12-04T10:12:59Z",
+   "last_seen": "2026-12-04T10:12:59Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2024-11-18T16:55:56Z",
+     "price": 2450000,
+     "by": "source",
+     "event": "new"
+    },
+    {
+     "date": "2026-03-10T12:35:58Z",
+     "price": 2350000,
+     "by": "source",
+     "event": "priceDrop"
+    }
+   ],
+   "baseline": true
+  }
+ },
  "events": [],
  "meta": {
   "runs": [
@@ -11,8 +2253,21 @@
       "error": "blocked by site (HTTP 403) - stopping this run"
      }
     }
+   },
+   {
+    "ts": "2026-12-04T10:12:59Z",
+    "sources": {
+     "madlan": {
+      "ok": true,
+      "healthy": true,
+      "fetched": 104,
+      "total_reported": 117,
+      "in_area": 61,
+      "events": 0
+     }
+    }
    }
   ],
-  "last_run": "2026-12-04T09:45:49Z"
+  "last_run": "2026-12-04T10:12:59Z"
  }
 }
