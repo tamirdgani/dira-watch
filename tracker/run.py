@@ -144,6 +144,7 @@ def export_dashboard(state, cfg):
         "area_name": cfg["area_name"],
         "center": cfg["center"],
         "radius_m": cfg["radius_m"],
+        "max_price": cfg.get("max_price"),
         "runs": state["meta"]["runs"][-60:],
         "listings": list(listings.values()),
         "events": state["events"][-3000:],
@@ -168,7 +169,11 @@ def main():
             log(f"[{name}] FAILED: {e}")
             run["sources"][name] = {"ok": False, "error": str(e)[:300]}
             continue
-        area_items = [i for i in items if in_area(i, cfg)]
+        max_price = cfg.get("max_price")
+        # New listings must be within the price limit; listings already tracked stay tracked even if
+        # their price rises above it, so a price increase is reported as a change, not a removal.
+        area_items = [i for i in items if in_area(i, cfg) and
+                      (not max_price or (i.get("price") or 0) <= max_price or i["id"] in state["listings"])]
         n_events = len(state["events"])
         healthy = process_source(name, area_items, state, cfg, ts, log)
         new_events = state["events"][n_events:]

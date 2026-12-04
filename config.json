@@ -6,6 +6,7 @@
     "label": "בי\"ס אריאל שרון"
   },
   "radius_m": 1200,
+  "max_price": 3100000,
   "neighbourhood_keywords": [
     "אילון"
   ],

@@ -4,210 +4,548 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>מעקב דירות</title>
+<script>
+  // theme before first paint: saved preference, else the system's
+  (function(){try{var p=localStorage.getItem('dw-theme')||'system';var d=p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&family=Rubik:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
+/* ------------------------------------------------------------------ tokens (Trigger design system) */
 :root{
-  --bg:#f5f6f8;--card:#fff;--ink:#14171f;--muted:#68707f;--line:#e4e7ec;
-  --new:#1f8f5f;--new-bg:#e5f5ee;--gone:#c2413b;--gone-bg:#fbeaea;
-  --down:#1f8f5f;--up:#c2413b;--chg-bg:#fff4e0;--chg:#b26a00;
-  --relist:#5b4bd6;--relist-bg:#eeebff;--back:#0b6fb8;--back-bg:#e6f1fa;
-  --accent:#14171f;--shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --paper:#f6f7f9;--surface:#fff;--surface-2:#eef0f3;--line:#e1e3e8;--line-strong:#cbced5;--rule:#d8dbe0;
+  --ink:#1c1d21;--ink-2:#43464e;--muted:#62666f;--up:#1f62a8;--down:#bd4225;--warn:#8a5a0a;
+  --grid:rgba(28,29,33,.16);--scrim:rgba(20,21,24,.52);
+  --badge-teal:#0f766e;--badge-cyan:#0b6e8a;--badge-violet:#7048c0;--badge-rose:#a83a5e;--badge-gold:#7f6a00;--badge-slate:#56606e;
+  --shadow:0 1px 2px rgba(28,29,33,.05),0 1px 1px rgba(28,29,33,.03);
+  --shadow-pop:0 20px 25px -5px rgba(28,29,33,.12),0 8px 10px -6px rgba(28,29,33,.1);
+  --sidebar:232px;--content-max:1240px;--gutter:20px;--grid-pitch:22px;
+  --font-sans:"Libre Franklin","Rubik",ui-sans-serif,system-ui,sans-serif;
+  --font-serif:"Newsreader","Rubik",Georgia,serif;
+  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0f1115;--card:#181b22;--ink:#eef0f4;--muted:#9aa2b1;--line:#2a2f3a;
-  --new:#4cc38a;--new-bg:#163126;--gone:#f07167;--gone-bg:#3a1d1c;--down:#4cc38a;--up:#f07167;
-  --chg-bg:#36290f;--chg:#f0b75a;--relist:#a99bff;--relist-bg:#262046;--back:#6cb6ff;--back-bg:#162a3d;
-  --accent:#eef0f4;--shadow:none}}
+:root[data-theme="dark"]{
+  --paper:#1c1d21;--surface:#232429;--surface-2:#2a2b31;--line:#33353c;--line-strong:#43454d;--rule:#3a3c43;
+  --ink:#eceef1;--ink-2:#c3c6cd;--muted:#9a9ea8;--up:#6aa8ec;--down:#f0886a;--warn:#e2a646;
+  --grid:rgba(236,238,241,.13);--scrim:rgba(6,7,9,.7);
+  --badge-teal:#3fc1b0;--badge-cyan:#4fc0dc;--badge-violet:#b39af2;--badge-rose:#ee8fac;--badge-gold:#d8c050;--badge-slate:#a2acba;
+  --shadow:0 1px 2px rgba(0,0,0,.35);--shadow-pop:0 20px 25px -5px rgba(0,0,0,.5),0 8px 10px -6px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+/* ------------------------------------------------------------------ base */
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Heebo,system-ui,sans-serif}
-header{padding:20px 16px 8px;max-width:1200px;margin:auto}
-h1{margin:0;font-size:24px;font-weight:800}
-.sub{color:var(--muted);font-size:14px}
-.status{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--new)}
-.dot.warn{background:var(--gone)}
-main{max-width:1200px;margin:auto;padding:8px 16px 40px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);cursor:pointer;text-align:right;color:inherit;font:inherit}
-.stat b{display:block;font-size:26px;font-weight:800;line-height:1.1}
-.stat span{color:var(--muted);font-size:13px}
-.stat.active{outline:2px solid var(--accent)}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;background:none;padding:7px 12px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer}
-.seg button.on{background:var(--accent);color:var(--bg)}
-select,input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
-.layout{display:grid;grid-template-columns:1fr 420px;gap:14px;align-items:start}
-#map{height:560px;border-radius:12px;border:1px solid var(--line);position:sticky;top:12px;z-index:0}
-@media (max-width:900px){.layout{grid-template-columns:1fr}#map{height:320px;position:static;order:-1}}
-.day{font-size:13px;font-weight:700;color:var(--muted);margin:16px 2px 6px}
-.item{display:grid;grid-template-columns:92px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;box-shadow:var(--shadow);cursor:pointer}
-.item:hover{border-color:var(--muted)}
-.item.sel{outline:2px solid var(--accent)}
-.thumb{width:92px;height:76px;border-radius:8px;background:var(--line) center/cover no-repeat}
-.row1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.addr{font-weight:700}
-.tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px}
-.t-new{background:var(--new-bg);color:var(--new)}.t-removed{background:var(--gone-bg);color:var(--gone)}
-.t-price_change{background:var(--chg-bg);color:var(--chg)}.t-relisted{background:var(--relist-bg);color:var(--relist)}
-.t-back{background:var(--back-bg);color:var(--back)}.t-active{background:var(--line);color:var(--muted)}
-.meta{color:var(--muted);font-size:13px}
-.price{font-weight:800;font-size:16px}
-.old{text-decoration:line-through;color:var(--muted);font-weight:400;font-size:13px;margin-inline-start:6px}
-.delta.down{color:var(--down)}.delta.up{color:var(--up)}
-.delta{font-size:13px;font-weight:700;margin-inline-start:6px}
-.empty{padding:40px 16px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px}
-dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-.dlg-img{height:200px;background:var(--line) center/cover no-repeat}
-.dlg-body{padding:16px}
-.dlg-body h2{margin:0 0 4px;font-size:20px}
-.facts{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:14px;margin:6px 0 12px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td{padding:6px 4px;border-top:1px solid var(--line)}
-.btns{display:flex;gap:8px;margin-top:14px}
-.btn{flex:1;text-align:center;padding:10px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;background:none;font:inherit;cursor:pointer}
-.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-svg.spark{width:100%;height:70px;display:block;margin:4px 0 8px}
-.leaflet-container{font:inherit}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:1.57;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:inherit}
+svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums lining-nums;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.kicker{font-size:12px;line-height:1.36;font-weight:600;letter-spacing:.01em;color:var(--muted)}
+.kicker-micro{font-size:10px;line-height:1.4}
+.headline{font-family:var(--font-serif);font-weight:500;text-wrap:balance;margin:0}
+.t-large{font-size:36px;line-height:1.16}.t-title2{font-size:24px;line-height:1.24}.t-title3{font-size:20px;line-height:1.25}
+.dek{font-family:var(--font-serif);color:var(--ink-2);font-size:18px;line-height:1.5;max-width:62ch;margin:10px 0 0;text-wrap:pretty}
+.callout{font-size:14px;line-height:1.46}.footnote{font-size:13px;line-height:1.42}.caption{font-size:12px;line-height:1.36}
+.muted{color:var(--muted)}
+.rule{border:0;border-top:1px solid var(--rule);margin:24px 0}
+/* ------------------------------------------------------------------ app frame */
+.app{display:grid;grid-template-columns:var(--sidebar) 1fr;height:100%}
+.sidebar{background:var(--paper);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.nameplate{padding:20px 20px 24px}
+.nameplate .headline{font-size:24px;line-height:1}
+.nameplate .kicker{margin-top:6px}
+.nav{list-style:none;margin:0;padding:0 12px 12px;flex:1;overflow-y:auto;overscroll-behavior:contain}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav>li+li{margin-top:20px}
+.nav .kicker{padding:0 10px 4px;cursor:default;user-select:none}
+.nav-item{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none;transition:background-color .15s,color .15s;border:0;background:none;width:100%;cursor:pointer}
+.nav-item:hover{background:var(--surface-2);color:var(--ink)}
+.nav-item[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.nav-item svg{opacity:.8}
+.nav-item .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+.nav-count{font-size:12px;font-weight:600;color:var(--muted);min-width:20px;text-align:center}
+.nav-count.hot{color:var(--ink);background:var(--surface-2);border-radius:999px;padding:0 6px}
+.sidebar-foot{border-top:1px solid var(--line);padding:12px}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.topbar{flex-shrink:0;border-bottom:1px solid color-mix(in oklab,var(--line) 70%,transparent);background:var(--paper);position:relative;z-index:30}
+.topbar-in{max-width:var(--content-max);margin:auto;height:56px;display:flex;align-items:center;gap:12px;padding:0 var(--gutter)}
+.menu-btn{display:none;border:0;background:none;padding:6px;border-radius:6px;color:var(--ink-2);cursor:pointer;margin-inline-start:-4px}
+.menu-btn:hover{background:var(--surface-2)}
+.search{flex:1;max-width:320px;display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted)}
+.search input{border:0;outline:0;background:none;flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink)}
+.search:focus-within{border-color:var(--line-strong);box-shadow:0 0 0 3px color-mix(in oklab,var(--up) 18%,transparent)}
+.kbd{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted);font-family:var(--font-sans)}
+.top-end{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 color-mix(in oklab,var(--up) 50%,transparent);animation:pulse 2.4s infinite}
+.live-dot.bad{background:var(--down);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--up) 45%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.scroll{flex:1;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;position:relative}
+.grid-fade{position:absolute;inset:0 0 auto 0;height:520px;pointer-events:none;
+  background-image:radial-gradient(circle at center,var(--grid) 1px,transparent 1.5px);background-size:var(--grid-pitch) var(--grid-pitch);background-position:center top;
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent);mask-image:linear-gradient(to bottom,#000,transparent)}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:radial-gradient(circle at center,var(--grid) 1px,transparent 1.5px);background-size:var(--grid-pitch) var(--grid-pitch);
+  -webkit-mask-image:radial-gradient(ellipse 55% 60% at 0% 100%,#000 0%,rgb(0 0 0/.55) 35%,transparent 100%);mask-image:radial-gradient(ellipse 55% 60% at 0% 100%,#000 0%,rgb(0 0 0/.55) 35%,transparent 100%)}
+.page{position:relative;max-width:var(--content-max);margin:auto;padding:48px var(--gutter) 96px}
+@media (min-width:768px){:root{--gutter:32px}}
+@media (min-width:1200px){:root{--gutter:48px}}
+/* ------------------------------------------------------------------ components */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.card-head{padding:20px 20px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.card-head .headline{font-size:20px;line-height:1.25;margin-top:2px}
+.seg{display:inline-flex;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:2px;gap:2px}
+.seg button{border:0;background:none;height:28px;padding:0 9px;border-radius:6px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 24px}
+.toolbar .spacer{flex:1}
+.field{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;color:var(--muted)}
+.field input{border:0;outline:0;background:none;width:96px;font:inherit;color:var(--ink)}
+.badge{--h:var(--badge-slate);display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:6px;
+  background:color-mix(in oklab,var(--h) 14%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--h) 32%,transparent);
+  font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--h)}
+.b-new{--h:var(--badge-teal)}.b-price_change{--h:var(--badge-gold)}.b-relisted{--h:var(--badge-violet)}.b-removed{--h:var(--badge-rose)}.b-back{--h:var(--badge-cyan)}.b-active{--h:var(--badge-slate)}
+/* stat strip: ruled grid, figures separated by hairlines, none on the outer edges */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin:0 0 32px}
+.stat{background:var(--paper);padding:12px 16px;text-align:start;border:0;cursor:pointer;color:inherit;transition:background-color .15s}
+.stat:first-child{padding-inline-start:0}.stat:last-child{padding-inline-end:0}
+.stat:hover .headline{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.stat .headline{font-size:30px;line-height:1.15;display:flex;align-items:center;gap:8px}
+.stat .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.stat .footnote{color:var(--muted);margin-top:2px}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){padding-inline-end:0}.stat:nth-child(3){padding-inline-start:0}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px;align-items:start}
+.sticky{position:sticky;top:24px}
+@media (max-width:1100px){.cols{grid-template-columns:1fr}.sticky{position:static}}
+/* feed rows inside a card */
+.day{padding:14px 20px 6px;border-top:1px solid var(--line)}
+.day:first-child{border-top:0}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 20px;cursor:pointer;transition:background-color .12s;border:0;background:none;width:100%;text-align:start}
+.row:hover{background:color-mix(in oklab,var(--surface-2) 70%,transparent)}
+.row.sel{background:var(--surface-2)}
+.thumb{width:64px;height:52px;border-radius:8px;background:var(--surface-2) center/cover no-repeat;box-shadow:inset 0 0 0 1px var(--line)}
+.row-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.addr{font-weight:600;font-size:15px}
+.facts{font-size:13px;color:var(--muted)}
+.row-end{text-align:end}
+.price{font-weight:600;font-size:15px}
+.was{font-size:12px;color:var(--muted);text-decoration:line-through}
+.delta{font-size:12px;font-weight:600}
+.delta.good{color:var(--up)}.delta.bad{color:var(--down)}
+.empty{padding:48px 24px;text-align:center}
+.empty .headline{font-size:20px}
+.empty p{color:var(--muted);margin:6px auto 0;max-width:42ch}
+.linkbtn{border:0;background:none;color:var(--up);cursor:pointer;padding:0;font:inherit;text-decoration:underline;text-underline-offset:3px}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-size:12px;font-weight:600;color:var(--muted);text-align:start;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+.tbl th:first-child,.tbl td:first-child{padding-inline-start:20px}.tbl th:last-child,.tbl td:last-child{padding-inline-end:20px}
+.tbl th[aria-sort] .arr{opacity:1}.tbl th .arr{opacity:0;font-size:10px}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{cursor:pointer}.tbl tbody tr:hover{background:color-mix(in oklab,var(--surface-2) 70%,transparent)}
+.tbl-wrap{overflow-x:auto}
+/* map */
+#map{height:520px;border-radius:0 0 12px 12px;z-index:0}
+.map-full #map{height:calc(100vh - 330px);min-height:420px}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.leaflet-container{font:inherit;background:var(--surface-2)}
+:root[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.6)}
+.leaflet-tooltip{font-family:var(--font-sans);font-size:13px}
+/* settings */
+.dl{display:grid;grid-template-columns:160px 1fr;gap:0;margin:0}
+.dl dt,.dl dd{padding:12px 20px;border-top:1px solid var(--line);margin:0;font-size:14px}
+.dl dt{color:var(--muted)}
+.ok{color:var(--up)}.fail{color:var(--down)}
+/* drawer */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100vw);background:var(--surface);z-index:70;box-shadow:var(--shadow-pop);
+  transform:translateX(-100%);transition:transform .28s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 14px 20px;border-bottom:1px solid var(--line)}
+.icon-btn{border:0;background:none;padding:6px;border-radius:6px;color:var(--ink-2);cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{background:var(--surface-2)}
+.drawer-body{flex:1;overflow-y:auto;padding:0 0 24px}
+.hero{height:220px;background:var(--surface-2) center/cover no-repeat}
+.d-sec{padding:16px 20px;border-bottom:1px solid var(--line)}
+.d-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.d-facts div{background:var(--surface);padding:10px 20px}
+.d-facts div:nth-child(3n+1){padding-inline-start:20px}
+.d-facts b{display:block;font-size:16px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn:hover{border-color:var(--line-strong)}
+svg.spark{width:100%;height:84px;display:block;color:var(--up)}
+.hist td{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.demo-bar{background:color-mix(in oklab,var(--badge-gold) 16%,var(--paper));color:var(--ink);text-align:center;font-size:13px;font-weight:600;padding:6px 12px;border-bottom:1px solid color-mix(in oklab,var(--badge-gold) 30%,transparent)}
+/* ------------------------------------------------------------------ narrow: sidebar becomes a drawer */
+@media (max-width:1023px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;top:0;bottom:0;inset-inline-start:0;width:var(--sidebar);z-index:80;transform:translateX(100%);transition:transform .28s cubic-bezier(.22,1,.36,1);box-shadow:var(--shadow-pop)}
+  .sidebar.on{transform:none}
+  .menu-btn{display:grid;place-items:center}
+  .page{padding-top:32px}
+  .t-large{font-size:30px;line-height:1.2}
+}
+@media (max-width:560px){.live .lbl-long{display:none}.search .kbd{display:none}.d-facts{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>מעקב דירות</h1>
-  <div class="sub" id="area"></div>
-  <div class="status" id="status"></div>
-</header>
-<main>
-  <div class="stats" id="stats"></div>
-  <div class="toolbar">
-    <div class="seg" id="range">
-      <button data-d="1">24 שעות</button><button data-d="3">3 ימים</button><button data-d="7" class="on">שבוע</button><button data-d="30">חודש</button><button data-d="3650">הכל</button>
+<div id="demo"></div>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="nameplate">
+      <div class="headline">דירה</div>
+      <div class="kicker">כל מודעה. ההחלטה שלך.</div>
     </div>
-    <select id="rooms"><option value="">כל מספרי החדרים</option><option value="3">3+ חדרים</option><option value="4">4+ חדרים</option><option value="5">5+ חדרים</option></select>
-    <input id="maxPrice" type="number" step="50000" placeholder="מחיר מקסימלי ₪" style="width:160px">
+    <ul class="nav" id="nav"></ul>
+    <div class="sidebar-foot" id="navFoot"></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-in">
+        <button class="menu-btn" id="menuBtn" aria-label="תפריט"><svg class="i" style="width:20px;height:20px" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <label class="search">
+          <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="חיפוש רחוב או כתובת" autocomplete="off">
+          <span class="kbd">/</span>
+        </label>
+        <div class="top-end">
+          <span class="live" id="live"></span>
+          <div class="seg" id="theme" role="tablist" aria-label="מראה"></div>
+        </div>
+      </div>
+    </header>
+    <div class="scroll" id="scroll">
+      <div class="grid-fade"></div>
+      <div class="page" id="page"></div>
+    </div>
   </div>
-  <div class="layout">
-    <section id="list"></section>
-    <div id="map"></div>
-  </div>
-</main>
-<dialog id="dlg"></dialog>
+</div>
+<div class="ambient"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const TYPES={new:'חדשה',removed:'נמחקה',price_change:'שינוי מחיר',relisted:'פורסמה מחדש במחיר אחר',back:'חזרה לפרסום',active:'פעילה'};
-const COLORS={new:'#1f8f5f',removed:'#c2413b',price_change:'#d48806',relisted:'#5b4bd6',back:'#0b6fb8',active:'#8a93a3'};
-const st={days:7,view:'events',rooms:'',maxPrice:'',sel:null};
-let D,byId={},map,layer;
-const fmt=n=>n==null?'—':'₪'+Math.round(n).toLocaleString('he-IL');
-const short=n=>n==null?'—':(n>=1e6?'₪'+(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':'₪'+Math.round(n/1000)+'K');
-const dt=s=>new Date(s);
-const dayLabel=d=>{const t=new Date();t.setHours(0,0,0,0);const x=new Date(d);x.setHours(0,0,0,0);const diff=(t-x)/864e5;
-  return diff===0?'היום':diff===1?'אתמול':x.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})};
-const timeLabel=d=>dt(d).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ================================================================== icons (inline, lucide-style) */
+const ICON={
+  overview:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/>',
+  active:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/>',
+  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>',
+  new:'<path d="M12 5v14M5 12h14"/>',
+  price_change:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+  relisted:'<path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/>',
+  removed:'<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
+  monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+};
+const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}>${ICON[n]||''}</svg>`;
 
+/* ================================================================== vocabulary */
+const TYPE={new:'חדשה',price_change:'שינוי מחיר',relisted:'פורסמה מחדש',removed:'נמחקה',back:'חזרה לפרסום',active:'פעילה'};
+const HUE={new:'--badge-teal',price_change:'--badge-gold',relisted:'--badge-violet',removed:'--badge-rose',back:'--badge-cyan',active:'--badge-slate'};
+const ROUTES={
+  overview:{label:'סקירה',group:'track',icon:'overview'},
+  active:{label:'דירות פעילות',group:'track',icon:'active'},
+  map:{label:'מפה',group:'track',icon:'map'},
+  new:{label:'חדשות',group:'changes',icon:'new',type:'new'},
+  price_change:{label:'שינויי מחיר',group:'changes',icon:'price_change',type:'price_change'},
+  relisted:{label:'פורסמו מחדש',group:'changes',icon:'relisted',type:'relisted'},
+  removed:{label:'נמחקו',group:'changes',icon:'removed',type:'removed'},
+  settings:{label:'הגדרות חיפוש',group:'foot',icon:'settings'},
+};
+const RANGES=[[1,'24 שעות'],[3,'3 ימים'],[7,'שבוע'],[30,'חודש'],[3650,'הכל']];
+const RANGE_PHRASE={1:'ב-24 השעות האחרונות',3:'ב-3 הימים האחרונים',7:'השבוע',30:'החודש',3650:'מאז שהמעקב התחיל'};
+
+/* ================================================================== state + helpers */
 const DEMO=new URLSearchParams(location.search).has('demo');
-fetch((DEMO?'demo-data.json':'data.json')+'?'+Date.now()).then(r=>r.json()).then(d=>{D=d;D.listings.forEach(l=>byId[l.id]=l);init()})
- .catch(()=>{document.getElementById('list').innerHTML='<div class="empty">עדיין אין נתונים. הם יופיעו אחרי הריצה הראשונה של המעקב.</div>'});
+const st={route:'overview',days:7,rooms:'',maxPrice:'',q:'',sort:{k:'first_seen',d:-1},drawer:null};
+let D=null,byId={},map=null,mapLayer=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ils=n=>n==null?'—':`<span class="num">₪${Math.round(n).toLocaleString('he-IL')}</span>`;
+const ilsShort=n=>n==null?'—':n>=1e6?`₪${(n/1e6).toFixed(2).replace(/\.?0+$/,'')}M`:`₪${Math.round(n/1e3)}K`;
+const dt=s=>new Date(s);
+const sameDay=(a,b)=>a.toDateString()===b.toDateString();
+function dayLabel(s){const d=dt(s),t=new Date(),y=new Date(Date.now()-864e5);
+  return sameDay(d,t)?'היום':sameDay(d,y)?'אתמול':d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})}
+const timeLabel=s=>dt(s).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+const dateLabel=s=>dt(s).toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'2-digit'});
+const sinceLabel=s=>{const h=(Date.now()-dt(s))/36e5;return h<1?'לפני פחות משעה':h<24?`לפני ${Math.round(h)} שעות`:`לפני ${Math.round(h/24)} ימים`};
+const passes=l=>!!l&&(!st.rooms||(l.rooms||0)>=+st.rooms)&&(!st.maxPrice||(l.price||0)<=+st.maxPrice)&&
+  (!st.q||(l.address||'').includes(st.q)||(l.street||'').includes(st.q));
+const factsLine=l=>[l.rooms&&`${l.rooms} חד׳`,l.area&&`<span class="num">${l.area}</span> מ״ר`,(l.floor??'')!==''&&`קומה ${esc(l.floor)}`,
+  l.price&&l.area&&`${ils(l.price/l.area)} למ״ר`].filter(Boolean).join(' · ');
+const pct=(a,b)=>((b-a)/a*100);
 
-function init(){
-  if(DEMO){const b=document.createElement('div');b.textContent='מצב הדגמה: נתוני מודעות אמיתיים מקריית אילון, עם שינויים מדומים';b.style.cssText='background:#fff4e0;color:#b26a00;text-align:center;padding:6px;font-size:13px;font-weight:700';document.body.prepend(b);}
-  document.getElementById('area').textContent=D.area_name;
-  const last=D.runs[D.runs.length-1], ok=last&&Object.values(last.sources).every(s=>s.ok);
-  const lastOk=[...D.runs].reverse().find(r=>Object.values(r.sources).some(s=>s.ok));
-  document.getElementById('status').innerHTML=`<span class="dot ${ok?'':'warn'}"></span>`+
-    (ok?`עודכן ${dayLabel(last.ts)} ב-${timeLabel(last.ts)}`:`הריצה האחרונה נכשלה (${dayLabel(last.ts)} ${timeLabel(last.ts)})`+(lastOk?` · עדכון מוצלח אחרון: ${dayLabel(lastOk.ts)} ${timeLabel(lastOk.ts)}`:''));
-  document.querySelectorAll('#range button').forEach(b=>b.onclick=()=>{st.days=+b.dataset.d;document.querySelectorAll('#range button').forEach(x=>x.classList.toggle('on',x===b));render()});
-  document.getElementById('rooms').onchange=e=>{st.rooms=e.target.value;render()};
-  document.getElementById('maxPrice').oninput=e=>{st.maxPrice=e.target.value;render()};
-  map=L.map('map',{zoomControl:true}).setView([D.center.lat,D.center.lng],15);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-  L.circle([D.center.lat,D.center.lng],{radius:D.radius_m,color:'#8a93a3',weight:1,fillOpacity:.04,dashArray:'4 4'}).addTo(map);
-  L.circleMarker([D.center.lat,D.center.lng],{radius:6,color:'#14171f',fillColor:'#fff',fillOpacity:1,weight:3}).addTo(map).bindTooltip(D.center.label,{permanent:false});
-  layer=L.layerGroup().addTo(map);
-  render();
+function eventsInRange(){const since=Date.now()-st.days*864e5;return D.events.filter(e=>dt(e.ts)>=since&&passes(byId[e.id]))}
+const activeListings=()=>D.listings.filter(l=>l.status==='active'&&passes(l));
+
+/* ================================================================== boot */
+const src=DEMO?'demo-data.json':'data.json';
+fetch(src+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;D.listings.forEach(l=>byId[l.id]=l);boot()})
+  .catch(()=>{D=null;boot()});
+
+function boot(){
+  if(DEMO)$('#demo').innerHTML='<div class="demo-bar">מצב הדגמה · מודעות אמיתיות מקריית אילון, השינויים מדומים</div>';
+  if(DEMO)document.getElementById('app').style.height='calc(100% - 31px)';
+  renderTheme();
+  window.addEventListener('hashchange',route);
+  $('#menuBtn').onclick=()=>toggleNav(true);
+  $('#scrim').onclick=()=>{toggleNav(false);closeDrawer()};
+  $('#q').oninput=e=>{st.q=e.target.value.trim();render()};
+  document.addEventListener('keydown',e=>{
+    if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus()}
+    if(e.key==='Escape'){closeDrawer();toggleNav(false)}
+  });
+  route();
 }
-const passes=l=>l&&(!st.rooms||(l.rooms||0)>=+st.rooms)&&(!st.maxPrice||(l.price||0)<=+st.maxPrice);
+function route(){
+  const r=(location.hash.replace(/^#\/?/,'')||'overview').split('?')[0];
+  st.route=ROUTES[r]?r:'overview';
+  toggleNav(false);$('#scroll').scrollTo({top:0});render();
+}
+function toggleNav(on){$('#sidebar').classList.toggle('on',on);$('#scrim').classList.toggle('on',on||!!st.drawer)}
 
-function render(){
-  const since=Date.now()-st.days*864e5;
-  const evs=D.events.filter(e=>dt(e.ts)>=since&&passes(byId[e.id]));
+/* ================================================================== theme */
+function renderTheme(){
+  let pref='system';try{pref=localStorage.getItem('dw-theme')||'system'}catch(e){}
+  const opts=[['light','sun','בהיר'],['dark','moon','כהה'],['system','monitor','לפי המערכת']];
+  $('#theme').innerHTML=opts.map(([v,i,t])=>`<button role="tab" aria-selected="${v===pref}" title="${t}" data-v="${v}">${ic(i,14)}</button>`).join('');
+  $('#theme').querySelectorAll('button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('dw-theme',b.dataset.v)}catch(e){}
+    const d=b.dataset.v==='dark'||(b.dataset.v==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme=d?'dark':'light';renderTheme()});
+}
+
+/* ================================================================== chrome: sidebar + live status */
+function renderChrome(){
+  const evs=D?eventsInRange():[];
   const cnt=t=>evs.filter(e=>e.type===t).length;
-  const active=D.listings.filter(l=>l.status==='active'&&passes(l));
-  const cards=[['events','כל השינויים',evs.length],['new','חדשות',cnt('new')],['price_change','שינויי מחיר',cnt('price_change')],
-    ['relisted','פורסמו מחדש',cnt('relisted')],['removed','נמחקו',cnt('removed')],['active','פעילות כרגע',active.length]];
-  document.getElementById('stats').innerHTML=cards.map(([k,l,n])=>`<button class="stat ${st.view===k?'active':''}" data-v="${k}"><b>${n}</b><span>${l}</span></button>`).join('');
-  document.querySelectorAll('.stat').forEach(b=>b.onclick=()=>{st.view=b.dataset.v;render()});
-
-  let rows;
-  if(st.view==='active') rows=active.sort((a,b)=>(b.first_seen||'').localeCompare(a.first_seen||'')).map(l=>({l,type:'active',ts:l.first_seen}));
-  else rows=evs.filter(e=>st.view==='events'||e.type===st.view).sort((a,b)=>b.ts.localeCompare(a.ts)).map(e=>({e,l:byId[e.id],type:e.type,ts:e.ts}));
-
-  const el=document.getElementById('list');
-  if(!rows.length){
-    const first=D.runs.length<=1||D.events.length===0;
-    el.innerHTML=`<div class="empty">${first&&st.view!=='active'?'המעקב התחיל לאחרונה. כל הדירות שנמצאו בריצה הראשונה נשמרו כנקודת התחלה, ומעכשיו יופיעו כאן רק שינויים.<br><br>בינתיים אפשר לראות את <a href="#" onclick="st.view=\'active\';render();return false">כל הדירות הפעילות</a>.':'אין שינויים בטווח הזמן הזה.'}</div>`;
-  } else {
-    let html='',lastDay='';
-    for(const r of rows){
-      const d=dayLabel(r.ts); if(st.view!=='active'&&d!==lastDay){html+=`<div class="day">${d}</div>`;lastDay=d}
-      html+=itemHtml(r);
-    }
-    el.innerHTML=html;
-    el.querySelectorAll('.item').forEach(n=>n.onclick=()=>openDlg(n.dataset.id));
-  }
-  layer.clearLayers();
-  const seen=new Set();
-  rows.forEach(r=>{const l=r.l;if(!l||l.lat==null||seen.has(l.id))return;seen.add(l.id);
-    L.circleMarker([l.lat,l.lng],{radius:7,color:'#fff',weight:2,fillColor:COLORS[r.type],fillOpacity:.95})
-     .addTo(layer).bindTooltip(`${esc(l.address)} · ${short(l.price)}`).on('click',()=>openDlg(l.id));});
+  const counts={active:D?activeListings().length:0,new:cnt('new'),price_change:cnt('price_change'),relisted:cnt('relisted'),removed:cnt('removed')};
+  const item=k=>{const r=ROUTES[k],c=counts[k];
+    return `<li><a class="nav-item" href="#/${k==='overview'?'':k}" ${st.route===k?'aria-current="page"':''}>${ic(r.icon)}<span class="lbl">${r.label}</span>${c!=null&&D?`<span class="nav-count ${r.type&&c?'hot':''}">${c}</span>`:''}</a></li>`};
+  const group=(label,keys)=>`<li><div class="kicker kicker-micro">${label}</div><ul role="group">${keys.map(item).join('')}</ul></li>`;
+  $('#nav').innerHTML=group('מעקב',['overview','active','map'])+group(`שינויים · ${RANGES.find(r=>r[0]===st.days)[1]}`,['new','price_change','relisted','removed']);
+  $('#navFoot').innerHTML=`<ul style="list-style:none;margin:0;padding:0">${item('settings')}</ul>`;
+  let live='';
+  if(D&&D.runs.length){
+    const last=D.runs[D.runs.length-1],ok=Object.values(last.sources).every(s=>s.ok);
+    live=`<span class="live-dot ${ok?'':'bad'}"></span><span>${ok?'עודכן':'הריצה האחרונה נכשלה'} <span class="lbl-long">${sinceLabel(last.ts)}</span></span>`;
+  } else live='<span class="live-dot bad"></span><span>אין עדיין נתונים</span>';
+  $('#live').innerHTML=live;
 }
 
-function priceLine(r){
-  const e=r.e,l=r.l;
+/* ================================================================== page pieces */
+function header(kicker,title,dek){
+  return `<header><div class="kicker">${kicker}</div><h1 class="headline t-large" style="margin-top:6px">${title}</h1>${dek?`<p class="dek">${dek}</p>`:''}</header><hr class="rule">`;
+}
+function seg(id,opts,val){return `<div class="seg" role="tablist" id="${id}">${opts.map(([v,l])=>`<button role="tab" data-v="${v}" aria-selected="${String(v)===String(val)}">${l}</button>`).join('')}</div>`}
+function toolbar({range=true}={}){
+  return `<div class="toolbar">${range?seg('rng',RANGES,st.days):''}
+    ${seg('rms',[['','כל הדירות'],['3','3+ חד׳'],['4','4+ חד׳'],['5','5+ חד׳']],st.rooms)}
+    <label class="field">עד ₪<input id="mx" type="number" inputmode="numeric" step="50000" placeholder="${D&&D.max_price?D.max_price.toLocaleString('he-IL'):'מחיר'}" value="${esc(st.maxPrice)}"></label></div>`;
+}
+function bindToolbar(){
+  document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{st.days=+b.dataset.v;render()});
+  document.querySelectorAll('#rms button').forEach(b=>b.onclick=()=>{st.rooms=b.dataset.v;render()});
+  const mx=$('#mx');if(mx)mx.onchange=e=>{st.maxPrice=e.target.value;render()};
+}
+function statStrip(evs){
+  const n=t=>evs.filter(e=>e.type===t).length;
+  const drops=evs.filter(e=>e.type==='price_change'&&e.new_price<e.old_price);
+  const avgDrop=drops.length?drops.reduce((s,e)=>s+pct(e.old_price,e.new_price),0)/drops.length:0;
+  const act=activeListings();
+  const med=(a=>a.length?a.sort((x,y)=>x-y)[Math.floor(a.length/2)]:null)(act.filter(l=>l.price&&l.area).map(l=>l.price/l.area));
+  const fig=(route,hue,val,cap,label)=>`<button class="stat" onclick="location.hash='#/${route}'"><div class="kicker">${label}</div>
+    <div class="headline"><span class="dot" style="background:var(${hue})"></span><span class="num">${val}</span></div><div class="footnote">${cap}</div></button>`;
+  return `<div class="stats">
+    ${fig('new',HUE.new,n('new'),n('new')?'מודעות שלא היו קודם':'אין מודעות חדשות','חדשות')}
+    ${fig('price_change',HUE.price_change,n('price_change'),drops.length?`${drops.length} ירידות · ממוצע ${Math.abs(avgDrop).toFixed(1)}%`:'המחירים יציבים','שינויי מחיר')}
+    ${fig('removed',HUE.removed,n('removed')+n('relisted'),`${n('removed')} ירדו · ${n('relisted')} פורסמו מחדש`,'יצאו מהשוק')}
+    ${fig('active',HUE.active,act.length,med?`חציון ${ilsShort(med)} למ״ר`:'—','פעילות כרגע')}
+  </div>`;
+}
+function priceCell(e,l){
   if(e&&(e.type==='price_change'||e.type==='relisted')){
-    const diff=e.new_price-e.old_price,pct=diff/e.old_price*100;
-    return `<span class="price">${fmt(e.new_price)}</span><span class="old">${fmt(e.old_price)}</span><span class="delta ${diff<0?'down':'up'}">${diff<0?'▼':'▲'} ${Math.abs(pct).toFixed(1)}%</span>`;
+    const p=pct(e.old_price,e.new_price),good=p<0;
+    return `<div class="price">${ils(e.new_price)}</div><div><span class="was">${ils(e.old_price)}</span> <span class="delta ${good?'good':'bad'}">${good?'▼':'▲'} <span class="num">${Math.abs(p).toFixed(1)}%</span></span></div>`;
   }
-  if(e&&e.type==='removed') return `<span class="price">${fmt(e.old_price)}</span>`;
-  return `<span class="price">${fmt(l.price)}</span>`;
+  if(e&&e.type==='removed')return `<div class="price muted">${ils(e.old_price)}</div><div class="caption muted">מחיר אחרון</div>`;
+  return `<div class="price">${ils(l.price)}</div>`;
 }
-function itemHtml(r){
-  const l=r.l; if(!l) return '';
-  const facts=[l.rooms&&`${l.rooms} חד׳`,l.area&&`${l.area} מ״ר`,l.floor!=null&&l.floor!==''&&`קומה ${l.floor}`,l.price&&l.area&&`${fmt(l.price/l.area)} למ״ר`,l.poc==='agent'?'תיווך':l.poc==='private'?'פרטי':null].filter(Boolean).join(' · ');
-  return `<div class="item" data-id="${esc(l.id)}"><div class="thumb" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
-   <div><div class="row1"><span class="tag t-${r.type}">${TYPES[r.type]}</span><span class="addr">${esc(l.address)}</span></div>
-   <div>${priceLine(r)}</div><div class="meta">${facts}${st.view!=='active'?' · '+timeLabel(r.ts):''}</div></div></div>`;
+function feedRows(rows){
+  if(!rows.length)return '';
+  let html='',last='';
+  for(const r of rows){
+    const l=byId[r.id];if(!l)continue;
+    const d=dayLabel(r.ts);
+    if(d!==last){html+=`<div class="day kicker">${d}</div>`;last=d}
+    html+=`<button class="row ${st.drawer===l.id?'sel':''}" data-id="${esc(l.id)}">
+      <div class="thumb" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
+      <div style="min-width:0"><div class="row-top"><span class="badge b-${r.type}">${TYPE[r.type]}</span><span class="addr">${esc(l.address)}</span></div>
+      <div class="facts">${factsLine(l)} · ${timeLabel(r.ts)}</div></div>
+      <div class="row-end">${priceCell(r,l)}</div></button>`;
+  }
+  return html;
 }
+function emptyState(title,text){return `<div class="empty"><div class="headline">${title}</div><p>${text}</p></div>`}
+function mapCard(title='מפה',full=false){
+  return `<section class="card ${full?'map-full':''}"><div class="card-head"><div><div class="kicker">סביבת החיפוש</div><div class="headline">${title}</div></div>
+    <div class="legend">${['new','price_change','relisted','removed'].map(t=>`<span class="badge b-${t}">${ROUTES[t].label}</span>`).join('')}</div></div><div id="map"></div></section>`;
+}
+function drawMap(points){
+  const el=$('#map');if(!el||!window.L)return;
+  if(map){map.remove();map=null}
+  map=L.map(el,{zoomControl:true,attributionControl:true}).setView([D.center.lat,D.center.lng],15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+  const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  L.circle([D.center.lat,D.center.lng],{radius:D.radius_m,color:css('--muted'),weight:1,fillOpacity:.04,dashArray:'4 4'}).addTo(map);
+  L.circleMarker([D.center.lat,D.center.lng],{radius:6,color:css('--ink'),fillColor:css('--surface'),fillOpacity:1,weight:3}).addTo(map).bindTooltip(D.center.label);
+  mapLayer=L.layerGroup().addTo(map);
+  const seen=new Set(),bounds=[];
+  points.forEach(({l,type})=>{if(!l||l.lat==null||seen.has(l.id))return;seen.add(l.id);bounds.push([l.lat,l.lng]);
+    L.circleMarker([l.lat,l.lng],{radius:type==='active'?5:7,color:css('--surface'),weight:2,fillColor:css(HUE[type]),fillOpacity:type==='active'?.7:.95})
+     .addTo(mapLayer).bindTooltip(`${esc(l.address)} · ${ilsShort(l.price)}`).on('click',()=>openDrawer(l.id))});
+  setTimeout(()=>map.invalidateSize(),50);
+}
+function bindRows(){document.querySelectorAll('[data-id]').forEach(n=>n.onclick=()=>openDrawer(n.dataset.id))}
+
+/* ================================================================== pages */
+function pageOverview(type){
+  const evs=eventsInRange();
+  const rows=evs.filter(e=>!type||e.type===type).sort((a,b)=>b.ts.localeCompare(a.ts));
+  const phrase=RANGE_PHRASE[st.days];
+  let kicker,title,dek;
+  if(!type){
+    kicker='סקירה';
+    title=evs.length?`${evs.length} שינויים ${phrase}`:`שקט ${phrase}`;
+    dek=`${esc(D.area_name)}${D.max_price?`, עד ${ils(D.max_price)}`:''}. כל שינוי במודעות מופיע כאן: מה עלה, מה ירד מחיר ומה נמכר או הוסר.`;
+  } else {
+    const r=ROUTES[type];kicker=r.label;
+    const T={new:['מודעות חדשות','מודעות','שלא היו קודם באזור ובטווח המחיר שלך.'],
+      price_change:['מודעות ששינו מחיר','שינויי מחיר','באותה מודעה. ירידה מסומנת בכחול.'],
+      relisted:['דירות שפורסמו מחדש','מודעות','לאותה דירה (אותה כתובת, חדרים, קומה ושטח) במחיר אחר מהמודעה הקודמת.'],
+      removed:['מודעות שירדו','מודעות','שלא הופיעו בשתי בדיקות רצופות: נמכרו, הוסרו או פגו.']}[type];
+    title=rows.length?`${rows.length} ${T[1]} ${phrase}`:`אין ${r.label} ${phrase}`;
+    dek=`${T[0]} ${T[2]}`;
+  }
+  const baseline=D.events.length===0;
+  const body=rows.length?feedRows(rows):baseline?emptyState('המעקב התחיל','כל הדירות שנמצאו בבדיקה הראשונה נשמרו כנקודת התחלה. מעכשיו כל שינוי יופיע כאן.')
+    :emptyState('אין שינויים בטווח הזה',`אפשר להרחיב את טווח הזמן או לעבור ל<button class="linkbtn" onclick="location.hash='#/active'">דירות הפעילות</button>.`);
+  $('#page').innerHTML=header(kicker,title,dek)+toolbar()+(type?'':statStrip(evs))+
+    `<div class="cols"><section class="card"><div class="card-head"><div><div class="kicker">${type?ROUTES[type].label:'פיד שינויים'}</div><div class="headline">לפי סדר הזמן</div></div><span class="caption muted">לחיצה פותחת את פרטי הדירה</span></div>${body}</section>
+     <div class="sticky">${mapCard()}</div></div>`;
+  bindToolbar();bindRows();
+  drawMap(rows.map(e=>({l:byId[e.id],type:e.type})));
+}
+function pageActive(){
+  const act=activeListings();
+  const k=st.sort.k,d=st.sort.d;
+  const val=l=>k==='ppm'?(l.price&&l.area?l.price/l.area:0):k==='address'?(l.address||''):(l[k]??'');
+  act.sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==='string'?x.localeCompare(y,'he'):x-y)*d});
+  const cols=[['address','כתובת'],['rooms','חדרים'],['area','מ״ר'],['floor','קומה'],['price','מחיר'],['ppm','₪ למ״ר'],['first_seen','במעקב מאז']];
+  const prices=act.map(l=>l.price).filter(Boolean);
+  const dek=act.length?`טווח מחירים ${ils(Math.min(...prices))} עד ${ils(Math.max(...prices))}. לחיצה על כותרת עמודה ממיינת.`:'';
+  $('#page').innerHTML=header('דירות פעילות',`${act.length} דירות בשוק עכשיו`,dek)+toolbar({range:false})+
+    `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(([c,l])=>`<th data-k="${c}" ${k===c?`aria-sort="${d>0?'ascending':'descending'}"`:''}>${l} <span class="arr">${k===c?(d>0?'▲':'▼'):'▼'}</span></th>`).join('')}</tr></thead>
+    <tbody>${act.map(l=>`<tr data-id="${esc(l.id)}"><td><b>${esc(l.address)}</b>${l.relist_of?' <span class="badge b-relisted">פורסמה מחדש</span>':''}</td><td><span class="num">${l.rooms??'—'}</span></td><td><span class="num">${l.area??'—'}</span></td>
+      <td>${esc(l.floor??'—')}</td><td><b>${ils(l.price)}</b></td><td>${l.price&&l.area?ils(l.price/l.area):'—'}</td><td class="muted">${l.baseline?'תחילת המעקב':dateLabel(l.first_seen)}</td></tr>`).join('')}</tbody></table></div>
+    ${act.length?'':emptyState('אין דירות שמתאימות לסינון','אפשר לשנות את מספר החדרים או את המחיר.')}</section>`;
+  bindToolbar();bindRows();
+  document.querySelectorAll('.tbl th').forEach(th=>th.onclick=()=>{const c=th.dataset.k;st.sort={k:c,d:st.sort.k===c?-st.sort.d:(c==='address'?1:-1)};render()});
+}
+function pageMap(){
+  const evs=eventsInRange();
+  const evIds=new Set(evs.map(e=>e.id));
+  const pts=[...evs.map(e=>({l:byId[e.id],type:e.type})),...activeListings().filter(l=>!evIds.has(l.id)).map(l=>({l,type:'active'}))];
+  $('#page').innerHTML=header('מפה','איפה הדירות',`העיגול הוא רדיוס של <span class="num">${(D.radius_m/1000).toFixed(1)}</span> ק״מ סביב ${esc(D.center.label)}. נקודות אפורות הן דירות פעילות בלי שינוי ${RANGE_PHRASE[st.days]}.`)+toolbar()+mapCard('כל הדירות',true);
+  bindToolbar();drawMap(pts);
+}
+function pageSettings(){
+  const runs=[...D.runs].reverse().slice(0,20);
+  $('#page').innerHTML=header('הגדרות חיפוש','מה המעקב בודק','ההגדרות נשמרות בקובץ <span class="num">config.json</span> ב-GitHub. שינוי שם נכנס לתוקף בבדיקה הבאה.')+
+   `<div class="cols"><section class="card"><div class="card-head"><div><div class="kicker">אזור ומחיר</div><div class="headline">החיפוש</div></div>
+     <a class="btn" href="https://github.com/tamirdgani/dira-watch/edit/main/config.json" target="_blank" rel="noopener">${ic('ext',14)} עריכה</a></div>
+     <dl class="dl"><dt>אזור</dt><dd>${esc(D.area_name)}</dd><dt>מרכז</dt><dd>${esc(D.center.label)}</dd>
+     <dt>רדיוס</dt><dd><span class="num">${D.radius_m.toLocaleString('he-IL')}</span> מטר</dd>
+     <dt>מחיר מקסימלי</dt><dd>${D.max_price?ils(D.max_price):'ללא הגבלה'}</dd>
+     <dt>מקור</dt><dd>מדלן, עמוד השכונה</dd><dt>תדירות</dt><dd>פעמיים ביום</dd>
+     <dt>מודעה נמחקה</dt><dd>אחרי שתי בדיקות רצופות שבהן לא הופיעה</dd></dl></section>
+    <section class="card"><div class="card-head"><div><div class="kicker">היסטוריה</div><div class="headline">בדיקות אחרונות</div></div></div>
+     <div class="tbl-wrap"><table class="tbl" style="cursor:default"><thead><tr><th>מתי</th><th>תוצאה</th><th>מודעות</th><th>שינויים</th></tr></thead><tbody>
+     ${runs.map(r=>{const s=Object.values(r.sources)[0]||{};return `<tr style="cursor:default"><td>${dateLabel(r.ts)} ${timeLabel(r.ts)}</td>
+      <td class="${s.ok?'ok':'fail'}">${s.ok?'הצליחה':'נכשלה'}</td><td><span class="num">${s.in_area??'—'}</span></td><td><span class="num">${s.events??'—'}</span></td></tr>`}).join('')}
+     </tbody></table></div></section></div>`;
+}
+function pageNoData(){
+  $('#page').innerHTML=header('סקירה','עדיין אין נתונים','הדשבורד יתמלא אחרי הבדיקה המוצלחת הראשונה. בינתיים אפשר לראות איך הוא נראה עם נתונים לדוגמה.')+
+    emptyState('אין עדיין בדיקה מוצלחת',`<a class="linkbtn" href="?demo">לפתוח את מצב ההדגמה</a>`);
+}
+function render(){
+  renderChrome();
+  if(!D){pageNoData();return}
+  const r=ROUTES[st.route];
+  if(st.route==='active')pageActive();
+  else if(st.route==='map')pageMap();
+  else if(st.route==='settings')pageSettings();
+  else pageOverview(r.type);
+  document.title=`${r.label} · מעקב דירות`;
+}
+
+/* ================================================================== apartment drawer */
 function spark(h){
-  const pts=h.filter(x=>x.price);if(pts.length<2)return '';
-  const xs=pts.map(p=>+dt(p.date)),ys=pts.map(p=>p.price),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-  const X=x=>8+(x1===x0?0:(x-x0)/(x1-x0))*484,Y=y=>62-(y1===y0?24:(y-y0)/(y1-y0)*50);
-  let d='';pts.forEach((p,i)=>{const x=X(+dt(p.date)),y=Y(p.price);d+=i?`H${x}V${y}`:`M${x} ${y}`});
-  return `<svg class="spark" viewBox="0 0 500 70" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`;
+  const p=h.filter(x=>x.price);if(p.length<2)return '';
+  const xs=p.map(x=>+dt(x.date)),ys=p.map(x=>x.price),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const X=x=>8+(x1===x0?0:(x-x0)/(x1-x0))*384,Y=y=>72-(y1===y0?30:(y-y0)/(y1-y0)*60);
+  let d='';p.forEach((q,i)=>{const x=X(+dt(q.date)),y=Y(q.price);d+=i?`H${x.toFixed(1)}V${y.toFixed(1)}`:`M${x.toFixed(1)} ${y.toFixed(1)}`});
+  const lx=X(xs[xs.length-1]),ly=Y(ys[ys.length-1]);
+  return `<svg class="spark" viewBox="0 0 400 84" preserveAspectRatio="none" style="transform:scaleX(-1)"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${lx}" cy="${ly}" r="3.5" fill="currentColor"/></svg>`;
 }
-function openDlg(id){
-  const l=byId[id];if(!l)return;
+function openDrawer(id){
+  const l=byId[id];if(!l)return;st.drawer=id;
   const h=[...l.price_history].sort((a,b)=>a.date.localeCompare(b.date));
-  const evs=D.events.filter(e=>e.id===id||e.prev_id===id).sort((a,b)=>b.ts.localeCompare(a.ts));
+  const first=h[0]?.price,chg=first&&l.price&&first!==l.price?pct(first,l.price):null;
   const prev=l.relist_of&&byId[l.relist_of];
-  document.getElementById('dlg').innerHTML=`<div class="dlg-img" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
-   <div class="dlg-body"><h2>${esc(l.address)}</h2>
-   <div class="price">${fmt(l.price)} ${l.status==='removed'?'<span class="tag t-removed">הוסרה</span>':''}</div>
-   <div class="facts">${[l.neighbourhood,l.rooms&&l.rooms+' חדרים',l.area&&l.area+' מ״ר',l.floor&&'קומה '+l.floor,l.price&&l.area&&fmt(l.price/l.area)+' למ״ר'].filter(Boolean).map(esc).join('<span>·</span>')}</div>
-   ${prev?`<p class="meta">אותה דירה פורסמה קודם במודעה אחרת ב-${fmt(prev.price)}.</p>`:''}
-   <b>היסטוריית מחיר</b>${spark(h)}
-   <table>${h.slice().reverse().map(p=>`<tr><td>${dt(p.date).toLocaleDateString('he-IL')}</td><td>${fmt(p.price)}</td><td class="meta">${p.by==='source'?'לפי מדלן':'זוהה במעקב'}</td></tr>`).join('')}</table>
-   <p class="meta">נראתה לראשונה במעקב: ${dt(l.first_seen).toLocaleDateString('he-IL')}${l.source_first_seen?` · פורסמה במדלן: ${dt(l.source_first_seen).toLocaleDateString('he-IL')}`:''}</p>
-   <div class="btns"><a class="btn primary" href="${esc(l.url)}" target="_blank" rel="noopener">למודעה במדלן</a><button class="btn" onclick="document.getElementById('dlg').close()">סגירה</button></div></div>`;
-  document.getElementById('dlg').showModal();
-  if(l.lat!=null) map.setView([l.lat,l.lng],17);
+  const evs=D.events.filter(e=>e.id===id).sort((a,b)=>b.ts.localeCompare(a.ts));
+  const status=l.status==='removed'?'removed':evs[0]?.type||'active';
+  $('#drawer').innerHTML=`<div class="drawer-head"><div><div class="kicker">${esc(l.neighbourhood||'דירה')}</div><div class="headline t-title3">${esc(l.address)}</div></div>
+    <button class="icon-btn" aria-label="סגירה" onclick="closeDrawer()">${ic('x',18)}</button></div>
+   <div class="drawer-body">
+    <div class="hero" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
+    <div class="d-sec"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div class="headline" style="font-size:30px">${ils(l.price)}</div><span class="badge b-${status}">${l.status==='removed'?'הוסרה':TYPE[status]}</span></div>
+      ${chg!=null?`<div class="footnote"><span class="delta ${chg<0?'good':'bad'}">${chg<0?'▼':'▲'} <span class="num">${Math.abs(chg).toFixed(1)}%</span></span> <span class="muted">מאז הפרסום הראשון (${ils(first)})</span></div>`:''}
+    </div>
+    <div class="d-facts">
+      <div><span class="caption muted">חדרים</span><b class="num">${l.rooms??'—'}</b></div>
+      <div><span class="caption muted">שטח</span><b><span class="num">${l.area??'—'}</span> מ״ר</b></div>
+      <div><span class="caption muted">קומה</span><b>${esc(l.floor??'—')}</b></div>
+      <div><span class="caption muted">₪ למ״ר</span><b>${l.price&&l.area?ils(l.price/l.area):'—'}</b></div>
+      <div><span class="caption muted">מפרסם</span><b>${l.poc==='agent'?'תיווך':l.poc==='private'?'פרטי':'—'}</b></div>
+      <div><span class="caption muted">פורסמה</span><b>${l.source_first_seen?dateLabel(l.source_first_seen):'—'}</b></div>
+    </div>
+    ${prev?`<div class="d-sec"><span class="badge b-relisted">פורסמה מחדש</span><p class="callout" style="margin:8px 0 0">אותה דירה פורסמה קודם במודעה אחרת ב-${ils(prev.price)}.</p></div>`:''}
+    <div class="d-sec"><div class="kicker">היסטוריית מחיר</div>${spark(h)}
+      <table class="hist" style="width:100%;border-collapse:collapse">${h.slice().reverse().map(p=>`<tr><td>${dateLabel(p.date)}</td><td><b>${ils(p.price)}</b></td><td class="muted caption" style="text-align:end">${p.by==='source'?'לפי מדלן':'זוהה במעקב'}</td></tr>`).join('')}</table></div>
+    <div class="d-sec" style="border:0;display:flex;gap:8px"><a class="btn primary" style="flex:1" href="${esc(l.url)}" target="_blank" rel="noopener">${ic('ext',14)} למודעה במדלן</a></div>
+   </div>`;
+  $('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');
+  document.querySelectorAll('.row').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));
+  if(map&&l.lat!=null)map.setView([l.lat,l.lng],17);
 }
-document.getElementById('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
+function closeDrawer(){st.drawer=null;$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');
+  if(!$('#sidebar').classList.contains('on'))$('#scrim').classList.remove('on');document.querySelectorAll('.row.sel').forEach(r=>r.classList.remove('sel'))}
 </script>
 </body>
 </html>
