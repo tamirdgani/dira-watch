@@ -663,11 +663,11 @@ function pageActive(){
   act.sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==='string'?x.localeCompare(y,'he'):x-y)*d});
   const cols=[['address','כתובת'],['rooms','חדרים'],['area','מ״ר'],['floor','קומה'],['price','מחיר'],['ppm','₪ למ״ר'],['vs','מול עסקאות'],['dom','ימים בשוק']];
   const prices=act.map(l=>l.price).filter(Boolean);
-  const dek=act.length?`טווח מחירים ${ils(Math.min(...prices))} עד ${ils(Math.max(...prices))}. "מול עסקאות" משווה את המחיר למ״ר לחציון העסקאות שדווחו בשכונה. "+" בימים בשוק: ידוע רק מתחילת המעקב. לחיצה על כותרת עמודה ממיינת.`:'';
+  const dek=act.length?`טווח מחירים ${ils(Math.min(...prices))} עד ${ils(Math.max(...prices))}. "מול עסקאות" משווה את המחיר לחציון העסקאות בשכונה עם אותו מספר חדרים. "+" בימים בשוק: ידוע רק מתחילת המעקב. לחיצה על כותרת עמודה ממיינת.`:'';
   $('#page').innerHTML=header('דירות פעילות',`${act.length} דירות בשוק עכשיו`,dek)+toolbar({range:false})+
     `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(([c,l])=>`<th data-k="${c}" ${k===c?`aria-sort="${d>0?'ascending':'descending'}"`:''}>${l} <span class="arr">${k===c?(d>0?'▲':'▼'):'▼'}</span></th>`).join('')}</tr></thead>
     <tbody>${act.map(l=>`<tr data-id="${esc(l.id)}"><td>${starBtn(l)} <b>${esc(l.address)}</b>${srcTag(l)}${pendingTag(l)}${markTags(l)}${l.relist_of?' <span class="badge b-relisted">פורסמה מחדש</span>':''}</td><td><span class="num">${l.rooms??'—'}</span></td><td><span class="num">${l.area??'—'}</span></td>
-      <td>${esc(l.floor??'—')}</td><td><b>${ils(l.price)}</b></td><td>${l.price&&l.area?ils(l.price/l.area):'—'}</td><td>${vsTag(l)||'—'}</td><td class="muted">${(()=>{const x=daysOnMarket(l);return x?`<span class="num">${x.days}</span>${x.exact?'':'+'}`:'—'})()}</td></tr>`).join('')}</tbody></table></div>
+      <td>${esc(l.floor??'—')}</td><td><b>${ils(l.price)}</b></td><td>${l.price&&l.area?ils(l.price/l.area):'—'}</td><td>${vsTag(l)||'—'}</td><td class="muted">${(()=>{const x=daysOnMarket(l);return !x||(!x.exact&&x.days<1)?'<span title="תאריך הפרסום עוד לא ידוע; יתמלא בבדיקת הפרטים">—</span>':`<span class="num">${x.days}</span>${x.exact?'':'+'}`})()}</td></tr>`).join('')}</tbody></table></div>
     ${act.length?'':emptyState('אין דירות שמתאימות לסינון','אפשר לשנות את מספר החדרים או את המחיר.')}</section>`;
   bindToolbar();bindRows();
   document.querySelectorAll('.tbl th').forEach(th=>th.onclick=()=>{const c=th.dataset.k;st.sort={k:c,d:st.sort.k===c?-st.sort.d:(c==='address'?1:-1)};render()});
@@ -830,23 +830,23 @@ function listedSince(l){
   return {date:(l.members||[l]).map(m=>m.first_seen).filter(Boolean).sort()[0],exact:false};
 }
 function daysOnMarket(l){const s=listedSince(l);if(!s.date)return null;return {days:Math.max(0,Math.floor((Date.now()-dt(s.date))/864e5)),exact:s.exact}}
-const domText=l=>{const x=daysOnMarket(l);if(!x)return '';return `${x.exact?'':'לפחות '}${x.days} ${x.days===1?'יום':'ימים'} בשוק`};
-const _ppmCache={};
-function ppmBaseline(rooms){
-  if(!DEALS)return null;
-  const key=rooms==null?'all':rooms<5?'4':'5';
-  if(key in _ppmCache)return _ppmCache[key];
+const domText=l=>{const x=daysOnMarket(l);if(!x||(!x.exact&&x.days<1))return '';return `${x.exact?'':'לפחות '}${x.days} ${x.days===1?'יום':'ימים'} בשוק`};
+// Compare the asking price with the median price of home deals with similar rooms (4–4.5 / 5+) in the last
+// 12 months. Price, not price per m²: deals record the registered (net) area, listings the advertised
+// (gross) area, so a per-m² comparison would make every listing look cheap.
+const _baseCache={};
+function priceBaseline(rooms){
+  if(!DEALS||rooms==null)return null;
+  const key=rooms<5?'4':'5';
+  if(key in _baseCache)return _baseCache[key];
   const since=new Date(Date.now()-365*864e5).toISOString().slice(0,10);
-  const homes=(DEALS.deals||[]).filter(d=>!NON_HOME.has(d.type)&&d.sqm&&d.price&&!d.nonstandard&&d.date>=since);
-  const pick=(arr,label)=>{if(!arr.length)return null;const v=arr.map(d=>d.price/d.sqm).sort((a,b)=>a-b);return {med:v[Math.floor(v.length/2)],n:v.length,label}};
-  let b=null;
-  if(key==='4')b=homes.filter(d=>d.rooms>=4&&d.rooms<5).length>=8?pick(homes.filter(d=>d.rooms>=4&&d.rooms<5),'4–4.5 חדרים'):null;
-  if(key==='5')b=homes.filter(d=>d.rooms>=5).length>=8?pick(homes.filter(d=>d.rooms>=5),'5+ חדרים'):null;
-  return _ppmCache[key]=b||pick(homes,'כל הדירות');
+  const v=(DEALS.deals||[]).filter(d=>!NON_HOME.has(d.type)&&d.price&&!d.nonstandard&&d.date>=since&&d.rooms!=null&&(key==='4'?d.rooms>=4&&d.rooms<5:d.rooms>=5))
+    .map(d=>d.price).sort((a,b)=>a-b);
+  return _baseCache[key]=v.length>=8?{med:v[Math.floor(v.length/2)],n:v.length,label:key==='4'?'4–4.5 חדרים':'5+ חדרים'}:null;
 }
-function vsDeals(l){if(!l.price||!l.area)return null;const b=ppmBaseline(l.rooms);if(!b)return null;return {diff:(l.price/l.area/b.med-1)*100,b}}
+function vsDeals(l){if(!l.price)return null;const b=priceBaseline(l.rooms);if(!b)return null;return {diff:(l.price/b.med-1)*100,b}}
 const vsTag=l=>{const v=vsDeals(l);if(!v)return '';const a=Math.abs(v.diff).toFixed(0);
-  const tip=`₪${Math.round(l.price/l.area).toLocaleString('he-IL')} למ״ר במודעה, מול חציון ₪${Math.round(v.b.med).toLocaleString('he-IL')} ב-${v.b.n} עסקאות (${v.b.label}, 12 חודשים). מחיר מבוקש, לא מחיר סגירה.`;
+  const tip=`מחיר מבוקש ${ils(l.price).replace(/<[^>]+>/g,'')} מול חציון ${'₪'+Math.round(v.b.med).toLocaleString('he-IL')} ב-${v.b.n} עסקאות של ${v.b.label} בשכונה ב-12 החודשים האחרונים.`;
   if(Math.abs(v.diff)<3)return ` <span class="vs vs-mid" title="${tip}">בגובה העסקאות</span>`;
   return v.diff<0?` <span class="vs vs-low" title="${tip}">זולה ב-${a}% מהעסקאות</span>`:` <span class="vs vs-high" title="${tip}">יקרה ב-${a}% מהעסקאות</span>`};
 function pageHidden(){
@@ -1004,8 +1004,8 @@ function openDrawer(id){
       return `<div class="d-sec"><div class="kicker">תובנות</div><div class="ins">
       ${x?`<div><span class="caption muted">ימים בשוק</span><b>${x.exact?'':'לפחות '}<span class="num">${x.days}</span></b><span class="caption muted">${x.exact?'מפרסום ראשון ':'מתחילת המעקב '}${dateLabel(s.date)}</span></div>`:''}
       ${v?`<div><span class="caption muted">מול עסקאות בשכונה</span><b class="${v.diff<=-3?'good':v.diff>=3?'bad':''}">${Math.abs(v.diff)<3?'בגובה':(v.diff<0?'זולה ב-':'יקרה ב-')+Math.abs(v.diff).toFixed(0)+'%'}</b>
-        <span class="caption muted">${ils(l.price/l.area)} למ״ר מול חציון ${ils(v.b.med)} (${v.b.n} עסקאות, ${v.b.label})</span></div>`:''}
-      </div><p class="caption muted" style="margin:8px 0 0">ההשוואה היא בין מחיר מבוקש למחירי סגירה; מחיר מבוקש נוטה להיות גבוה מעט יותר.</p></div>`})()}
+        <span class="caption muted">מול חציון ${ils(v.b.med)} ב-${v.b.n} עסקאות של ${v.b.label}, 12 חודשים</span></div>`:''}
+      </div><p class="caption muted" style="margin:8px 0 0">ההשוואה היא בין מחיר מבוקש למחירי סגירה של דירות עם אותו מספר חדרים; היא לא מתחשבת בקומה, בשטח או במצב הדירה.</p></div>`})()}
     ${contactHtml(l)}
     ${prev?`<div class="d-sec"><span class="badge b-relisted">פורסמה מחדש</span><p class="callout" style="margin:8px 0 0">אותה דירה פורסמה קודם במודעה אחרת ב-${ils(prev.price)}.</p></div>`:''}
     <div class="d-sec"><div class="kicker">היסטוריית מחיר</div>${spark(h)}
