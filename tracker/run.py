@@ -1,0 +1,188 @@
+"""One tracking run: fetch every source, diff against stored state, record events, export dashboard data.
+
+Usage:  python -m tracker.run
+"""
+import json
+import math
+import os
+import sys
+from datetime import datetime, timezone
+
+from .sources import SOURCES
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONFIG = os.path.join(ROOT, "config.json")
+STATE = os.path.join(ROOT, "data", "state.json")
+DASH = os.path.join(ROOT, "docs", "data.json")
+
+TRACKED_FIELDS = ("address", "street", "street_number", "neighbourhood", "lat", "lng", "rooms", "area",
+                  "floor", "condition", "building_class", "poc", "image", "url", "source_first_seen")
+
+
+def now_iso():
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def dist_m(lat1, lng1, lat2, lng2):
+    r = 6371000
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lng2 - lng1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
+
+
+def in_area(item, cfg):
+    hood = item.get("neighbourhood") or ""
+    if any(k in hood for k in cfg.get("neighbourhood_keywords", [])):
+        return True
+    if item.get("lat") is None or item.get("lng") is None:
+        return False
+    c = cfg["center"]
+    return dist_m(c["lat"], c["lng"], item["lat"], item["lng"]) <= cfg["radius_m"]
+
+
+def unit_key(item):
+    """Identifies the physical apartment across different ads (used for re-list detection)."""
+    street = (item.get("street") or "").replace(" ", "")
+    if not street:
+        return None
+    area = item.get("area") or 0
+    return f"{street}|{item.get('street_number') or ''}|{item.get('rooms')}|{item.get('floor')}|{round(area / 5)}"
+
+
+def load_json(path, default):
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def save_json(path, obj, compact=False):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        if compact:
+            json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+        else:
+            json.dump(obj, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def find_previous_ad(item, listings):
+    key = unit_key(item)
+    if not key:
+        return None
+    best = None
+    for other in listings.values():
+        if other["id"] == item["id"] or unit_key(other) != key:
+            continue
+        if best is None or (other.get("last_seen") or "") > (best.get("last_seen") or ""):
+            best = other
+    return best
+
+
+def process_source(name, fetched, state, cfg, ts, log):
+    listings, events = state["listings"], state["events"]
+    baseline = not any(l["source"] == name for l in listings.values())
+    prev_active = [l for l in listings.values() if l["source"] == name and l["status"] == "active"]
+    healthy = baseline or len(fetched) >= cfg.get("min_healthy_ratio", 0.6) * len(prev_active)
+    if not healthy:
+        log(f"  {name}: only {len(fetched)} listings vs {len(prev_active)} active - skipping removals this run")
+
+    seen_ids = set()
+    for item in fetched:
+        seen_ids.add(item["id"])
+        cur = listings.get(item["id"])
+        if cur is None:
+            hist = [{"date": h["date"], "price": h["price"], "by": "source", "event": h.get("event")}
+                    for h in item.get("source_history", []) if h.get("date")]
+            if not hist or hist[-1]["price"] != item["price"]:
+                hist.append({"date": ts, "price": item["price"], "by": "tracker"})
+            rec = {k: item.get(k) for k in TRACKED_FIELDS}
+            rec.update(id=item["id"], source=name, price=item["price"], status="active", first_seen=ts,
+                       last_seen=ts, missed=0, price_history=hist, baseline=baseline)
+            if not baseline:
+                prev = find_previous_ad(item, listings)
+                if prev and prev.get("price") and prev["price"] != item["price"]:
+                    rec["relist_of"] = prev["id"]
+                    events.append(dict(ts=ts, type="relisted", id=item["id"], prev_id=prev["id"],
+                                       old_price=prev["price"], new_price=item["price"]))
+                else:
+                    events.append(dict(ts=ts, type="new", id=item["id"], new_price=item["price"]))
+            listings[item["id"]] = rec
+            continue
+
+        for k in TRACKED_FIELDS:
+            if item.get(k) is not None:
+                cur[k] = item[k]
+        cur["last_seen"], cur["missed"] = ts, 0
+        if cur["status"] == "removed":
+            cur["status"] = "active"
+            cur.pop("removed_at", None)
+            events.append(dict(ts=ts, type="back", id=cur["id"], new_price=item["price"]))
+        if item["price"] and cur.get("price") and item["price"] != cur["price"]:
+            events.append(dict(ts=ts, type="price_change", id=cur["id"],
+                               old_price=cur["price"], new_price=item["price"]))
+            cur["price_history"].append({"date": ts, "price": item["price"], "by": "tracker"})
+        cur["price"] = item["price"] or cur.get("price")
+
+    if healthy:
+        for l in prev_active:
+            if l["id"] in seen_ids:
+                continue
+            l["missed"] = l.get("missed", 0) + 1
+            if l["missed"] >= cfg.get("removal_after_missed_runs", 2):
+                l["status"], l["removed_at"] = "removed", ts
+                events.append(dict(ts=ts, type="removed", id=l["id"], old_price=l.get("price")))
+    return healthy
+
+
+def export_dashboard(state, cfg):
+    listings = state["listings"]
+    out = {
+        "generated_at": state["meta"].get("last_run"),
+        "area_name": cfg["area_name"],
+        "center": cfg["center"],
+        "radius_m": cfg["radius_m"],
+        "runs": state["meta"]["runs"][-60:],
+        "listings": list(listings.values()),
+        "events": state["events"][-3000:],
+    }
+    save_json(DASH, out, compact=True)
+
+
+def main():
+    log = lambda *a: print(*a, flush=True)
+    cfg = load_json(CONFIG, None)
+    state = load_json(STATE, {"listings": {}, "events": [], "meta": {"runs": []}})
+    ts = now_iso()
+    run = {"ts": ts, "sources": {}}
+    any_ok = False
+    for name, scfg in cfg["sources"].items():
+        if not scfg.get("enabled") or name not in SOURCES:
+            continue
+        log(f"[{name}] fetching...")
+        try:
+            items, total = SOURCES[name].fetch(scfg, log=log)
+        except Exception as e:
+            log(f"[{name}] FAILED: {e}")
+            run["sources"][name] = {"ok": False, "error": str(e)[:300]}
+            continue
+        area_items = [i for i in items if in_area(i, cfg)]
+        n_events = len(state["events"])
+        healthy = process_source(name, area_items, state, cfg, ts, log)
+        new_events = state["events"][n_events:]
+        run["sources"][name] = {"ok": True, "healthy": healthy, "fetched": len(items), "total_reported": total,
+                                "in_area": len(area_items), "events": len(new_events)}
+        log(f"[{name}] {len(items)} fetched, {len(area_items)} in area, {len(new_events)} events")
+        any_ok = True
+    state["meta"]["runs"].append(run)
+    state["meta"]["runs"] = state["meta"]["runs"][-500:]
+    state["meta"]["last_run"] = ts
+    save_json(STATE, state)
+    export_dashboard(state, cfg)
+    return 0 if any_ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

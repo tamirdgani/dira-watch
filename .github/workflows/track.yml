@@ -1,0 +1,37 @@
+name: track
+
+on:
+  schedule:
+    # Twice a day, gently (UTC): ~08:13 and ~18:43 Israel time
+    - cron: "13 5 * * *"
+    - cron: "43 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: track
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tracker
+        id: run
+        run: python -m tracker.run
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "dira-watch bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data docs/data.json || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

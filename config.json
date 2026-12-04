@@ -1,0 +1,25 @@
+{
+  "area_name": "חולון · קריית אילון וסביבת בי\"ס אריאל שרון",
+  "center": {
+    "lat": 32.0068195,
+    "lng": 34.7772942,
+    "label": "בי\"ס אריאל שרון"
+  },
+  "radius_m": 1200,
+  "neighbourhood_keywords": [
+    "אילון"
+  ],
+  "sources": {
+    "madlan": {
+      "enabled": true,
+      "neighbourhood_slugs": [
+        "שכונה-קרית-אילון-חולון-ישראל"
+      ],
+      "max_pages": 6,
+      "delay_seconds": 8
+    }
+  },
+  "removal_after_missed_runs": 2,
+  "min_healthy_ratio": 0.6,
+  "note": "להוספת שכונות סמוכות: הוסיפו את ה-slug מכתובת העמוד במדלן לרשימה neighbourhood_slugs. מודעות מחוץ לשכונה נכללות רק אם הן בתוך radius_m מבית הספר."
+}
