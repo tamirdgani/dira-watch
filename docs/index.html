@@ -467,7 +467,7 @@ function mcard(l,o={}){
   if(isHidden(l))tag+='<span class="m-status b-active">מוסתרת</span>';
   let price;
   if(e&&(e.type==='price_change'||e.type==='relisted')&&e.old_price&&e.new_price){const p=pct(e.old_price,e.new_price);
-    price=`<span class="m-price">${ils(e.new_price)}</span><span class="m-delta ${p<0?'good':'bad'}">${p<0?'▼':'▲'} ${Math.abs(p).toFixed(1)}%</span><span class="m-was">${ils(e.old_price)}</span>`}
+    price=`<span class="m-price">${ils(e.new_price)}</span><span class="m-delta ${p<0?'good':'bad'}">${p<0?'▼':'▲'} <span class="num">${Math.abs(p).toFixed(1)}%</span></span><span class="m-was">${ils(e.old_price)}</span>`}
   else if(e&&e.type==='removed')price=`<span class="m-price muted">${ils(e.old_price)}</span><span class="m-was" style="text-decoration:none">מחיר אחרון</span>`;
   else price=`<span class="m-price">${ils(l.price)}</span>`;
   const v=vsDeals(l),dom=daysOnMarket(l);
@@ -475,7 +475,7 @@ function mcard(l,o={}){
     (l.sources||[l.source]).map(x=>SRC[x]).join(' + '),
     dom&&(dom.exact||dom.days>=1)?`${dom.exact?'':'לפחות '}${dom.days} ימים בשוק`:'',
     noteOf(l)?'יש הערה':''].filter(Boolean).map(x=>`<span class="m-mi">${x}</span>`).join('');
-  const vsLine=v&&Math.abs(v.diff)>=3?`<div class="m-vs ${v.diff<0?'good':'bad'}">${v.diff<0?'זולה':'יקרה'} ב-${Math.abs(v.diff).toFixed(0)}% מחציון העסקאות בשכונה</div>`:'';
+  const vsLine=v&&Math.abs(v.diff)>=3?`<div class="m-vs ${v.diff<0?'good':'bad'}">${v.diff<0?'זולה':'יקרה'} ב-<span class="num">${Math.abs(v.diff).toFixed(0)}%</span> מחציון העסקאות בשכונה</div>`:'';
   return `<article class="mcard apt-card${o.cls?' '+o.cls:''}" data-id="${esc(l.id)}" role="button" tabindex="0">
     <div class="m-media">${l.image?`<img src="${esc(l.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="m-noimg">${NO_PHOTO_SVG}<span>לנכס זה לא פורסמו תמונות</span></div>`}
       ${tag?`<div class="m-tags">${tag}</div>`:''}<span class="m-star">${starBtn(l)}</span></div>
