@@ -69,7 +69,10 @@ def main(path):
 
     if not got.get("ok"):
         reason = got.get("reason") or "unknown"
-        log(f"[yad2] FAILED: blocked by site (yad2 {reason} at page {got.get('page')}) - nothing changed")
+        if reason == "verification":   # Yad2 answered with a human check
+            log(f"[yad2] FAILED: blocked by site (yad2 verification at page {got.get('page')}) - nothing changed")
+        else:                           # the run itself failed (permission, timeout, script error)
+            log(f"[yad2] FAILED: {got.get('error') or reason} - nothing changed")
         run["sources"][NAME] = {"ok": False, "error": f"yad2 {reason}"}
         status = 1
     else:

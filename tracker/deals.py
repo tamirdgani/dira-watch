@@ -70,7 +70,10 @@ def main(path):
     state = R.load_json(STATE, {"deals": {}, "runs": [], "meta": {}})
     ts = R.now_iso()
     if not got.get("ok"):
-        log(f"[deals] FAILED: blocked by site (nadlan {got.get('reason')} at page {got.get('page')}) - nothing changed")
+        if got.get("reason") in ("no-table", "paging"):   # the table did not appear: possibly a human check
+            log(f"[deals] FAILED: blocked by site (nadlan {got.get('reason')} at page {got.get('page')}) - nothing changed")
+        else:
+            log(f"[deals] FAILED: {got.get('error') or got.get('reason')} - nothing changed")
         state["runs"].append({"ts": ts, "ok": False, "error": got.get("reason")})
         status = 1
     else:

@@ -27,7 +27,12 @@ problem=""
 if echo "$out" | grep -q "blocked by site"; then
   problem="אתר הנדל״ן הממשלתי לא הציג את טבלת העסקאות (ייתכן שביקש אימות). פתח אותו בכרום; הבדיקה הבאה תמשיך כרגיל."
 elif [ $status -ne 0 ]; then
-  problem="קליטת הבדיקה נכשלה: $(echo "$out" | tail -1 | cut -c1-120)"
+  why=$(echo "$out" | grep -m1 'FAILED' | sed 's/.*FAILED: //; s/ - nothing changed//' | cut -c1-120)
+  case "$why" in
+    *"not approved"*|*"permission"*) problem="הבדיקה לא רצה: לא אושרה גישה לכרום בזמן. אשר את הבקשה בריצה, ועדיף 'אשר תמיד'.";;
+    *"timeout"*) problem="הבדיקה לא הסתיימה בזמן. הבדיקה הבאה תנסה שוב.";;
+    *) problem="הבדיקה נכשלה: ${why:-$(echo "$out" | tail -1 | cut -c1-120)}";;
+  esac
 fi
 
 git add data/deals.json docs/deals.json docs/deals-known.json
