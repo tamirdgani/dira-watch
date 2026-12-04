@@ -1,0 +1,18 @@
+{
+ "listings": {},
+ "events": [],
+ "meta": {
+  "runs": [
+   {
+    "ts": "2026-12-04T09:45:49Z",
+    "sources": {
+     "madlan": {
+      "ok": false,
+      "error": "blocked by site (HTTP 403) - stopping this run"
+     }
+    }
+   }
+  ],
+  "last_run": "2026-12-04T09:45:49Z"
+ }
+}
