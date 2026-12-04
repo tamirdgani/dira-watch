@@ -236,6 +236,19 @@ svg.spark{width:100%;height:84px;display:block;color:var(--up)}
 .contact-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .contact-row:first-of-type{border-top:0}
 .contact-row .btn{height:36px;flex-shrink:0}
+.mk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;color:var(--line-strong);cursor:pointer;flex-shrink:0;transition:color .12s,background-color .12s}
+.mk:hover{background:var(--surface-2);color:var(--muted)}
+.mk[data-mark="fav"].on{color:var(--badge-gold)}
+.mk[data-mark="fav"].on svg{fill:currentColor}
+.mk[data-mark="hidden"].on{color:var(--down)}
+.d-actions{display:flex;align-items:center;gap:2px}
+.d-actions .mk{width:34px;height:34px}
+.note-chip{font-size:11px;font-weight:600;color:var(--ink-2);background:var(--surface-2);border-radius:4px;padding:0 6px;line-height:18px}
+.note-line{font-size:13px;color:var(--ink-2);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+textarea.note{width:100%;margin-top:6px;font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
+textarea.note:focus{outline:0;border-color:var(--line-strong);background:var(--surface)}
+.fav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px}
+.apt-card.gone{opacity:.6}
 .notice{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid color-mix(in oklab,var(--down) 35%,var(--line));border-radius:12px;padding:12px 16px;margin:0 0 24px;box-shadow:var(--shadow)}
 .notice .live-dot{margin-top:8px}
 .demo-bar{background:color-mix(in oklab,var(--badge-gold) 16%,var(--paper));color:var(--ink);text-align:center;font-size:13px;font-weight:600;padding:6px 12px;border-bottom:1px solid color-mix(in oklab,var(--badge-gold) 30%,transparent)}
@@ -305,6 +318,9 @@ const ICON={
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
   monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
   x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3 4.1M6.6 6.6A13.5 13.5 0 0 0 2 12c1 2.5 5 7 10 7a9.9 9.9 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  eye:'<path d="M2 12c1-2.5 5-7 10-7s9 4.5 10 7c-1 2.5-5 7-10 7S3 14.5 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
   ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
 };
@@ -316,6 +332,7 @@ const HUE={new:'--badge-teal',price_change:'--badge-gold',relisted:'--badge-viol
 const ROUTES={
   overview:{label:'סקירה',group:'track',icon:'overview'},
   deals:{label:'עסקאות שדווחו',group:'market',icon:'deals'},
+  favorites:{label:'מועדפות',group:'track',icon:'star'},
   active:{label:'דירות פעילות',group:'track',icon:'active'},
   map:{label:'מפה',group:'track',icon:'map'},
   new:{label:'חדשות',group:'changes',icon:'new',type:'new'},
@@ -329,7 +346,7 @@ const RANGE_PHRASE={1:'ב-24 השעות האחרונות',3:'ב-3 הימים ה�
 
 /* ================================================================== state + helpers */
 const DEMO=new URLSearchParams(location.search).has('demo');
-const st={ring:'in',req:null,route:'overview',days:7,rooms:'',maxPrice:'',q:'',sort:{k:'first_seen',d:-1},drawer:null};
+const st={showHidden:false,ring:'in',req:null,route:'overview',days:7,rooms:'',maxPrice:'',q:'',sort:{k:'first_seen',d:-1},drawer:null};
 let D=null,byId={},map=null,mapLayer=null,markers={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -351,7 +368,25 @@ const pendingTag=l=>required().length&&!l.details?' <span class="badge b-active"
 const SRC={madlan:'מדלן',yad2:'יד2'};
 const srcTag=l=>' '+(l.sources||[l.source]).map(x=>`<span class="src src-${esc(x)}" title="${(l.sources||[]).length>1?'הדירה מפורסמת באתרים: '+l.sources.map(y=>SRC[y]).join(' ו'):''}">${SRC[x]||esc(x)}</span>`).join('');
 const ROOM_SPLITS={'':l=>true,'4':l=>l.rooms<5,'5':l=>l.rooms>=5};
-const passes=l=>{if(!l)return false;const [lo,hi]=roomRange(),r=l.rooms??0;
+/* ================================================================== marks: favourite, hidden, note
+   Kept in this browser only (localStorage). Saved per ad id, so a mark follows the apartment on every site. */
+const MARKS_KEY='dw-marks';
+let MARKS=(()=>{try{return JSON.parse(localStorage.getItem(MARKS_KEY))||{}}catch(e){return {}}})();
+for(const k of ['fav','hidden','notes'])MARKS[k]??={};
+const saveMarks=()=>{try{localStorage.setItem(MARKS_KEY,JSON.stringify(MARKS))}catch(e){}};
+const mids=l=>(l.members||[l]).map(m=>m.id);
+const isFav=l=>!!l&&mids(l).some(i=>MARKS.fav[i]);
+const isHidden=l=>!!l&&mids(l).some(i=>MARKS.hidden[i]);
+const noteOf=l=>(l&&mids(l).map(i=>MARKS.notes[i]).find(Boolean))||'';
+const favTime=l=>Math.max(0,...mids(l).map(i=>+MARKS.fav[i]||0));
+function setMark(kind,l,val){for(const i of mids(l)){if(val)MARKS[kind][i]=kind==='notes'?val:Date.now();else delete MARKS[kind][i]}saveMarks()}
+const starBtn=l=>`<span class="mk ${isFav(l)?'on':''}" role="button" tabindex="0" data-mark="fav" data-id="${esc(l.id)}" title="${isFav(l)?'הסרה מהמועדפות':'הוספה למועדפות'}">${ic('star',15)}</span>`;
+const markTags=l=>(noteOf(l)?` <span class="note-chip" title="${esc(noteOf(l))}">הערה</span>`:'')+(isHidden(l)?' <span class="badge b-active">מוסתרת</span>':'');
+document.addEventListener('click',e=>{const b=e.target.closest('.mk');if(!b)return;e.preventDefault();e.stopPropagation();
+  const l=byId[b.dataset.id];if(!l)return;const kind=b.dataset.mark;setMark(kind,l,!(kind==='fav'?isFav(l):isHidden(l)));
+  const open=st.drawer;render();if(open)openDrawer(open);},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('mk')){e.preventDefault();e.target.click()}});
+const passes=l=>{if(!l)return false;if(!st.showHidden&&isHidden(l))return false;const [lo,hi]=roomRange(),r=l.rooms??0;
   return r>=lo&&r<=hi&&amenOk(l)&&(ROOM_SPLITS[st.rooms]||ROOM_SPLITS[''])(l)&&(!st.maxPrice||(l.price||0)<=+st.maxPrice)&&
   (!st.q||(l.address||'').includes(st.q)||(l.street||'').includes(st.q));};
 const factsLine=l=>[l.rooms&&`${l.rooms} חד׳`,l.area&&`<span class="num">${l.area}</span> מ״ר`,(l.floor??'')!==''&&`קומה ${esc(l.floor)}`,
@@ -457,11 +492,11 @@ function renderChrome(){
   const evs=D?eventsInRange():[];
   const cnt=t=>evs.filter(e=>e.type===t).length;
   // the map count follows the map's inside / outside-the-radius toggle
-  const counts={deals:DEALS?dealsReported().length:undefined,map:D?activeListings().filter(l=>st.ring==='in'?inRing(l):!inRing(l)).length:0,active:D?activeListings().length:0,new:cnt('new'),price_change:cnt('price_change'),relisted:cnt('relisted'),removed:cnt('removed')};
+  const counts={favorites:D?D.listings.filter(l=>isFav(l)&&!isHidden(l)&&l.status==='active').length:0,deals:DEALS?dealsReported().length:undefined,map:D?activeListings().filter(l=>st.ring==='in'?inRing(l):!inRing(l)).length:0,active:D?activeListings().length:0,new:cnt('new'),price_change:cnt('price_change'),relisted:cnt('relisted'),removed:cnt('removed')};
   const item=k=>{const r=ROUTES[k],c=counts[k];
     return `<li><a class="nav-item" href="#/${k==='overview'?'':k}" ${st.route===k?'aria-current="page"':''}>${ic(r.icon)}<span class="lbl">${r.label}</span>${c!=null&&D?`<span class="nav-count ${(r.type||k==='deals')&&c?'hot':''}">${c}</span>`:''}</a></li>`};
   const group=(label,keys)=>`<li><div class="kicker kicker-micro">${label}</div><ul role="group">${keys.map(item).join('')}</ul></li>`;
-  $('#nav').innerHTML=group('מעקב',['overview','active','map'])+group('שוק',['deals'])+group(`שינויים · ${RANGES.find(r=>r[0]===st.days)[1]}`,['new','price_change','relisted','removed']);
+  $('#nav').innerHTML=group('מעקב',['overview','favorites','active','map'])+group('שוק',['deals'])+group(`שינויים · ${RANGES.find(r=>r[0]===st.days)[1]}`,['new','price_change','relisted','removed']);
   $('#navFoot').innerHTML=`<ul style="list-style:none;margin:0;padding:0">${item('settings')}</ul>`;
   const h=health();
   const live=h.state==='none'?'<span class="live-dot bad"></span><span>אין עדיין נתונים</span>'
@@ -499,13 +534,15 @@ function toolbar({range=true}={}){
   return `<div class="toolbar">${range?seg('rng',RANGES,st.days):''}
     ${seg('rms',[['',(()=>{const[lo,hi]=roomRange();return hi<99?`${lo}–${hi} חד׳`:'כל הדירות'})()],['4','4–4.5 חד׳'],['5','5 חד׳']],st.rooms)}
     <div class="seg" id="amen" role="group" aria-label="חובה בדירה">${Object.entries(AMEN).map(([k,a])=>`<button aria-pressed="${required().includes(k)}" data-k="${k}">${required().includes(k)?'✓ ':''}${a.label}</button>`).join('')}</div>
-    <label class="field">עד ₪<input id="mx" type="number" inputmode="numeric" step="50000" placeholder="${D&&D.max_price?D.max_price.toLocaleString('he-IL'):'מחיר'}" value="${esc(st.maxPrice)}"></label></div>`;
+    <label class="field">עד ₪<input id="mx" type="number" inputmode="numeric" step="50000" placeholder="${D&&D.max_price?D.max_price.toLocaleString('he-IL'):'מחיר'}" value="${esc(st.maxPrice)}"></label>
+    ${(()=>{const n=D?D.listings.filter(isHidden).length:0;return n?`<div class="seg"><button id="showHidden" aria-pressed="${st.showHidden}">${ic(st.showHidden?'eye':'eyeoff',14)} מוסתרות · ${n}</button></div>`:''})()}</div>`;
 }
 function bindToolbar(){
   document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{st.days=+b.dataset.v;render()});
   document.querySelectorAll('#rms button').forEach(b=>b.onclick=()=>{st.rooms=b.dataset.v;render()});
   document.querySelectorAll('#amen button').forEach(b=>b.onclick=()=>{const r=new Set(required());r.has(b.dataset.k)?r.delete(b.dataset.k):r.add(b.dataset.k);st.req=[...r];render()});
   const mx=$('#mx');if(mx)mx.onchange=e=>{st.maxPrice=e.target.value;render()};
+  const sh=$('#showHidden');if(sh)sh.onclick=()=>{st.showHidden=!st.showHidden;render()};
 }
 function statStrip(evs){
   const n=t=>evs.filter(e=>e.type===t).length;
@@ -539,7 +576,7 @@ function feedRows(rows){
     if(d!==last){html+=`<div class="day kicker">${d}</div>`;last=d}
     html+=`<button class="row ${st.drawer===l.id?'sel':''}" data-id="${esc(l.id)}">
       ${thumbHtml(l)}
-      <div style="min-width:0"><div class="row-top"><span class="badge b-${r.type}">${TYPE[r.type]}</span><span class="addr">${esc(l.address)}</span>${srcTag(l)}${pendingTag(l)}</div>
+      <div style="min-width:0"><div class="row-top">${starBtn(l)}<span class="badge b-${r.type}">${TYPE[r.type]}</span><span class="addr">${esc(l.address)}</span>${srcTag(l)}${pendingTag(l)}${markTags(l)}</div>
       <div class="facts">${factsLine(l)} · ${timeLabel(r.ts)}${r.by==='source'?' · <span title="השינוי קרה לפני תחילת המעקב, לפי היסטוריית המודעה במדלן">לפי מדלן</span>':''}</div></div>
       <div class="row-end">${priceCell(r,l)}</div></button>`;
   }
@@ -607,7 +644,7 @@ function pageActive(){
   const dek=act.length?`טווח מחירים ${ils(Math.min(...prices))} עד ${ils(Math.max(...prices))}. לחיצה על כותרת עמודה ממיינת.`:'';
   $('#page').innerHTML=header('דירות פעילות',`${act.length} דירות בשוק עכשיו`,dek)+toolbar({range:false})+
     `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(([c,l])=>`<th data-k="${c}" ${k===c?`aria-sort="${d>0?'ascending':'descending'}"`:''}>${l} <span class="arr">${k===c?(d>0?'▲':'▼'):'▼'}</span></th>`).join('')}</tr></thead>
-    <tbody>${act.map(l=>`<tr data-id="${esc(l.id)}"><td><b>${esc(l.address)}</b>${srcTag(l)}${pendingTag(l)}${l.relist_of?' <span class="badge b-relisted">פורסמה מחדש</span>':''}</td><td><span class="num">${l.rooms??'—'}</span></td><td><span class="num">${l.area??'—'}</span></td>
+    <tbody>${act.map(l=>`<tr data-id="${esc(l.id)}"><td>${starBtn(l)} <b>${esc(l.address)}</b>${srcTag(l)}${pendingTag(l)}${markTags(l)}${l.relist_of?' <span class="badge b-relisted">פורסמה מחדש</span>':''}</td><td><span class="num">${l.rooms??'—'}</span></td><td><span class="num">${l.area??'—'}</span></td>
       <td>${esc(l.floor??'—')}</td><td><b>${ils(l.price)}</b></td><td>${l.price&&l.area?ils(l.price/l.area):'—'}</td><td class="muted">${l.baseline?'תחילת המעקב':dateLabel(l.first_seen)}</td></tr>`).join('')}</tbody></table></div>
     ${act.length?'':emptyState('אין דירות שמתאימות לסינון','אפשר לשנות את מספר החדרים או את המחיר.')}</section>`;
   bindToolbar();bindRows();
@@ -627,7 +664,7 @@ function pageMap(){
   const pts=[...apts.map(l=>({l,type:last[l.id]?.type||'active'})),...removed.map(l=>({l,type:'removed'}))];
   const card=l=>{const e=last[l.id];return `<button class="apt-card" data-id="${esc(l.id)}">
     ${thumbHtml(l)}
-    <div style="min-width:0"><div class="row-top">${e?`<span class="badge b-${e.type}">${TYPE[e.type]}</span>`:''}<span class="addr">${esc(l.address)}</span>${srcTag(l)}${pendingTag(l)}</div>
+    <div style="min-width:0"><div class="row-top">${starBtn(l)}${e?`<span class="badge b-${e.type}">${TYPE[e.type]}</span>`:''}<span class="addr">${esc(l.address)}</span>${srcTag(l)}${pendingTag(l)}${markTags(l)}</div>
       <div class="price-line">${e&&(e.type==='price_change'||e.type==='relisted')?priceCell(e,l).replace('<div class="price">','<span class="price">').replace('</div><div>','</span><span>').replace(/<\/div>$/,'</span>'):`<span class="price">${ils(l.price)}</span>`}</div>
       <div class="facts">${factsLine(l)}</div></div></button>`};
   $('#page').innerHTML=header('מפה','איפה הדירות',`העיגול הוא רדיוס של <span class="num">${D.radius_m.toLocaleString('he-IL')}</span> מטר סביב ${esc(D.center.label)}. ${st.ring==='in'?'מוצגות הדירות שבתוכו':'מוצגות דירות קריית אילון שמחוץ לו'}; המתג שמעל הרשימה מחליף. לחיצה על דירה פותחת את פרטיה.`)+toolbar()+
@@ -733,6 +770,25 @@ function pageDeals(){
   document.querySelectorAll('#rms button').forEach(b=>b.onclick=()=>{st.rooms=b.dataset.v;render()});
   document.querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>openDrawer(tr.dataset.id));
 }
+function pageFavorites(){
+  const favs=D.listings.filter(l=>isFav(l)&&(st.showHidden||!isHidden(l))).sort((a,b)=>favTime(b)-favTime(a));
+  const act=favs.filter(l=>l.status==='active'),gone=favs.filter(l=>l.status!=='active');
+  const card=l=>`<button class="apt-card ${l.status!=='active'?'gone':''}" data-id="${esc(l.id)}">${thumbHtml(l)}
+    <div style="min-width:0"><div class="row-top">${starBtn(l)}<span class="addr">${esc(l.address)}</span>${srcTag(l)}${l.status!=='active'?' <span class="badge b-removed">ירדה מהפרסום</span>':''}${markTags(l)}</div>
+      <div class="price-line"><span class="price">${ils(l.price)}</span></div><div class="facts">${factsLine(l)}</div>
+      ${noteOf(l)?`<div class="note-line">“${esc(noteOf(l))}”</div>`:''}</div></button>`;
+  $('#page').innerHTML=header('מועדפות',favs.length?`${act.length} ${act.length===1?'דירה מועדפת':'דירות מועדפות'}`:'עדיין אין מועדפות',
+    'דירות שסימנת בכוכב. הסימונים וההערות נשמרים במכשיר הזה בלבד.')+
+    (favs.length?`<div class="fav-grid">${act.map(card).join('')}</div>${gone.length?`<div class="day kicker" style="padding:20px 2px 8px">ירדו מהפרסום</div><div class="fav-grid">${gone.map(card).join('')}</div>`:''}`
+      :`<section class="card">${emptyState('אין עדיין דירות מועדפות','לוחצים על הכוכב ליד דירה ברשימות, בכרטיסיות או בחלון הדירה, והיא תופיע כאן.')}</section>`);
+  document.querySelectorAll('.apt-card').forEach(c=>c.onclick=()=>openDrawer(c.dataset.id));
+}
+function bindMarksBackup(){
+  const ex=$('#mkExport'),im=$('#mkImport');
+  if(ex)ex.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(MARKS,null,1)],{type:'application/json'}));
+    a.download=`dira-marks-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove()};
+  if(im)im.onchange=async()=>{try{const x=JSON.parse(await im.files[0].text());for(const k of ['fav','hidden','notes'])Object.assign(MARKS[k],x[k]||{});saveMarks();render()}catch(e){alert('הקובץ לא נקרא: '+e.message)}};
+}
 function pageSettings(){
   const runs=[...D.runs].reverse().slice(0,20);
   $('#page').innerHTML=header('הגדרות חיפוש','מה המעקב בודק','ההגדרות נשמרות בקובץ <span class="num">config.json</span> ב-GitHub. שינוי שם נכנס לתוקף בבדיקה הבאה.')+
@@ -745,7 +801,10 @@ function pageSettings(){
      <dt>חובה בדירה</dt><dd>${(((D.display||{}).require)||[]).map(k=>AMEN[k].label).join(', ')||'—'}</dd>
      <dt>בדיקת פרטים</dt><dd>${detailsStatus()}</dd>
      <dt>מקורות</dt><dd>מדלן: קריית אילון${(D.pages_config?.nearby||[]).length?` ועוד ${D.pages_config.nearby.length===1?'שכונה סמוכה':D.pages_config.nearby.length+' שכונות סמוכות'} בסבב`:''}, פעמיים ביום מהמק.<br>יד2: קריית אילון, כל שעה בין 08:00 ל-20:00, מהכרום שלך.</dd>
-     <dt>מודעה נמחקה</dt><dd>אחרי שתי בדיקות רצופות שבהן לא הופיעה</dd></dl></section>
+     <dt>מודעה נמחקה</dt><dd>אחרי שתי בדיקות רצופות שבהן לא הופיעה</dd>
+     <dt>סימונים במכשיר</dt><dd>${Object.keys(MARKS.fav).length} מועדפות, ${Object.keys(MARKS.hidden).length} מוסתרות, ${Object.keys(MARKS.notes).length} הערות (לפי מודעה).
+       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="mkExport">ייצוא לקובץ</button><label class="btn" style="cursor:pointer">ייבוא מקובץ<input type="file" id="mkImport" accept="application/json" hidden></label></div>
+       <div class="caption muted" style="margin-top:6px">להעברת הסימונים למכשיר אחר. ייבוא מוסיף לסימונים הקיימים ולא מוחק אותם.</div></dd></dl></section>
     <section class="card"><div class="card-head"><div><div class="kicker">היסטוריה</div><div class="headline">בדיקות אחרונות</div></div></div>
      <div class="tbl-wrap"><table class="tbl" style="cursor:default"><thead><tr><th>מתי</th><th>מקור</th><th>תוצאה</th><th>מודעות</th><th>שינויים</th></tr></thead><tbody>
      ${runs.map(r=>{const src=Object.keys(r.sources)[0]||'',s=r.sources[src]||{};return `<tr style="cursor:default"><td>${dateLabel(r.ts)} ${timeLabel(r.ts)}</td><td>${SRC[src]||esc(src)}</td>
@@ -762,8 +821,9 @@ function render(){
   const r=ROUTES[st.route];
   if(st.route==='active')pageActive();
   else if(st.route==='map')pageMap();
-  else if(st.route==='settings')pageSettings();
+  else if(st.route==='settings'){pageSettings();bindMarksBackup()}
   else if(st.route==='deals')pageDeals();
+  else if(st.route==='favorites')pageFavorites();
   else pageOverview(r.type);
   const n=healthNotice();if(n)$('#page').insertAdjacentHTML('afterbegin',n);
   document.title=`${r.label} · מעקב דירות`;
@@ -822,7 +882,9 @@ function openDrawer(id){
   const evs=D.events.filter(e=>e.id===id).sort((a,b)=>b.ts.localeCompare(a.ts));
   const status=l.status==='removed'?'removed':evs[0]?.type||'active';
   $('#drawer').innerHTML=`<div class="drawer-head"><div><div class="kicker">${esc(l.neighbourhood||'דירה')} · ${(l.sources||[l.source]).map(x=>SRC[x]).join(' · ')}</div><div class="headline t-title3">${esc(l.address)}</div></div>
-    <button class="icon-btn" aria-label="סגירה" onclick="closeDrawer()">${ic('x',18)}</button></div>
+    <div class="d-actions"><span class="icon-btn mk ${isFav(l)?'on':''}" role="button" tabindex="0" data-mark="fav" data-id="${esc(l.id)}" title="${isFav(l)?'הסרה מהמועדפות':'הוספה למועדפות'}">${ic('star',18)}</span>
+    <span class="icon-btn mk ${isHidden(l)?'on':''}" role="button" tabindex="0" data-mark="hidden" data-id="${esc(l.id)}" title="${isHidden(l)?'החזרה לרשימות':'הסתרה: לא רלוונטית'}">${ic(isHidden(l)?'eye':'eyeoff',18)}</span>
+    <button class="icon-btn" aria-label="סגירה" onclick="closeDrawer()">${ic('x',18)}</button></div></div>
    <div class="drawer-body">
     ${galleryHtml(l)}
     <div class="d-sec"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
@@ -841,12 +903,16 @@ function openDrawer(id){
     </div>
     ${(()=>{const ms=(l.members||[]).filter(m=>m.status==='active');if(ms.length<2)return '';const ps=new Set(ms.map(m=>m.price));
       return `<div class="d-sec"><div class="kicker">מפורסמת ב-${ms.length} מודעות</div><table class="hist" style="width:100%;border-collapse:collapse">${ms.map(m=>`<tr><td>${SRC[m.source]}</td><td><b>${ils(m.price)}</b></td><td class="muted caption" style="text-align:end">${ps.size>1&&m.price===Math.min(...ms.map(x=>x.price||Infinity))?'הזול מביניהם':''}</td></tr>`).join('')}</table></div>`})()}
+    <div class="d-sec"><div class="kicker">הערה</div><textarea class="note" rows="2" placeholder="למשל: דיברנו עם המוכר, גמיש במחיר" data-id="${esc(l.id)}">${esc(noteOf(l))}</textarea>
+      <div class="caption muted">נשמרת אוטומטית, במכשיר הזה בלבד.</div></div>
     ${contactHtml(l)}
     ${prev?`<div class="d-sec"><span class="badge b-relisted">פורסמה מחדש</span><p class="callout" style="margin:8px 0 0">אותה דירה פורסמה קודם במודעה אחרת ב-${ils(prev.price)}.</p></div>`:''}
     <div class="d-sec"><div class="kicker">היסטוריית מחיר</div>${spark(h)}
       <table class="hist" style="width:100%;border-collapse:collapse">${h.slice().reverse().map(p=>`<tr><td>${dateLabel(p.date)}</td><td><b>${ils(p.price)}</b></td><td class="muted caption" style="text-align:end">${SRC[p.src]||''} · ${p.by==='source'?'היסטוריית המודעה':'זוהה במעקב'}</td></tr>`).join('')}</table></div>
     <div class="d-sec" style="border:0;display:flex;gap:8px">${(l.members||[l]).filter(m=>m.status==='active').concat((l.members||[l]).every(m=>m.status!=='active')?(l.members||[l]):[]).map((m,i)=>`<a class="btn ${i?'':'primary'}" style="flex:1" href="${esc(m.url)}" target="_blank" rel="noopener">${ic('ext',14)} ${SRC[m.source]||'מודעה'}${(l.members||[]).filter(x=>x.source===m.source).length>1?' ('+ils(m.price)+')':''}</a>`).join('')}</div>
    </div>`;
+  const ta=document.querySelector('#drawer textarea.note');
+  if(ta){let t;ta.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{setMark('notes',l,ta.value.trim());renderChrome()},400)}}
   $('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');
   document.querySelectorAll('.row,.apt-card').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));
   if(map&&l.lat!=null)map.setView([l.lat,l.lng],17);
