@@ -383,7 +383,7 @@ const srcTag=l=>' '+(l.sources||[l.source]).map(x=>`<span class="src src-${esc(x
 const ROOM_SPLITS={'':l=>true,'4':l=>l.rooms<5,'5':l=>l.rooms>=5};
 /* ================================================================== marks: favourite, hidden, note
    Kept in this browser only (localStorage). Saved per ad id, so a mark follows the apartment on every site. */
-const MARKS_KEY='dw-marks';
+const MARKS_KEY=DEMO?'dw-marks-demo':'dw-marks';   // the demo never touches the real marks
 let MARKS=(()=>{try{return JSON.parse(localStorage.getItem(MARKS_KEY))||{}}catch(e){return {}}})();
 for(const k of ['fav','hidden','notes'])MARKS[k]??={};
 const saveMarks=()=>{try{localStorage.setItem(MARKS_KEY,JSON.stringify(MARKS))}catch(e){}};
