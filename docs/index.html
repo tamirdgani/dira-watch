@@ -183,6 +183,8 @@ svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 .btn:hover{border-color:var(--line-strong)}
 svg.spark{width:100%;height:84px;display:block;color:var(--up)}
 .hist td{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.src{display:inline-block;font-size:11px;font-weight:600;line-height:18px;padding:0 6px;border-radius:4px;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);margin-inline-start:2px;vertical-align:1px}
+.src-yad2{color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--badge-copper,#8f5530) 45%,transparent)}
 .notice{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid color-mix(in oklab,var(--down) 35%,var(--line));border-radius:12px;padding:12px 16px;margin:0 0 24px;box-shadow:var(--shadow)}
 .notice .live-dot{margin-top:8px}
 .demo-bar{background:color-mix(in oklab,var(--badge-gold) 16%,var(--paper));color:var(--ink);text-align:center;font-size:13px;font-weight:600;padding:6px 12px;border-bottom:1px solid color-mix(in oklab,var(--badge-gold) 30%,transparent)}
@@ -292,6 +294,8 @@ const AMEN={elevator:{label:'מעלית',ok:d=>d.elevator===true},parking:{label
 const required=()=>st.req??(((D&&D.display)||{}).require||[]);
 const amenOk=l=>{const r=required();if(!r.length)return true;if(!l.details)return true; /* not checked yet: shown, tagged */return r.every(k=>AMEN[k].ok(l.details))};
 const pendingTag=l=>required().length&&!l.details?' <span class="badge b-active" title="עוד לא נבדק אם יש מעלית, חניה וממ״ד. נבדק בבדיקות הקרובות.">טרם נבדק</span>':'';
+const SRC={madlan:'מדלן',yad2:'יד2'};
+const srcTag=l=>` <span class="src src-${esc(l.source)}">${SRC[l.source]||esc(l.source)}</span>`;
 const ROOM_SPLITS={'':l=>true,'4':l=>l.rooms<5,'5':l=>l.rooms>=5};
 const passes=l=>{if(!l)return false;const [lo,hi]=roomRange(),r=l.rooms??0;
   return r>=lo&&r<=hi&&amenOk(l)&&(ROOM_SPLITS[st.rooms]||ROOM_SPLITS[''])(l)&&(!st.maxPrice||(l.price||0)<=+st.maxPrice)&&
@@ -425,7 +429,7 @@ function feedRows(rows){
     if(d!==last){html+=`<div class="day kicker">${d}</div>`;last=d}
     html+=`<button class="row ${st.drawer===l.id?'sel':''}" data-id="${esc(l.id)}">
       <div class="thumb" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
-      <div style="min-width:0"><div class="row-top"><span class="badge b-${r.type}">${TYPE[r.type]}</span><span class="addr">${esc(l.address)}</span>${pendingTag(l)}</div>
+      <div style="min-width:0"><div class="row-top"><span class="badge b-${r.type}">${TYPE[r.type]}</span><span class="addr">${esc(l.address)}</span>${srcTag(l)}${pendingTag(l)}</div>
       <div class="facts">${factsLine(l)} · ${timeLabel(r.ts)}${r.by==='source'?' · <span title="השינוי קרה לפני תחילת המעקב, לפי היסטוריית המודעה במדלן">לפי מדלן</span>':''}</div></div>
       <div class="row-end">${priceCell(r,l)}</div></button>`;
   }
@@ -491,7 +495,7 @@ function pageActive(){
   const dek=act.length?`טווח מחירים ${ils(Math.min(...prices))} עד ${ils(Math.max(...prices))}. לחיצה על כותרת עמודה ממיינת.`:'';
   $('#page').innerHTML=header('דירות פעילות',`${act.length} דירות בשוק עכשיו`,dek)+toolbar({range:false})+
     `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(([c,l])=>`<th data-k="${c}" ${k===c?`aria-sort="${d>0?'ascending':'descending'}"`:''}>${l} <span class="arr">${k===c?(d>0?'▲':'▼'):'▼'}</span></th>`).join('')}</tr></thead>
-    <tbody>${act.map(l=>`<tr data-id="${esc(l.id)}"><td><b>${esc(l.address)}</b>${pendingTag(l)}${l.relist_of?' <span class="badge b-relisted">פורסמה מחדש</span>':''}</td><td><span class="num">${l.rooms??'—'}</span></td><td><span class="num">${l.area??'—'}</span></td>
+    <tbody>${act.map(l=>`<tr data-id="${esc(l.id)}"><td><b>${esc(l.address)}</b>${srcTag(l)}${pendingTag(l)}${l.relist_of?' <span class="badge b-relisted">פורסמה מחדש</span>':''}</td><td><span class="num">${l.rooms??'—'}</span></td><td><span class="num">${l.area??'—'}</span></td>
       <td>${esc(l.floor??'—')}</td><td><b>${ils(l.price)}</b></td><td>${l.price&&l.area?ils(l.price/l.area):'—'}</td><td class="muted">${l.baseline?'תחילת המעקב':dateLabel(l.first_seen)}</td></tr>`).join('')}</tbody></table></div>
     ${act.length?'':emptyState('אין דירות שמתאימות לסינון','אפשר לשנות את מספר החדרים או את המחיר.')}</section>`;
   bindToolbar();bindRows();
@@ -514,11 +518,11 @@ function pageSettings(){
      <dt>מחיר מקסימלי</dt><dd>${D.max_price?ils(D.max_price):'ללא הגבלה'}</dd>
      <dt>חדרים בתצוגה</dt><dd>${(()=>{const[lo,hi]=roomRange();return hi<99?`${lo} עד ${hi} (המעקב שומר את כל הדירות)`:'הכל'})()}</dd>
      <dt>חובה בדירה</dt><dd>${(((D.display||{}).require)||[]).map(k=>AMEN[k].label).join(', ')||'—'}${(()=>{const w=D.listings.filter(l=>l.status==='active'&&!l.details).length;return w?` <span class="muted">· ${w} דירות עוד לא נבדקו (מוצגות עם התג ״טרם נבדק״ ונבדקות בהדרגה, עד 3 בכל בדיקה)</span>`:''})()}</dd>
-     <dt>מקור</dt><dd>מדלן: קריית אילון בכל בדיקה${(D.pages_config?.nearby||[]).length?`, ועוד ${D.pages_config.nearby.length} ${D.pages_config.nearby.length===1?'שכונה סמוכה':'שכונות סמוכות'} בסבב`:''}</dd><dt>תדירות</dt><dd>פעמיים ביום</dd>
+     <dt>מקורות</dt><dd>מדלן: קריית אילון${(D.pages_config?.nearby||[]).length?` ועוד ${D.pages_config.nearby.length===1?'שכונה סמוכה':D.pages_config.nearby.length+' שכונות סמוכות'} בסבב`:''}, פעמיים ביום מהמק.<br>יד2: קריית אילון, כל שעה בין 08:00 ל-20:00, מהכרום שלך.</dd>
      <dt>מודעה נמחקה</dt><dd>אחרי שתי בדיקות רצופות שבהן לא הופיעה</dd></dl></section>
     <section class="card"><div class="card-head"><div><div class="kicker">היסטוריה</div><div class="headline">בדיקות אחרונות</div></div></div>
-     <div class="tbl-wrap"><table class="tbl" style="cursor:default"><thead><tr><th>מתי</th><th>תוצאה</th><th>מודעות</th><th>שינויים</th></tr></thead><tbody>
-     ${runs.map(r=>{const s=Object.values(r.sources)[0]||{};return `<tr style="cursor:default"><td>${dateLabel(r.ts)} ${timeLabel(r.ts)}</td>
+     <div class="tbl-wrap"><table class="tbl" style="cursor:default"><thead><tr><th>מתי</th><th>מקור</th><th>תוצאה</th><th>מודעות</th><th>שינויים</th></tr></thead><tbody>
+     ${runs.map(r=>{const src=Object.keys(r.sources)[0]||'',s=r.sources[src]||{};return `<tr style="cursor:default"><td>${dateLabel(r.ts)} ${timeLabel(r.ts)}</td><td>${SRC[src]||esc(src)}</td>
       <td class="${s.ok?'ok':'fail'}">${s.ok?'הצליחה':'נכשלה'}</td><td><span class="num">${s.in_area??'—'}</span></td><td><span class="num">${s.events??'—'}</span></td></tr>`}).join('')}
      </tbody></table></div></section></div>`;
 }
@@ -554,7 +558,7 @@ function openDrawer(id){
   const prev=l.relist_of&&byId[l.relist_of];
   const evs=D.events.filter(e=>e.id===id).sort((a,b)=>b.ts.localeCompare(a.ts));
   const status=l.status==='removed'?'removed':evs[0]?.type||'active';
-  $('#drawer').innerHTML=`<div class="drawer-head"><div><div class="kicker">${esc(l.neighbourhood||'דירה')}</div><div class="headline t-title3">${esc(l.address)}</div></div>
+  $('#drawer').innerHTML=`<div class="drawer-head"><div><div class="kicker">${esc(l.neighbourhood||'דירה')} · ${SRC[l.source]||''}</div><div class="headline t-title3">${esc(l.address)}</div></div>
     <button class="icon-btn" aria-label="סגירה" onclick="closeDrawer()">${ic('x',18)}</button></div>
    <div class="drawer-body">
     <div class="hero" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
@@ -575,7 +579,7 @@ function openDrawer(id){
     ${prev?`<div class="d-sec"><span class="badge b-relisted">פורסמה מחדש</span><p class="callout" style="margin:8px 0 0">אותה דירה פורסמה קודם במודעה אחרת ב-${ils(prev.price)}.</p></div>`:''}
     <div class="d-sec"><div class="kicker">היסטוריית מחיר</div>${spark(h)}
       <table class="hist" style="width:100%;border-collapse:collapse">${h.slice().reverse().map(p=>`<tr><td>${dateLabel(p.date)}</td><td><b>${ils(p.price)}</b></td><td class="muted caption" style="text-align:end">${p.by==='source'?'לפי מדלן':'זוהה במעקב'}</td></tr>`).join('')}</table></div>
-    <div class="d-sec" style="border:0;display:flex;gap:8px"><a class="btn primary" style="flex:1" href="${esc(l.url)}" target="_blank" rel="noopener">${ic('ext',14)} למודעה במדלן</a></div>
+    <div class="d-sec" style="border:0;display:flex;gap:8px"><a class="btn primary" style="flex:1" href="${esc(l.url)}" target="_blank" rel="noopener">${ic('ext',14)} למודעה ב${SRC[l.source]||'אתר'}</a></div>
    </div>`;
   $('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');
   document.querySelectorAll('.row').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));

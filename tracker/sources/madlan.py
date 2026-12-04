@@ -9,6 +9,7 @@ import urllib.request
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+NAME = "madlan"
 IMG_BASE = "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/"
 
 

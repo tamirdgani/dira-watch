@@ -33,6 +33,12 @@
       "nearby_pages_per_run": 3,
       "delay_jitter": 4,
       "details_per_run": 3
+    },
+    "yad2": {
+      "enabled": true,
+      "collector": "Chrome (scheduled task, hourly 08:00-20:00)",
+      "neighbourhood_name": "קרית אילון",
+      "search_url": "https://www.yad2.co.il/realestate/forsale/tel-aviv-area?area=11&city=6600&neighborhood=820"
     }
   },
   "removal_after_missed_runs": 2,

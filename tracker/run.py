@@ -70,13 +70,14 @@ def save_json(path, obj, compact=False):
     os.replace(tmp, path)
 
 
-def find_previous_ad(item, listings):
+def find_previous_ad(item, listings, source=None):
+    """An earlier ad for the same apartment on the same site (another site's copy of the ad is not a re-list)."""
     key = unit_key(item)
     if not key:
         return None
     best = None
     for other in listings.values():
-        if other["id"] == item["id"] or unit_key(other) != key:
+        if other["id"] == item["id"] or unit_key(other) != key or (source and other.get("source") != source):
             continue
         if best is None or (other.get("last_seen") or "") > (best.get("last_seen") or ""):
             best = other
@@ -117,7 +118,7 @@ def process_source(name, fetched, state, cfg, ts, log, visited=None, new_slugs=(
             if via:
                 rec["via"] = [via]
             if not first_look:
-                prev = find_previous_ad(item, listings)
+                prev = find_previous_ad(item, listings, name)
                 if prev and prev.get("price") and prev["price"] != item["price"]:
                     rec["relist_of"] = prev["id"]
                     events.append(dict(ts=ts, type="relisted", id=item["id"], prev_id=prev["id"],
@@ -229,6 +230,14 @@ def export_dashboard(state, cfg):
         "events": state["events"][-3000:],
     }
     save_json(DASH, out, compact=True)
+    disp = cfg.get("display", {})
+    lo, hi = disp.get("rooms_min", 0), disp.get("rooms_max", 99)
+    y2 = [l for l in listings.values() if l["source"] == "yad2" and l["status"] == "active"]
+    save_json(os.path.join(ROOT, "docs", "yad2-known.json"), {
+        "active": {l["id"].split(":", 1)[1]: l.get("price") for l in y2},
+        "needDetails": [l["id"].split(":", 1)[1] for l in sorted(y2, key=lambda l: l.get("first_seen", ""), reverse=True)
+                        if not l.get("details") and lo <= (l.get("rooms") or 0) <= hi][:20],
+    }, compact=True)
 
 
 DETAILS_MAX_AGE_DAYS = 60    # elevator/parking/safe room rarely change: re-read a listing page at most this often
@@ -247,7 +256,8 @@ def fill_details(state, cfg, scfg, source, ts, log):
         d = l.get("details")
         return not d or (now - _parse(d["ts"])).days >= DETAILS_MAX_AGE_DAYS
 
-    todo = [l for l in state["listings"].values() if l["status"] == "active" and stale(l)]
+    name = getattr(source, "NAME", "madlan")
+    todo = [l for l in state["listings"].values() if l["status"] == "active" and l["source"] == name and stale(l)]
     todo.sort(key=lambda l: (not (lo <= (l.get("rooms") or 0) <= hi), bool(l.get("details")), l.get("first_seen", "")))
     budget = scfg.get("details_per_run", 5)
     delay, jitter = scfg.get("delay_seconds", 12), scfg.get("delay_jitter", 4)
