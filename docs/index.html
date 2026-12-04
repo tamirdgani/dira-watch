@@ -724,7 +724,7 @@ function dealsChart(){
   const y=v=>top+(H-top-bottom)*(1-v/max);
   const lag=2;   // the last two months are still being reported
   const bars=months.map((m,i)=>{
-    const x=W-right-(i+1)*(bw+gap)+gap/2;     // RTL: oldest on the right, newest on the left
+    const x=left+i*(bw+gap)+gap/2;            // time runs left to right: newest month on the far right
     const partial=i>=months.length-lag,t=m.inR+m.other;
     const label=m.d.toLocaleDateString('he-IL',{month:'short'})+(m.d.getMonth()===0||i===0?` ${String(m.d.getFullYear()).slice(2)}`:'');
     return `<g class="bar${partial?' partial':''}"><title>${m.d.toLocaleDateString('he-IL',{month:'long',year:'numeric'})}: ${t} עסקאות (${m.inR} ב-${lo}–${hi} חד׳)${partial?' · חודש שעדיין מדווח':''}</title>
