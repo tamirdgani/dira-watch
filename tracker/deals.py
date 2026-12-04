@@ -25,7 +25,9 @@ TENS = {"עשרים": 20, "שלושים": 30, "ארבעים": 40}
 
 def floor_number(text):
     """'שישית' -> 6, 'תשע עשרה' -> 19, 'עשרים ואחת' -> 21, 'חמישית + שישית' -> 5 (the lower floor)."""
-    t = (text or "").split("+")[0].strip()
+    t = re.split(r"[+,]", re.sub(r"[\u200e\u200f]", "", text or ""))[0].strip()
+    if t.startswith("קומה"):
+        t = t[4:].strip()
     if not t or t == "לא ידוע":
         return None
     if t in ORD:
@@ -35,7 +37,7 @@ def floor_number(text):
         return 10 + UNITS[words[0]]
     if words and words[0] in TENS:
         return TENS[words[0]] + (UNITS.get(words[1].lstrip("ו"), 0) if len(words) > 1 else 0)
-    m = re.match(r"-?\d+", t)
+    m = re.search(r"-?\d+", t)
     return int(m.group()) if m else None
 
 

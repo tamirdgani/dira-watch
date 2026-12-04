@@ -205,6 +205,21 @@ svg.spark{width:100%;height:84px;display:block;color:var(--up)}
 .hist td{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .src{display:inline-block;font-size:11px;font-weight:600;line-height:18px;padding:0 6px;border-radius:4px;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);margin-inline-start:2px;vertical-align:1px}
 .src-yad2{color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--badge-copper,#8f5530) 45%,transparent)}
+.deals-chart{margin-bottom:24px}
+.chart-wrap{padding:4px 20px 8px}
+.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.deals-chart .b-in{fill:var(--up)}
+.deals-chart .b-other{fill:color-mix(in oklab,var(--up) 28%,var(--surface))}
+.deals-chart .partial rect{opacity:.45}
+.deals-chart .bar:hover rect{filter:brightness(1.1)}
+.deals-chart text{font-family:var(--font-sans);text-anchor:middle;fill:var(--muted)}
+.deals-chart text.v{font-size:13px;font-weight:600;fill:var(--ink)}
+.deals-chart text.m{font-size:11px}
+.deals-chart .axis{stroke:var(--line-strong);stroke-width:1}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-inline-start:12px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.sw.in{background:var(--up)}.sw.other{background:color-mix(in oklab,var(--up) 28%,var(--surface))}.sw.part{background:var(--up);opacity:.45}
+@media (max-width:700px){.chart-wrap{overflow-x:auto}.chart-wrap svg{min-width:640px}}
 .notice{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid color-mix(in oklab,var(--down) 35%,var(--line));border-radius:12px;padding:12px 16px;margin:0 0 24px;box-shadow:var(--shadow)}
 .notice .live-dot{margin-top:8px}
 .demo-bar{background:color-mix(in oklab,var(--badge-gold) 16%,var(--paper));color:var(--ink);text-align:center;font-size:13px;font-weight:600;padding:6px 12px;border-bottom:1px solid color-mix(in oklab,var(--badge-gold) 30%,transparent)}
@@ -636,6 +651,35 @@ function dealListing(d){
   return D.listings.find(l=>l.members.some(m=>normStreet(m.street)===normStreet(d.street)&&String(m.street_number||'')===String(d.street_number)
     &&(m.rooms==null||d.rooms==null||m.rooms===d.rooms)&&(d.floor==null||m.floor==null||String(m.floor)===String(d.floor))))||null;
 }
+// deals per month (by deal date), last 24 months; homes only. The darker part: the configured room range.
+const NON_HOME=new Set(['חנות','חניה','קרקע למגורים','ללא תיכנון','משרד','מחסן']);
+function dealsChart(){
+  const [lo,hi]=roomRange();
+  const now=new Date(),months=[];
+  for(let i=23;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,d,inR:0,other:0})}
+  const byK=Object.fromEntries(months.map(m=>[m.k,m]));
+  for(const d of DEALS.deals||[]){if(NON_HOME.has(d.type))continue;const m=byK[d.date.slice(0,7)];if(!m)continue;
+    if(d.rooms!=null&&d.rooms>=lo&&d.rooms<=hi)m.inR++;else m.other++}
+  const max=Math.max(4,...months.map(m=>m.inR+m.other));
+  const W=1000,H=230,top=22,bottom=34,left=8,right=8,gap=6,bw=(W-left-right)/months.length-gap;
+  const y=v=>top+(H-top-bottom)*(1-v/max);
+  const lag=2;   // the last two months are still being reported
+  const bars=months.map((m,i)=>{
+    const x=W-right-(i+1)*(bw+gap)+gap/2;     // RTL: oldest on the right, newest on the left
+    const partial=i>=months.length-lag,t=m.inR+m.other;
+    const label=m.d.toLocaleDateString('he-IL',{month:'short'})+(m.d.getMonth()===0||i===0?` ${String(m.d.getFullYear()).slice(2)}`:'');
+    return `<g class="bar${partial?' partial':''}"><title>${m.d.toLocaleDateString('he-IL',{month:'long',year:'numeric'})}: ${t} עסקאות (${m.inR} ב-${lo}–${hi} חד׳)${partial?' · חודש שעדיין מדווח':''}</title>
+      <rect x="${x}" y="${y(t)}" width="${bw}" height="${y(m.inR)-y(t)}" class="b-other"/>
+      <rect x="${x}" y="${y(m.inR)}" width="${bw}" height="${y(0)-y(m.inR)}" class="b-in"/>
+      ${t?`<text x="${x+bw/2}" y="${y(t)-6}" class="v">${t}</text>`:''}
+      <text x="${x+bw/2}" y="${H-bottom+16}" class="m">${label}</text></g>`}).join('');
+  const sum=months.reduce((a,m)=>a+m.inR+m.other,0),avg=(months.slice(0,-lag).reduce((a,m)=>a+m.inR+m.other,0)/(months.length-lag)).toFixed(1);
+  return `<section class="card deals-chart"><div class="card-head"><div><div class="kicker">עסקאות לפי חודש</div><div class="headline">${sum} עסקאות דירה ב-24 החודשים האחרונים</div></div>
+    <div class="legend"><span class="lg"><i class="sw in"></i>${lo}–${hi} חדרים</span><span class="lg"><i class="sw other"></i>דירות אחרות</span><span class="lg"><i class="sw part"></i>עדיין מדווח</span></div></div>
+    <div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="עסקאות לפי חודש">
+      <line x1="${left}" x2="${W-right}" y1="${y(0)}" y2="${y(0)}" class="axis"/>${bars}</svg></div>
+    <p class="caption muted" style="margin:0;padding:0 20px 16px">ממוצע ${avg} עסקאות בחודש (בלי החודשיים האחרונים). לפי תאריך העסקה; חנויות, חניות וקרקעות לא נספרות.</p></section>`;
+}
 function pageDeals(){
   if(!DEALS){$('#page').innerHTML=header('עסקאות שדווחו','עדיין אין נתוני עסקאות','הבדיקה היומית מאתר הנדל״ן הממשלתי עוד לא רצה.');return}
   const all=(DEALS.deals||[]).filter(passesDeal);
@@ -664,7 +708,7 @@ function pageDeals(){
       ${fig('--badge-slate',all.length,lastDeal?`האחרונה מ-${dateLabel(lastDeal)}`:'—','עסקאות במעקב')}
       ${fig('--badge-gold',med?ilsShort(med):'—',`חציון ₪ למ״ר, 12 חודשים (${ppm.length})`,'מחיר למ״ר')}
       ${fig('--badge-cyan',DEALS.runs?.[DEALS.runs.length-1]?.total_reported??'—','לפי האתר הממשלתי','סה״כ בשכונה')}</div>`+
-    `<section class="card"><div class="card-head"><div><div class="kicker">עסקאות</div><div class="headline">מהחדשה לישנה, לפי תאריך העסקה</div></div><span class="caption muted">לחיצה על שורה מסומנת פותחת את הדירה המתאימה במעקב</span></div>
+    dealsChart()+`<section class="card"><div class="card-head"><div><div class="kicker">עסקאות</div><div class="headline">מהחדשה לישנה, לפי תאריך העסקה</div></div><span class="caption muted">לחיצה על שורה מסומנת פותחת את הדירה המתאימה במעקב</span></div>
      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>תאריך</th><th>כתובת</th><th>חדרים</th><th>מ״ר</th><th>קומה</th><th>מחיר</th><th>₪ למ״ר</th><th>מאז המכירה הקודמת</th></tr></thead><tbody>${rows}</tbody></table></div>
      ${all.length?'':emptyState('אין עסקאות שמתאימות לסינון','אפשר לשנות את מספר החדרים.')}</section>`;
   document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{st.days=+b.dataset.v;render()});
