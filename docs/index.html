@@ -288,6 +288,9 @@ textarea.note:focus{outline:0;border-color:var(--line-strong);background:var(--s
 .m-meta{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:2px 0}
 .m-meta .good{color:var(--up);font-weight:600}.m-meta .bad{color:var(--down);font-weight:600}
 .m-dot{margin:0 6px;opacity:.6}
+.d-meta{flex-direction:column;align-items:stretch;gap:4px}
+.d-meta>div{display:flex;justify-content:space-between;gap:8px}
+.d-meta b{color:var(--ink-2);font-weight:600}.d-meta b.bad{color:var(--down)}
 .m-mi+.m-mi::before{content:'·';margin:0 6px;opacity:.6}
 .m-vs{flex-basis:100%;margin-top:4px;font-weight:600}.m-vs.good{color:var(--up)}.m-vs.bad{color:var(--down)}
 .m-note{margin-top:8px;font-size:13px;color:var(--ink-2);background:var(--surface-2);border-radius:8px;padding:8px 10px}
@@ -925,7 +928,7 @@ function pageDeals(){
           <div class="m-priceline"><span class="m-price">${ils(d.price)}</span>${d.nonstandard?'<span class="m-was" style="text-decoration:none">מחיר חריג</span>':''}</div>
           <div class="m-addr">${d.address?esc(d.address):`בניין חדש · גוש ${esc(d.gush)}`}</div>
           <div class="m-facts">${[d.rooms&&`${d.rooms} חדרים`,d.sqm&&`${d.sqm} מ״ר`,d.floor_text&&`קומה ${esc(d.floor_text)}`].filter(Boolean).join(' · ')}</div>
-          ${d.sqm&&d.price||d.trend?`<div class="m-meta">${[d.sqm&&d.price?`${ils(d.price/d.sqm)} למ״ר`:'',d.trend?`${esc(d.trend)} מאז המכירה הקודמת`:''].filter(Boolean).join('<span class="m-dot">·</span>')}</div>`:''}</div></article>`}).join('')}</div>`:''}
+          ${d.sqm&&d.price||d.trend?`<div class="m-meta d-meta">${d.sqm&&d.price?`<div><span class="muted">מחיר למ״ר</span> <b>${ils(d.price/d.sqm)}</b></div>`:''}${(()=>{const m=(d.trend||'').match(/(-?[\d.]+)%\s*ב\s*([\d.]+)/);return m?`<div><span class="muted">מאז המכירה הקודמת</span> <b class="${+m[1]<0?'bad':''}"><span class="num">${+m[1]>0?'+':''}${m[1]}%</span> ב-<span class="num">${m[2]}</span> שנים</b></div>`:''})()}</div>`:''}</div></article>`}).join('')}</div>`:''}
      <div class="tbl-wrap${isPhone()?' hide-phone':''}"><table class="tbl"><thead><tr><th>תאריך</th><th>כתובת</th><th>חדרים</th><th>מ״ר</th><th>קומה</th><th>מחיר</th><th>₪ למ״ר</th><th>מאז המכירה הקודמת</th></tr></thead><tbody>${rows}</tbody></table></div>
      ${all.length?'':emptyState('אין עסקאות שמתאימות לסינון','אפשר להאריך את התקופה או לבחור יותר חדרים.')}</section>`;
   document.querySelectorAll('#drm button').forEach(b=>b.onclick=()=>{st.dealRooms=b.dataset.v;render()});
