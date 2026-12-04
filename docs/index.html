@@ -465,7 +465,7 @@ function setMark(kind,l,val){for(const i of mids(l)){if(val)MARKS[kind][i]=kind=
    (?join=<code>); the code goes in a header and is the only key to the rows. Local changes wait in a
    queue (kept in localStorage, so nothing is lost offline) until they reach the server; the server's
    newer rows are pulled on load, when the page comes back to the front, and every 30 seconds. */
-const SYNC_URL='', SYNC_KEY='';   // Supabase project URL and its public (anon / publishable) key
+const SYNC_URL='https://iscrmnudadiaiwzcsrju.supabase.co', SYNC_KEY='sb_publishable_fxcvthTBSt40mn-jZNXW_Q__wKH6hHT';   // Supabase project URL and its public (anon / publishable) key
 const SYNC_LS='dw-sync';
 const SY=Object.assign({code:null,since:null,joined:false,pending:{},at:null,err:''},
   (()=>{try{return DEMO?null:JSON.parse(localStorage.getItem(SYNC_LS))}catch(e){return null}})()||{});
