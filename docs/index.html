@@ -286,7 +286,7 @@ const RANGE_PHRASE={1:'ב-24 השעות האחרונות',3:'ב-3 הימים ה�
 
 /* ================================================================== state + helpers */
 const DEMO=new URLSearchParams(location.search).has('demo');
-const st={req:null,route:'overview',days:7,rooms:'',maxPrice:'',q:'',sort:{k:'first_seen',d:-1},drawer:null};
+const st={ring:'in',req:null,route:'overview',days:7,rooms:'',maxPrice:'',q:'',sort:{k:'first_seen',d:-1},drawer:null};
 let D=null,byId={},map=null,mapLayer=null,markers={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -566,22 +566,29 @@ function pageActive(){
   bindToolbar();bindRows();
   document.querySelectorAll('.tbl th').forEach(th=>th.onclick=()=>{const c=th.dataset.k;st.sort={k:c,d:st.sort.k===c?-st.sort.d:(c==='address'?1:-1)};render()});
 }
+function distM(l){if(l.lat==null||l.lng==null)return null;const R=6371000,r=x=>x*Math.PI/180;
+  const a=Math.sin(r(l.lat-D.center.lat)/2)**2+Math.cos(r(D.center.lat))*Math.cos(r(l.lat))*Math.sin(r(l.lng-D.center.lng)/2)**2;return 2*R*Math.asin(Math.sqrt(a))}
+const inRing=l=>{const d=distM(l);return d!=null&&d<=D.radius_m};
 function pageMap(){
   const evs=eventsInRange();
   const last={};for(const e of evs)if(!last[e.id]||e.ts>last[e.id].ts)last[e.id]=e;   // latest change per apartment
-  const apts=activeListings().sort((a,b)=>((last[b.id]?.ts||'')).localeCompare(last[a.id]?.ts||'')||(a.price||9e9)-(b.price||9e9));
-  const removed=evs.filter(e=>e.type==='removed').map(e=>byId[e.id]).filter(Boolean);
+  const allApts=activeListings();
+  const ring=l=>st.ring==='in'?inRing(l):!inRing(l);
+  const nIn=allApts.filter(inRing).length,nOut=allApts.length-nIn;
+  const apts=allApts.filter(ring).sort((a,b)=>((last[b.id]?.ts||'')).localeCompare(last[a.id]?.ts||'')||(a.price||9e9)-(b.price||9e9));
+  const removed=evs.filter(e=>e.type==='removed').map(e=>byId[e.id]).filter(l=>l&&ring(l));
   const pts=[...apts.map(l=>({l,type:last[l.id]?.type||'active'})),...removed.map(l=>({l,type:'removed'}))];
   const card=l=>{const e=last[l.id];return `<button class="apt-card" data-id="${esc(l.id)}">
     <div class="thumb" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
     <div style="min-width:0"><div class="row-top">${e?`<span class="badge b-${e.type}">${TYPE[e.type]}</span>`:''}<span class="addr">${esc(l.address)}</span>${srcTag(l)}${pendingTag(l)}</div>
       <div class="price-line">${e&&(e.type==='price_change'||e.type==='relisted')?priceCell(e,l).replace('<div class="price">','<span class="price">').replace('</div><div>','</span><span>').replace(/<\/div>$/,'</span>'):`<span class="price">${ils(l.price)}</span>`}</div>
       <div class="facts">${factsLine(l)}</div></div></button>`};
-  $('#page').innerHTML=header('מפה','איפה הדירות',`העיגול הוא רדיוס של <span class="num">${D.radius_m.toLocaleString('he-IL')}</span> מטר סביב ${esc(D.center.label)}, ובנוסף כל קריית אילון. לחיצה על דירה ברשימה או במפה פותחת את פרטיה.`)+toolbar()+
+  $('#page').innerHTML=header('מפה','איפה הדירות',`העיגול הוא רדיוס של <span class="num">${D.radius_m.toLocaleString('he-IL')}</span> מטר סביב ${esc(D.center.label)}. ${st.ring==='in'?'מוצגות הדירות שבתוכו':'מוצגות דירות קריית אילון שמחוץ לו'}; המתג שמעל הרשימה מחליף. לחיצה על דירה פותחת את פרטיה.`)+toolbar()+
     `<div class="cols map-cols"><div class="sticky">${mapCard('כל הדירות',true)}</div>
-     <aside class="apt-list"><div class="apt-list-head"><div class="kicker">${apts.length} דירות באזור</div><span class="caption muted">שינויים אחרונים קודם</span></div>
-     ${apts.length?apts.map(card).join(''):`<section class="card">${emptyState('אין דירות שמתאימות לסינון','אפשר לשנות את החדרים, המחיר או מעלית/חניה/ממ״ד.')}</section>`}</aside></div>`;
+     <aside class="apt-list"><div class="apt-list-head">${seg('ring',[['in',`בתוך הרדיוס · ${nIn}`],['out',`מחוץ לרדיוס · ${nOut}`]],st.ring)}<span class="caption muted">שינויים אחרונים קודם</span></div>
+     ${apts.length?apts.map(card).join(''):`<section class="card">${emptyState(st.ring==='in'?'אין דירות בתוך הרדיוס':'אין דירות מחוץ לרדיוס','אפשר לעבור לתצוגה השנייה או לשנות את הסינון.')}</section>`}</aside></div>`;
   bindToolbar();drawMap(pts);
+  document.querySelectorAll('#ring button').forEach(b=>b.onclick=()=>{st.ring=b.dataset.v;render()});
   document.querySelectorAll('.apt-card').forEach(c=>{const id=c.dataset.id;
     c.onclick=()=>openDrawer(id);
     c.onmouseenter=()=>{const k=markers[id];if(k){k.m.setStyle({radius:k.r+5,weight:3});k.m.bringToFront();k.m.openTooltip()}};
