@@ -71,7 +71,8 @@
     const ip = it.inProperty || {};
     const cu = it.customer || {};   // first name / agency only: the phone stays behind Yad2's "show number"
     details[t] = { e: ip.includeElevator ?? null, p: ip.includeParking ?? null, s: ip.includeSecurityRoom ?? null, rn: ip.isRenovated ?? null,
-                   cn: cu.name || null, ca: cu.agencyName || cu.brokerName || null };
+                   cn: cu.name || null, ca: cu.agencyName || cu.brokerName || null,
+                   pd: it.dates?.createdAt || it.dates?.approvedAt || null };   // first publication, for days on market
   }
 
   // compact rows (one short string per listing) so the result survives tools that cut long strings

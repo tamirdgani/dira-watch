@@ -100,6 +100,8 @@ def main(path):
             if rec is None:
                 continue
             p = d.get("p")
+            if d.get("pd") and not rec.get("source_first_seen"):
+                rec["source_first_seen"] = d["pd"]
             rec["details"] = {"elevator": d.get("e"), "parking": 1 if p else (0 if p is False else None),
                               "secure_room": d.get("s"), "renovated": d.get("rn"), "ts": ts,
                               "contact": {"type": rec.get("poc") and ("agent" if rec["poc"] == "agent" else "private"),
