@@ -611,13 +611,13 @@
    "poc": "agent",
    "image": "https://img.yad2.co.il/Pic/202611/30/2_5/o/y2_7pa_010286_20261130111811.jpeg",
    "url": "https://www.yad2.co.il/realestate/item/hcj0itqa",
-   "source_first_seen": null,
+   "source_first_seen": "2026-11-30T11:18:32",
    "id": "yad2:hcj0itqa",
    "source": "yad2",
    "price": 3050000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -632,9 +632,24 @@
     "parking": 1,
     "secure_room": true,
     "renovated": true,
-    "ts": "2026-12-04T11:24:15Z"
+    "ts": "2026-12-04T17:05:23Z",
+    "contact": {
+     "type": "agent",
+     "name": "גל שאנס",
+     "office": "שאנס נכסים"
+    }
    },
-   "group": "yad2:hcj0itqa"
+   "group": "yad2:hcj0itqa",
+   "images": [
+    "https://img.yad2.co.il/Pic/202611/30/2_5/o/y2_7pa_010286_20261130111811.jpeg",
+    "https://img.yad2.co.il/Pic/202611/30/2_5/o/y2_3pa_010019_20261130111808.jpeg",
+    "https://img.yad2.co.il/Pic/202611/30/2_5/o/y2_3pa_010366_20261130111809.jpeg",
+    "https://img.yad2.co.il/Pic/202611/30/2_5/o/y2_9pa_010493_20261130111813.jpeg",
+    "https://img.yad2.co.il/Pic/202611/30/2_5/o/y2_1pa_010973_20261130111808.jpeg",
+    "https://img.yad2.co.il/Pic/202611/30/2_5/o/y2_4pa_010841_20261130111810.jpeg",
+    "https://img.yad2.co.il/Pic/202611/30/2_5/o/y2_6pa_010030_20261130111810.jpeg",
+    "https://img.yad2.co.il/Pic/202611/30/2_5/o/y2_6pa_010116_20261130111811.jpeg"
+   ]
   },
   "yad2:mlmqmbzv": {
    "address": "שושנה דמארי, חולון",
@@ -657,7 +672,7 @@
    "price": 850000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -667,7 +682,10 @@
     }
    ],
    "baseline": true,
-   "group": "yad2:mlmqmbzv"
+   "group": "yad2:mlmqmbzv",
+   "images": [
+    "https://img.yad2.co.il/Pic/202607/16/2_5/o/y2_1pa_010882_20260716162952.jpeg"
+   ]
   },
   "yad2:oi7f6axh": {
    "address": "גולדה מאיר, חולון",
@@ -684,13 +702,13 @@
    "poc": "agent",
    "image": "https://img.yad2.co.il/Pic/202610/18/2_5/o/y2_1pa_010446_20261018114119.jpeg",
    "url": "https://www.yad2.co.il/realestate/item/oi7f6axh",
-   "source_first_seen": null,
+   "source_first_seen": "2026-10-18T11:42:53",
    "id": "yad2:oi7f6axh",
    "source": "yad2",
    "price": 2850000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -705,14 +723,28 @@
     "parking": 1,
     "secure_room": true,
     "renovated": true,
-    "ts": "2026-12-04T11:24:15Z"
+    "ts": "2026-12-04T17:05:23Z",
+    "contact": {
+     "type": "agent",
+     "name": "ניר דרך חיים",
+     "office": "בוטיק נדל\"ן"
+    }
    },
    "tags": [
     "חניה",
     "ממ\"ד",
     "בהזדמנות"
    ],
-   "group": "yad2:oi7f6axh"
+   "group": "yad2:oi7f6axh",
+   "images": [
+    "https://img.yad2.co.il/Pic/202610/18/2_5/o/y2_1pa_010446_20261018114119.jpeg",
+    "https://img.yad2.co.il/Pic/202610/18/2_5/o/y2_1pa_010574_20261018114125.jpeg",
+    "https://img.yad2.co.il/Pic/202610/18/2_5/o/y2_1pa_010741_20261018114136.jpeg",
+    "https://img.yad2.co.il/Pic/202610/18/2_5/o/y2_1pa_010751_20261018114152.jpeg",
+    "https://img.yad2.co.il/Pic/202610/18/2_5/o/y2_1pa_010812_20261018114145.jpeg",
+    "https://img.yad2.co.il/Pic/202610/18/2_5/o/y2_1pa_010297_20261018114204.jpeg",
+    "https://img.yad2.co.il/Pic/202610/18/2_5/o/y2_1pa_010414_20261018114213.jpeg"
+   ]
   },
   "yad2:cmkem7yk": {
    "address": "החרצית 20, חולון",
@@ -729,13 +761,13 @@
    "poc": "private",
    "image": "https://img.yad2.co.il/Pic/202602/10/2_1/o/y2_1pa_010832_20260210142103.jpeg",
    "url": "https://www.yad2.co.il/realestate/item/cmkem7yk",
-   "source_first_seen": null,
+   "source_first_seen": "2026-02-10T14:22:52",
    "id": "yad2:cmkem7yk",
    "source": "yad2",
    "price": 2950000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -750,14 +782,29 @@
     "parking": 1,
     "secure_room": true,
     "renovated": null,
-    "ts": "2026-12-04T11:24:15Z"
+    "ts": "2026-12-04T17:05:23Z",
+    "contact": {
+     "type": "private",
+     "name": "אסף",
+     "office": null
+    }
    },
    "tags": [
     "3 כיווני אוויר",
     "חניה",
     "ממ\"ד"
    ],
-   "group": "yad2:cmkem7yk"
+   "group": "yad2:cmkem7yk",
+   "images": [
+    "https://img.yad2.co.il/Pic/202602/10/2_1/o/y2_1pa_010832_20260210142103.jpeg",
+    "https://img.yad2.co.il/Pic/202602/10/2_1/o/y2_1pa_010977_20260210142103.jpeg",
+    "https://img.yad2.co.il/Pic/202602/10/2_1/o/y2_1pa_010740_20260210142103.jpeg",
+    "https://img.yad2.co.il/Pic/202602/10/2_1/o/y2_1pa_010162_20260210142103.jpeg",
+    "https://img.yad2.co.il/Pic/202602/10/2_1/o/y2_1pa_010677_20260210142103.jpeg",
+    "https://img.yad2.co.il/Pic/202602/10/2_1/o/y2_1pa_010536_20260210142103.jpeg",
+    "https://img.yad2.co.il/Pic/202602/10/2_1/o/y2_1pa_010721_20260210142104.jpeg",
+    "https://img.yad2.co.il/Pic/202602/10/2_1/o/y2_1pa_010168_20260210142241.jpeg"
+   ]
   },
   "yad2:rg6so6gq": {
    "address": "גאולים 35, חולון",
@@ -780,7 +827,7 @@
    "price": 2100000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -795,13 +842,28 @@
     "parking": null,
     "secure_room": false,
     "renovated": null,
-    "ts": "2026-12-04T11:24:15Z"
+    "ts": "2026-12-04T17:05:23Z",
+    "contact": {
+     "type": "private",
+     "name": "שרון",
+     "office": null
+    }
    },
    "tags": [
     "3 כיווני אוויר",
     "בהזדמנות"
    ],
-   "group": "yad2:rg6so6gq"
+   "group": "yad2:rg6so6gq",
+   "images": [
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_1_01574_20261129193455.jpeg",
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_2_05457_20261129193500.jpeg",
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_3_02409_20261129193506.jpeg",
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_4_07271_20261129193511.jpeg",
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_5_09598_20261129193516.jpeg",
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_6_02719_20261129193521.jpeg",
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_7_01754_20261129193526.jpeg",
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_8_04652_20261129193531.jpeg"
+   ]
   },
   "yad2:buvwknyd": {
    "address": "הדס, חולון",
@@ -818,13 +880,13 @@
    "poc": "agent",
    "image": "https://img.yad2.co.il/Pic/202611/15/2_5/o/y2_1pa_010710_20261115183519.jpeg",
    "url": "https://www.yad2.co.il/realestate/item/buvwknyd",
-   "source_first_seen": null,
+   "source_first_seen": "2026-11-15T18:35:33",
    "id": "yad2:buvwknyd",
    "source": "yad2",
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -839,13 +901,29 @@
     "parking": 1,
     "secure_room": true,
     "renovated": true,
-    "ts": "2026-12-04T11:24:15Z"
+    "ts": "2026-12-04T17:05:23Z",
+    "contact": {
+     "type": "agent",
+     "name": "ינון",
+     "office": "גדעוני"
+    }
    },
    "tags": [
     "חניה",
     "ממ\"ד"
    ],
-   "group": "madlan:63htx15J7ND"
+   "group": "madlan:63htx15J7ND",
+   "images": [
+    "https://img.yad2.co.il/Pic/202611/15/2_5/o/y2_1pa_010710_20261115183519.jpeg",
+    "https://img.yad2.co.il/Pic/202611/15/2_5/o/y2_2pa_010262_20261115183520.jpeg",
+    "https://img.yad2.co.il/Pic/202611/15/2_5/o/y2_3pa_010304_20261115183521.jpeg",
+    "https://img.yad2.co.il/Pic/202611/15/2_5/o/y2_4pa_010578_20261115183522.jpeg",
+    "https://img.yad2.co.il/Pic/202611/15/2_5/o/y2_4pa_010581_20261115183523.jpeg",
+    "https://img.yad2.co.il/Pic/202611/15/2_5/o/y2_6pa_010364_20261115183523.jpeg",
+    "https://img.yad2.co.il/Pic/202611/15/2_5/o/y2_6pa_010353_20261115183524.jpeg",
+    "https://img.yad2.co.il/Pic/202611/15/2_5/o/y2_8pa_010427_20261115183525.jpeg",
+    "https://img.yad2.co.il/Pic/202611/15/2_5/o/y2_9pa_010630_20261115183526.jpeg"
+   ]
   },
   "yad2:k1up4ghv": {
    "address": "גאולים 35, חולון",
@@ -868,7 +946,7 @@
    "price": 1950000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -878,7 +956,16 @@
     }
    ],
    "baseline": true,
-   "group": "yad2:k1up4ghv"
+   "group": "yad2:k1up4ghv",
+   "images": [
+    "https://img.yad2.co.il/Pic/202612/04/2_1/o/y2_1pa_010830_20261204110214.jpeg",
+    "https://img.yad2.co.il/Pic/202612/04/2_1/o/y2_1pa_010461_20261204110213.jpeg",
+    "https://img.yad2.co.il/Pic/202612/04/2_1/o/y2_1pa_010228_20261204110212.jpeg",
+    "https://img.yad2.co.il/Pic/202612/04/2_1/o/y2_1pa_010835_20261204110212.jpeg",
+    "https://img.yad2.co.il/Pic/202612/04/2_1/o/y2_1pa_010541_20261204110212.jpeg",
+    "https://img.yad2.co.il/Pic/202612/04/2_1/o/y2_1pa_010398_20261204110212.jpeg",
+    "https://img.yad2.co.il/Pic/202612/04/2_1/o/y2_1pa_010564_20261204110212.jpeg"
+   ]
   },
   "yad2:rgr287ay": {
    "address": "יעקב פיכמן 5, חולון",
@@ -895,13 +982,13 @@
    "poc": "private",
    "image": "https://img.yad2.co.il/Pic/202610/17/2_1/o/y2_1_07728_20261017055829.jpeg",
    "url": "https://www.yad2.co.il/realestate/item/rgr287ay",
-   "source_first_seen": null,
+   "source_first_seen": "2026-10-16T08:56:20",
    "id": "yad2:rgr287ay",
    "source": "yad2",
    "price": 3099000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -916,9 +1003,18 @@
     "parking": 1,
     "secure_room": true,
     "renovated": null,
-    "ts": "2026-12-04T11:24:15Z"
+    "ts": "2026-12-04T17:05:23Z",
+    "contact": {
+     "type": "private",
+     "name": "רבקה",
+     "office": null
+    }
    },
-   "group": "yad2:rgr287ay"
+   "group": "yad2:rgr287ay",
+   "images": [
+    "https://img.yad2.co.il/Pic/202610/17/2_1/o/y2_1_07728_20261017055829.jpeg",
+    "https://img.yad2.co.il/Pic/202612/03/2_1/o/y2_2_07150_20261203074334.jpeg"
+   ]
   },
   "yad2:qsmuuv5o": {
    "address": "אמיר דרורי 2, חולון",
@@ -941,7 +1037,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -958,7 +1054,16 @@
     "renovated": true,
     "ts": "2026-12-04T11:27:04Z"
    },
-   "group": "yad2:qsmuuv5o"
+   "group": "yad2:qsmuuv5o",
+   "images": [
+    "https://img.yad2.co.il/Pic/202608/19/2_1/o/y2_1pa_010170_20260819091348.jpeg",
+    "https://img.yad2.co.il/Pic/202608/19/2_1/o/y2_1pa_010850_20260819091350.jpeg",
+    "https://img.yad2.co.il/Pic/202608/19/2_1/o/y2_1pa_010114_20260819091359.jpeg",
+    "https://img.yad2.co.il/Pic/202608/19/2_1/o/y2_1pa_010269_20260819091401.jpeg",
+    "https://img.yad2.co.il/Pic/202608/19/2_1/o/y2_1pa_010979_20260819091410.jpeg",
+    "https://img.yad2.co.il/Pic/202608/19/2_1/o/y2_1pa_010006_20260819091417.jpeg",
+    "https://img.yad2.co.il/Pic/202608/19/2_1/o/y2_1pa_010199_20260819091422.jpeg"
+   ]
   },
   "yad2:updr1r3t": {
    "address": "היינץ כהן 6, חולון",
@@ -981,7 +1086,7 @@
    "price": 2800000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -991,7 +1096,14 @@
     }
    ],
    "baseline": true,
-   "group": "yad2:updr1r3t"
+   "group": "yad2:updr1r3t",
+   "images": [
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_1_01017_20261129140214.jpeg",
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_2_04776_20261129141051.jpeg",
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_3_09832_20261129141058.jpeg",
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_4_06413_20261129141108.jpeg",
+    "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_5_08729_20261129141116.jpeg"
+   ]
   },
   "yad2:1pgfe65d": {
    "address": "ישראל גלילי 18, חולון",
@@ -1014,7 +1126,7 @@
    "price": 2950000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1024,7 +1136,17 @@
     }
    ],
    "baseline": true,
-   "group": "yad2:1pgfe65d"
+   "group": "yad2:1pgfe65d",
+   "images": [
+    "https://img.yad2.co.il/Pic/202611/26/2_1/o/y2_1pa_010490_20261126105422.jpeg",
+    "https://img.yad2.co.il/Pic/202611/26/2_1/o/y2_1pa_010936_20261126105422.jpeg",
+    "https://img.yad2.co.il/Pic/202611/26/2_1/o/y2_1pa_010143_20261126105422.jpeg",
+    "https://img.yad2.co.il/Pic/202611/26/2_1/o/y2_1pa_010868_20261126105423.jpeg",
+    "https://img.yad2.co.il/Pic/202611/26/2_1/o/y2_1pa_010201_20261126105423.jpeg",
+    "https://img.yad2.co.il/Pic/202611/26/2_1/o/y2_1pa_010103_20261126105423.jpeg",
+    "https://img.yad2.co.il/Pic/202611/26/2_1/o/y2_1pa_010933_20261126105653.jpeg",
+    "https://img.yad2.co.il/Pic/202611/26/2_1/o/y2_1pa_010937_20261126105653.jpeg"
+   ]
   },
   "yad2:7uekgdbq": {
    "address": "אילונה פהר 14, חולון",
@@ -1048,7 +1170,7 @@
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
    "last_seen": "2026-12-04T13:32:59Z",
-   "missed": 0,
+   "missed": 1,
    "price_history": [
     {
      "date": "2026-12-04T11:24:15Z",
@@ -1087,7 +1209,7 @@
    "price": 3100000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1127,7 +1249,7 @@
    "price": 2090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1137,7 +1259,12 @@
     }
    ],
    "baseline": true,
-   "group": "yad2:j3ocu9gc"
+   "group": "yad2:j3ocu9gc",
+   "images": [
+    "https://img.yad2.co.il/Pic/202611/14/2_1/o/y2_1pa_010523_20261114230436.jpeg",
+    "https://img.yad2.co.il/Pic/202611/14/2_1/o/y2_1pa_010672_20261114230437.jpeg",
+    "https://img.yad2.co.il/Pic/202611/14/2_1/o/y2_3_01187_20261114231945.jpeg"
+   ]
   },
   "yad2:xubv74tw": {
    "address": "יעקב פיכמן 5, חולון",
@@ -1160,7 +1287,7 @@
    "price": 3100000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1177,7 +1304,14 @@
     "renovated": true,
     "ts": "2026-12-04T11:27:04Z"
    },
-   "group": "yad2:xubv74tw"
+   "group": "yad2:xubv74tw",
+   "images": [
+    "https://img.yad2.co.il/Pic/202606/14/2_1/o/y2_1pa_010433_20260614121120.jpeg",
+    "https://img.yad2.co.il/Pic/202606/14/2_1/o/y2_1pa_010770_20260614121120.jpeg",
+    "https://img.yad2.co.il/Pic/202606/14/2_1/o/y2_1pa_010105_20260614121119.jpeg",
+    "https://img.yad2.co.il/Pic/202606/14/2_1/o/y2_1pa_010106_20260614121120.jpeg",
+    "https://img.yad2.co.il/Pic/202606/14/2_1/o/y2_1pa_010631_20260614121120.jpeg"
+   ]
   },
   "yad2:tvdgn25b": {
    "address": "נורית, חולון",
@@ -1200,7 +1334,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1210,7 +1344,19 @@
     }
    ],
    "baseline": true,
-   "group": "yad2:tvdgn25b"
+   "group": "yad2:tvdgn25b",
+   "images": [
+    "https://img.yad2.co.il/Pic/202602/20/2_5/o/y2_1_zPe2tTvu26_20260220.jpeg",
+    "https://img.yad2.co.il/Pic/202602/20/2_5/o/y2_2_afsX7JwGFH_20260220.jpeg",
+    "https://img.yad2.co.il/Pic/202602/20/2_5/o/y2_3_QJi4MbXQ_r_20260220.jpeg",
+    "https://img.yad2.co.il/Pic/202602/20/2_5/o/y2_4_51X1cTAQL1_20260220.jpeg",
+    "https://img.yad2.co.il/Pic/202602/20/2_5/o/y2_5_SFc4WBXKWp_20260220.jpeg",
+    "https://img.yad2.co.il/Pic/202602/20/2_5/o/y2_6_XbiZXAXYue_20260220.jpeg",
+    "https://img.yad2.co.il/Pic/202602/20/2_5/o/y2_7_X4lvqhgJbM_20260220.jpeg",
+    "https://img.yad2.co.il/Pic/202602/20/2_5/o/y2_8_yS7Edk_Mll_20260220.jpeg",
+    "https://img.yad2.co.il/Pic/202602/20/2_5/o/y2_9_AVCRBK7HdJ_20260220.jpeg",
+    "https://img.yad2.co.il/Pic/202602/20/2_5/o/y2_10_mzVloVXCmg_20260220.jpeg"
+   ]
   },
   "yad2:mt1bses1": {
    "address": "אהוד מנור, חולון",
@@ -1233,7 +1379,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1250,7 +1396,18 @@
     "renovated": true,
     "ts": "2026-12-04T11:27:04Z"
    },
-   "group": "yad2:mt1bses1"
+   "group": "yad2:mt1bses1",
+   "images": [
+    "https://img.yad2.co.il/Pic/202604/28/2_5/o/y2_1pa_010444_20260428105737.jpeg",
+    "https://img.yad2.co.il/Pic/202604/28/2_5/o/y2_1pa_010426_20260428105737.jpeg",
+    "https://img.yad2.co.il/Pic/202604/28/2_5/o/y2_1pa_010282_20260428105737.jpeg",
+    "https://img.yad2.co.il/Pic/202604/28/2_5/o/y2_1pa_010712_20260428105737.jpeg",
+    "https://img.yad2.co.il/Pic/202604/28/2_5/o/y2_1pa_010510_20260428105738.jpeg",
+    "https://img.yad2.co.il/Pic/202604/28/2_5/o/y2_1pa_010345_20260428105737.jpeg",
+    "https://img.yad2.co.il/Pic/202604/28/2_5/o/y2_1pa_010115_20260428105742.jpeg",
+    "https://img.yad2.co.il/Pic/202604/28/2_5/o/y2_1pa_010759_20260428105742.jpeg",
+    "https://img.yad2.co.il/Pic/202604/28/2_5/o/y2_1pa_010373_20260428105742.jpeg"
+   ]
   },
   "yad2:cfh74cyi": {
    "address": "חולון",
@@ -1273,7 +1430,7 @@
    "price": 2550000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1290,7 +1447,14 @@
     "renovated": true,
     "ts": "2026-12-04T11:27:04Z"
    },
-   "group": "yad2:cfh74cyi"
+   "group": "yad2:cfh74cyi",
+   "images": [
+    "https://img.yad2.co.il/Pic/202608/25/2_5/o/y2_1pa_010317_20260825120806.jpeg",
+    "https://img.yad2.co.il/Pic/202608/25/2_5/o/y2_1pa_010147_20260825120806.jpeg",
+    "https://img.yad2.co.il/Pic/202608/25/2_5/o/y2_1pa_010652_20260825120806.jpeg",
+    "https://img.yad2.co.il/Pic/202608/25/2_5/o/y2_1pa_010612_20260825120806.jpeg",
+    "https://img.yad2.co.il/Pic/202608/25/2_5/o/y2_1pa_010602_20260825120806.jpeg"
+   ]
   },
   "yad2:3jobh2qk": {
    "address": "חולון",
@@ -1313,7 +1477,7 @@
    "price": 1483000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1346,7 +1510,7 @@
    "price": 2670000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1363,7 +1527,21 @@
     "secure_room": true,
     "renovated": null,
     "ts": "2026-12-04T12:49:57Z"
-   }
+   },
+   "images": [
+    "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010501_20260607182820.jpeg",
+    "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010222_20260607182820.jpeg",
+    "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010641_20260607182820.jpeg",
+    "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010143_20260607182820.jpeg",
+    "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010365_20260607182820.jpeg",
+    "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010842_20260607182820.jpeg",
+    "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010466_20260607182820.jpeg",
+    "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010222_20260607182821.jpeg",
+    "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010054_20260607182821.jpeg",
+    "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010551_20260607182821.jpeg",
+    "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010749_20260607182821.jpeg",
+    "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010626_20260607182821.jpeg"
+   ]
   },
   "yad2:fy3t4s8i": {
    "address": "אהוד מנור, חולון",
@@ -1386,7 +1564,7 @@
    "price": 3100000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1426,7 +1604,7 @@
    "price": 3000000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1466,7 +1644,7 @@
    "price": 3000000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1506,7 +1684,7 @@
    "price": 2850000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1546,7 +1724,7 @@
    "price": 2990000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1586,7 +1764,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1626,7 +1804,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1666,7 +1844,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1706,7 +1884,7 @@
    "price": 2390000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1739,7 +1917,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1779,7 +1957,7 @@
    "price": 2090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1812,7 +1990,7 @@
    "price": 2850000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1852,7 +2030,7 @@
    "price": 2990000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1892,7 +2070,7 @@
    "price": 2850000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1925,7 +2103,7 @@
    "price": 2890000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1958,7 +2136,7 @@
    "price": 3030000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -1991,7 +2169,7 @@
    "price": 1695000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2024,7 +2202,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2057,7 +2235,7 @@
    "price": 1224997,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2090,7 +2268,7 @@
    "price": 3050000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2123,7 +2301,7 @@
    "price": 3000000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2156,7 +2334,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2189,7 +2367,7 @@
    "price": 2990000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2222,7 +2400,7 @@
    "price": 3000000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2255,7 +2433,7 @@
    "price": 2870000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2288,7 +2466,7 @@
    "price": 2900000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2321,7 +2499,7 @@
    "price": 3000000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2354,7 +2532,7 @@
    "price": 2880000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2387,7 +2565,7 @@
    "price": 2830000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2420,7 +2598,7 @@
    "price": 3000000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2453,7 +2631,7 @@
    "price": 3050000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2486,7 +2664,7 @@
    "price": 2750000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2519,7 +2697,7 @@
    "price": 3075000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2552,7 +2730,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T13:32:59Z",
+   "last_seen": "2026-12-04T17:05:23Z",
    "missed": 0,
    "price_history": [
     {
@@ -2732,9 +2910,23 @@
       "error": "yad2 error"
      }
     }
+   },
+   {
+    "ts": "2026-12-04T17:05:23Z",
+    "sources": {
+     "yad2": {
+      "ok": true,
+      "healthy": true,
+      "fetched": 167,
+      "total_reported": 167,
+      "in_area": 53,
+      "events": 0,
+      "details": 6
+     }
+    }
    }
   ],
-  "last_run": "2026-12-04T17:02:53Z",
+  "last_run": "2026-12-04T17:05:23Z",
   "page_visits": {
    "שכונה-קרית-אילון-חולון-ישראל": {
     "ts": "2026-12-04T14:54:51Z",
