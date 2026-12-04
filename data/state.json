@@ -2242,7 +2242,382 @@
    "baseline": true
   }
  },
- "events": [],
+ "events": [
+  {
+   "ts": "2024-03-18T10:28:16Z",
+   "type": "price_change",
+   "id": "madlan:hKDVZNpfFMO",
+   "old_price": 3230000,
+   "new_price": 3190000,
+   "by": "source"
+  },
+  {
+   "ts": "2024-05-08T09:56:35Z",
+   "type": "price_change",
+   "id": "madlan:ie1v1ptOpTQ",
+   "old_price": 1890000,
+   "new_price": 1930000,
+   "by": "source"
+  },
+  {
+   "ts": "2024-06-13T06:37:43Z",
+   "type": "price_change",
+   "id": "madlan:hKDVZNpfFMO",
+   "old_price": 3190000,
+   "new_price": 3150000,
+   "by": "source"
+  },
+  {
+   "ts": "2024-06-26T07:40:07Z",
+   "type": "price_change",
+   "id": "madlan:hKDVZNpfFMO",
+   "old_price": 3150000,
+   "new_price": 3090000,
+   "by": "source"
+  },
+  {
+   "ts": "2024-12-29T12:36:17Z",
+   "type": "price_change",
+   "id": "madlan:ie1v1ptOpTQ",
+   "old_price": 1930000,
+   "new_price": 2010000,
+   "by": "source"
+  },
+  {
+   "ts": "2025-03-18T14:29:14Z",
+   "type": "price_change",
+   "id": "madlan:gnXQc3IxVVX",
+   "old_price": 3190000,
+   "new_price": 3095000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-03-10T12:35:58Z",
+   "type": "price_change",
+   "id": "madlan:cNQzlRPAYCC",
+   "old_price": 2450000,
+   "new_price": 2350000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-05-24T07:00:06Z",
+   "type": "price_change",
+   "id": "madlan:ie1v1ptOpTQ",
+   "old_price": 2010000,
+   "new_price": 1990000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-01T07:22:49Z",
+   "type": "price_change",
+   "id": "madlan:lZoOlQeGyD6",
+   "old_price": 2950000,
+   "new_price": 2870000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-11T14:32:25Z",
+   "type": "price_change",
+   "id": "madlan:xOgwDk5fbUJ",
+   "old_price": 2175000,
+   "new_price": 2090000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-11T15:04:30Z",
+   "type": "price_change",
+   "id": "madlan:XhczqEAKHX5",
+   "old_price": 2160000,
+   "new_price": 2090000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-13T06:16:28Z",
+   "type": "price_change",
+   "id": "madlan:wdeMbS2ezeg",
+   "old_price": 1920000,
+   "new_price": 1780000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-14T07:10:55Z",
+   "type": "price_change",
+   "id": "madlan:XhczqEAKHX5",
+   "old_price": 2090000,
+   "new_price": 2080000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-14T07:56:19Z",
+   "type": "price_change",
+   "id": "madlan:HzdSIpCLhFR",
+   "old_price": 2280000,
+   "new_price": 2190000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-14T11:53:02Z",
+   "type": "price_change",
+   "id": "madlan:jRvsxdYNO11",
+   "old_price": 2150000,
+   "new_price": 2090000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-14T11:53:28Z",
+   "type": "price_change",
+   "id": "madlan:DUfomddmVsV",
+   "old_price": 2350000,
+   "new_price": 2260000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-14T17:05:51Z",
+   "type": "price_change",
+   "id": "madlan:XtnQc0bDIaw",
+   "old_price": 2390000,
+   "new_price": 2290000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-15T08:10:11Z",
+   "type": "price_change",
+   "id": "madlan:XhczqEAKHX5",
+   "old_price": 2080000,
+   "new_price": 2070000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-19T08:49:29Z",
+   "type": "price_change",
+   "id": "madlan:XhczqEAKHX5",
+   "old_price": 2070000,
+   "new_price": 2050000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-21T05:46:16Z",
+   "type": "price_change",
+   "id": "madlan:ru9o2fKM2Qc",
+   "old_price": 1730000,
+   "new_price": 1680000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-22T06:54:06Z",
+   "type": "price_change",
+   "id": "madlan:qdBHneIh1ms",
+   "old_price": 2790000,
+   "new_price": 2670000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-10-29T18:09:09Z",
+   "type": "price_change",
+   "id": "madlan:CCdwbrjOmt7",
+   "old_price": 2499000,
+   "new_price": 2475000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-05T11:40:42Z",
+   "type": "price_change",
+   "id": "madlan:QKoHiuDqvDU",
+   "old_price": 2850000,
+   "new_price": 3300000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-09T11:30:59Z",
+   "type": "new",
+   "id": "madlan:vfdOrsoW6vO",
+   "new_price": 2450000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-09T18:37:48Z",
+   "type": "new",
+   "id": "madlan:uH155F9IrCM",
+   "new_price": 2599990,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-11T08:32:25Z",
+   "type": "new",
+   "id": "madlan:7EdiTwHxSJl",
+   "new_price": 2800000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-12T12:07:50Z",
+   "type": "new",
+   "id": "madlan:H6UkMlnNQIM",
+   "new_price": 2920000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-12T13:47:15Z",
+   "type": "new",
+   "id": "madlan:hMHokY1MlVc",
+   "new_price": 1950000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-18T06:46:44Z",
+   "type": "new",
+   "id": "madlan:GdyuelgbZWT",
+   "new_price": 2180000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-18T09:47:38Z",
+   "type": "price_change",
+   "id": "madlan:zGgGdy0DhCp",
+   "old_price": 2280000,
+   "new_price": 2150000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-18T17:27:50Z",
+   "type": "price_change",
+   "id": "madlan:CCdwbrjOmt7",
+   "old_price": 2475000,
+   "new_price": 2460000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-19T23:41:52Z",
+   "type": "new",
+   "id": "madlan:K03lHlsRXDR",
+   "new_price": 2300000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-22T07:30:30Z",
+   "type": "price_change",
+   "id": "madlan:QKoHiuDqvDU",
+   "old_price": 3300000,
+   "new_price": 2700000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-22T08:45:30Z",
+   "type": "price_change",
+   "id": "madlan:yv0jdQWksoR",
+   "old_price": 1750000,
+   "new_price": 1690000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-22T08:51:45Z",
+   "type": "new",
+   "id": "madlan:63htx15J7ND",
+   "new_price": 3090000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-22T09:28:51Z",
+   "type": "new",
+   "id": "madlan:0KqHW4u2QHO",
+   "new_price": 2390000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-24T10:34:49Z",
+   "type": "new",
+   "id": "madlan:RyjEhtQQwpk",
+   "new_price": 2999990,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-25T08:27:21Z",
+   "type": "price_change",
+   "id": "madlan:XhczqEAKHX5",
+   "old_price": 2050000,
+   "new_price": 2020000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-26T09:34:49Z",
+   "type": "new",
+   "id": "madlan:kgfBVF4sxoQ",
+   "new_price": 2950000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-26T09:40:06Z",
+   "type": "new",
+   "id": "madlan:qJxrxZwKSAe",
+   "new_price": 2290000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-26T11:34:09Z",
+   "type": "new",
+   "id": "madlan:CvYk8JgfpRB",
+   "new_price": 2290000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-26T11:34:09Z",
+   "type": "new",
+   "id": "madlan:ugwu1qLoc0L",
+   "new_price": 2930000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-27T05:35:21Z",
+   "type": "new",
+   "id": "madlan:uXv7WVJQTMz",
+   "new_price": 2430000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-11-30T14:46:28Z",
+   "type": "price_change",
+   "id": "madlan:hMHokY1MlVc",
+   "old_price": 1950000,
+   "new_price": 1850000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-12-01T10:29:48Z",
+   "type": "new",
+   "id": "madlan:SQyFzqxWTAJ",
+   "new_price": 2000000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-12-01T10:58:11Z",
+   "type": "price_change",
+   "id": "madlan:alJcqbjbUYd",
+   "old_price": 2800000,
+   "new_price": 2750000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-12-01T15:05:52Z",
+   "type": "price_change",
+   "id": "madlan:H6UkMlnNQIM",
+   "old_price": 2920000,
+   "new_price": 2890000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-12-01T17:13:56Z",
+   "type": "new",
+   "id": "madlan:AzbLFgTSf7q",
+   "new_price": 2880000,
+   "by": "source"
+  },
+  {
+   "ts": "2026-12-02T11:48:20Z",
+   "type": "new",
+   "id": "madlan:2H0UDxUfkzc",
+   "new_price": 2100000,
+   "by": "source"
+  }
+ ],
  "meta": {
   "runs": [
    {
