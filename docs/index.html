@@ -228,7 +228,11 @@ svg.spark{width:100%;height:84px;display:block;color:var(--up)}
 .g-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(20,21,24,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .g-prev{left:10px}.g-next{right:10px}
 .g-count{position:absolute;bottom:10px;right:10px;background:rgba(20,21,24,.6);color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
-.gallery-empty{display:grid;place-items:center;color:var(--muted);font-size:13px}
+.gallery-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:13px;height:220px;background:var(--surface-2)}
+.gallery-empty .no-photo-art{width:120px;height:96px}
+.thumb-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);background:var(--surface-2)}
+.thumb-empty .no-photo-art{width:58%;height:auto}
+.thumb-empty span{font-size:10px;font-weight:600;line-height:1}
 .contact-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .contact-row:first-of-type{border-top:0}
 .contact-row .btn{height:36px;flex-shrink:0}
@@ -534,7 +538,7 @@ function feedRows(rows){
     const d=dayLabel(r.ts);
     if(d!==last){html+=`<div class="day kicker">${d}</div>`;last=d}
     html+=`<button class="row ${st.drawer===l.id?'sel':''}" data-id="${esc(l.id)}">
-      <div class="thumb" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
+      ${thumbHtml(l)}
       <div style="min-width:0"><div class="row-top"><span class="badge b-${r.type}">${TYPE[r.type]}</span><span class="addr">${esc(l.address)}</span>${srcTag(l)}${pendingTag(l)}</div>
       <div class="facts">${factsLine(l)} · ${timeLabel(r.ts)}${r.by==='source'?' · <span title="השינוי קרה לפני תחילת המעקב, לפי היסטוריית המודעה במדלן">לפי מדלן</span>':''}</div></div>
       <div class="row-end">${priceCell(r,l)}</div></button>`;
@@ -622,7 +626,7 @@ function pageMap(){
   const removed=evs.filter(e=>e.type==='removed').map(e=>byId[e.id]).filter(l=>l&&ring(l));
   const pts=[...apts.map(l=>({l,type:last[l.id]?.type||'active'})),...removed.map(l=>({l,type:'removed'}))];
   const card=l=>{const e=last[l.id];return `<button class="apt-card" data-id="${esc(l.id)}">
-    <div class="thumb" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
+    ${thumbHtml(l)}
     <div style="min-width:0"><div class="row-top">${e?`<span class="badge b-${e.type}">${TYPE[e.type]}</span>`:''}<span class="addr">${esc(l.address)}</span>${srcTag(l)}${pendingTag(l)}</div>
       <div class="price-line">${e&&(e.type==='price_change'||e.type==='relisted')?priceCell(e,l).replace('<div class="price">','<span class="price">').replace('</div><div>','</span><span>').replace(/<\/div>$/,'</span>'):`<span class="price">${ils(l.price)}</span>`}</div>
       <div class="facts">${factsLine(l)}</div></div></button>`};
@@ -774,10 +778,24 @@ function spark(h){
   const lx=X(xs[xs.length-1]),ly=Y(ys[ys.length-1]);
   return `<svg class="spark" viewBox="0 0 400 84" preserveAspectRatio="none" style="transform:scaleX(-1)"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${lx}" cy="${ly}" r="3.5" fill="currentColor"/></svg>`;
 }
+// the system's own picture for a listing with no photos: an apartment building outline in theme colours
+const NO_PHOTO_SVG=`<svg class="no-photo-art" viewBox="0 0 120 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 88h104" opacity=".55"/>
+  <rect x="30" y="18" width="40" height="70" rx="3"/>
+  <path d="M70 40h20a2 2 0 0 1 2 2v46"/>
+  <path d="M44 88V74h12v14"/>
+  <g opacity=".7"><rect x="38" y="27" width="8" height="8" rx="1.5"/><rect x="54" y="27" width="8" height="8" rx="1.5"/>
+  <rect x="38" y="43" width="8" height="8" rx="1.5"/><rect x="54" y="43" width="8" height="8" rx="1.5"/>
+  <rect x="38" y="59" width="8" height="8" rx="1.5"/><rect x="54" y="59" width="8" height="8" rx="1.5"/>
+  <path d="M78 50h6M78 60h6M78 70h6"/></g>
+  <circle cx="94" cy="20" r="11" fill="var(--surface)"/><path d="M88 16.5h2.5l1.5-2h4l1.5 2H100a1.5 1.5 0 0 1 1.5 1.5v6.5A1.5 1.5 0 0 1 100 26H88a1.5 1.5 0 0 1-1.5-1.5V18A1.5 1.5 0 0 1 88 16.5Z" stroke-width="1.6"/>
+  <circle cx="94" cy="21" r="2.4" stroke-width="1.6"/><path d="M86 30 102 11" stroke-width="1.8"/></svg>`;
+const thumbHtml=l=>l.image?`<div class="thumb" style="background-image:url('${esc(l.image)}')"></div>`
+  :`<div class="thumb thumb-empty" title="לנכס זה לא פורסמו תמונות">${NO_PHOTO_SVG}<span>אין תמונות</span></div>`;
 // every photo of every ad of the apartment, swiped sideways; loaded from the sites' image servers
 function galleryHtml(l){
   const imgs=(l.images&&l.images.length?l.images:(l.image?[l.image]:[]));
-  if(!imgs.length)return '<div class="hero gallery-empty"><span>אין תמונות במודעה</span></div>';
+  if(!imgs.length)return `<div class="hero gallery-empty">${NO_PHOTO_SVG}<span>לנכס זה לא פורסמו תמונות</span></div>`;
   return `<div class="gallery" dir="ltr"><div class="g-track" onscroll="const i=Math.round(this.scrollLeft/this.clientWidth);this.parentNode.querySelector('.g-count').textContent=(i+1)+' / ${imgs.length}'">
     ${imgs.map((u,i)=>`<img src="${esc(u)}" alt="תמונה ${i+1}" loading="${i<2?'eager':'lazy'}" referrerpolicy="no-referrer" onerror="this.classList.add('broken')">`).join('')}</div>
     ${imgs.length>1?`<button class="g-nav g-prev" aria-label="הקודמת" onclick="const t=this.parentNode.querySelector('.g-track');t.scrollBy({left:-t.clientWidth,behavior:'smooth'})">‹</button>
@@ -789,7 +807,7 @@ function contactHtml(l){
   const ms=(l.members||[l]).filter(m=>m.status==='active');
   if(!ms.length)return '';
   const row=m=>{const c=m.details?.contact||{},kind=c.type||(m.poc==='agent'?'agent':m.poc==='private'?'private':null);
-    const who=[c.name,c.office].filter(Boolean).map(esc).join(' · ')||(m.details?'<span class="muted">לא צוין שם</span>':'<span class="muted">ייקרא בבדיקה הקרובה</span>');
+    const who=[c.name,c.office].filter(Boolean).map(esc).join(' · ')||(m.details&&'contact' in m.details?'<span class="muted">לא צוין שם</span>':'<span class="muted">ייקרא בבדיקה הקרובה</span>');
     const call=c.phone?`<a class="btn primary" href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}">${ic('phone',14)} <span class="num">${esc(c.phone)}</span></a>`
       :`<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${ic('ext',14)} לטלפון ב${SRC[m.source]||'אתר'}</a>`;
     return `<div class="contact-row"><div><div class="caption muted">${SRC[m.source]||''} · ${kind==='agent'?'תיווך':kind==='private'?'פרטי':'מפרסם'}</div><b>${who}</b></div>${call}</div>`};
