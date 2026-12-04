@@ -770,12 +770,13 @@ function trendChart(){
   const x=i=>pad+i*(W-2*pad)/(rows.length-1),y=v=>top+(H-top-bottom)*(1-(v-min)/(max-min));
   const pts=rows.map((r,i)=>r.med?[x(i),y(r.med),r]:null).filter(Boolean);
   const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
-  const first=pts[0][2].med,last=pts[pts.length-1][2].med,chg=(last/first-1)*100;
+  const cur=uniq[uniq.length-1],full=pts.filter(p=>p[2].k!==cur);   // the current quarter is still being reported
+  const first=full[0][2].med,last=full[full.length-1][2].med,chg=(last/first-1)*100;
   return `<section class="card deals-chart"><div class="card-head"><div><div class="kicker">מגמת מחיר</div><div class="headline">₪ למ״ר בעסקאות ${lo}–${hi} חדרים, לפי רבעון</div></div>
-    <span class="caption muted">${chg>=0?'עלייה':'ירידה'} של ${Math.abs(chg).toFixed(1)}% ב-${pts.length} רבעונים</span></div>
+    <span class="caption muted">${chg>=0?'עלייה':'ירידה'} של ${Math.abs(chg).toFixed(1)}% ב-${full.length} רבעונים שלמים</span></div>
     <div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="מגמת מחיר למ״ר">
       <path d="${path}" fill="none" stroke="var(--up)" stroke-width="2.5"/>
-      ${pts.map(([px,py,r])=>`<g><title>${r.k.replace('-Q',' רבעון ')}: ₪${Math.round(r.med).toLocaleString('he-IL')} למ״ר (${r.n} עסקאות)</title><circle cx="${px}" cy="${py}" r="5" fill="var(--surface)" stroke="var(--up)" stroke-width="2.5"/>
+      ${pts.map(([px,py,r])=>`<g><title>${r.k.replace('-Q',' רבעון ')}: ₪${Math.round(r.med).toLocaleString('he-IL')} למ״ר (${r.n} עסקאות)</title><circle cx="${px}" cy="${py}" r="5" fill="var(--surface)" stroke="var(--up)" stroke-width="2.5" ${r.k===cur?'opacity=".4"':''}/>
         <text x="${px}" y="${py-12}" class="v">${Math.round(r.med/100)/10}K</text></g>`).join('')}
       ${rows.map((r,i)=>`<text x="${x(i)}" y="${H-bottom+20}" class="m">${r.k.slice(2).replace('-Q',' Q')}${r.n?'':' (—)'}</text>`).join('')}</svg></div>
     <p class="caption muted" style="margin:0;padding:0 20px 16px">חציון ₪ למ״ר בכל רבעון, לפי תאריך העסקה. הרבעון האחרון עדיין מדווח ויכול להשתנות.</p></section>`;
