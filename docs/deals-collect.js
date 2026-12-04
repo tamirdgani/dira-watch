@@ -1,0 +1,54 @@
+// dira-watch: reads the newest reported deals from the government real-estate site (nadlan.gov.il), from a
+// neighbourhood deals page the user's own browser has open, and returns only deals not seen before.
+// Read-only. It reads the table the page shows and pages with the page's own "next" button. If the table does
+// not load (for example the site asks for a human check), it stops and reports it; it never tries to pass one.
+(async () => {
+  const PAGES = 3;                                   // 10 deals a page, newest deal date first
+  const KNOWN = 'https://tamirdgani.github.io/dira-watch/deals-known.json';
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+
+  let known = [], knownOk = true;
+  try {
+    const r = await fetch(KNOWN + '?' + Date.now(), { cache: 'no-store' });
+    if (r.ok) known = (await r.json()).keys || []; else knownOk = r.status === 404;
+  } catch (e) { knownOk = false; }
+  const seen = new Set(known);
+
+  const readRows = () => [...document.querySelectorAll('table tr')].slice(1)
+    .map((tr) => [...tr.querySelectorAll('td')].map((td) => clean(td.innerText)))
+    .filter((c) => c.length >= 9 && /^\d+$/.test(c[0]));
+  const waitRows = async (notFirst) => {
+    for (let i = 0; i < 40; i++) {
+      const rows = readRows();
+      if (rows.length && rows[0][0] !== notFirst) return rows;
+      await sleep(500);
+    }
+    return null;
+  };
+
+  const total = (document.body.innerText.match(/נמצאו\s+([\d,]+)\s+עסקאות/) || [])[1] || null;
+  const fresh = [];
+  let pages = 0, firstSerial = null;
+  for (let p = 1; p <= PAGES; p++) {
+    const rows = await waitRows(firstSerial);
+    if (!rows) return { ok: false, reason: pages ? 'paging' : 'no-table', page: p, total };
+    pages++;
+    firstSerial = rows[0][0];
+    for (const c of rows) {
+      // c: serial, address, sqm, date, price, gush-helka-sub, type, rooms, floor, trend
+      const price = parseInt((c[4] || '').replace(/[^\d]/g, ''), 10) || null;
+      const key = [c[5], c[3], price].join('|');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      fresh.push(JSON.stringify([c[1], c[2], c[3], price, c[5], c[6], c[7], c[8], c[9] || '', /לא סטנדרטי/.test(c[4]) ? 1 : 0]));
+    }
+    if (p < PAGES) {
+      const next = [...document.querySelectorAll('button, a')].find((b) => clean(b.innerText) === 'הבא');
+      if (!next || next.disabled) break;
+      next.click();
+      await sleep(1500 + Math.random() * 1500);
+    }
+  }
+  return { ok: true, v: 1, at: new Date().toISOString(), total, pages, knownOk, rows: fresh };
+})();

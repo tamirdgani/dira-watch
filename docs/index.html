@@ -268,6 +268,7 @@ const ICON={
   price_change:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
   relisted:'<path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/>',
   removed:'<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>',
+  deals:'<path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-5h6v5"/><path d="M15 8h4M17 6v4"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
@@ -282,6 +283,7 @@ const TYPE={new:'חדשה',price_change:'שינוי מחיר',relisted:'פורס
 const HUE={new:'--badge-teal',price_change:'--badge-gold',relisted:'--badge-violet',removed:'--badge-rose',back:'--badge-cyan',active:'--badge-slate'};
 const ROUTES={
   overview:{label:'סקירה',group:'track',icon:'overview'},
+  deals:{label:'עסקאות שדווחו',group:'market',icon:'deals'},
   active:{label:'דירות פעילות',group:'track',icon:'active'},
   map:{label:'מפה',group:'track',icon:'map'},
   new:{label:'חדשות',group:'changes',icon:'new',type:'new'},
@@ -381,7 +383,9 @@ const activeListings=()=>D.listings.filter(l=>l.status==='active'&&passes(l));
 
 /* ================================================================== boot */
 const src=DEMO?'demo-data.json':'data.json';
-fetch(src+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;mergeApartments();boot()})
+let DEALS=null;
+const dealsLoad=DEMO?Promise.resolve(null):fetch('deals.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+fetch(src+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async d=>{D=d;mergeApartments();DEALS=await dealsLoad;boot()})
   .catch(()=>{D=null;boot()});
 
 function boot(){
@@ -420,11 +424,11 @@ function renderChrome(){
   const evs=D?eventsInRange():[];
   const cnt=t=>evs.filter(e=>e.type===t).length;
   // the map count follows the map's inside / outside-the-radius toggle
-  const counts={map:D?activeListings().filter(l=>st.ring==='in'?inRing(l):!inRing(l)).length:0,active:D?activeListings().length:0,new:cnt('new'),price_change:cnt('price_change'),relisted:cnt('relisted'),removed:cnt('removed')};
+  const counts={deals:DEALS?dealsReported().length:undefined,map:D?activeListings().filter(l=>st.ring==='in'?inRing(l):!inRing(l)).length:0,active:D?activeListings().length:0,new:cnt('new'),price_change:cnt('price_change'),relisted:cnt('relisted'),removed:cnt('removed')};
   const item=k=>{const r=ROUTES[k],c=counts[k];
-    return `<li><a class="nav-item" href="#/${k==='overview'?'':k}" ${st.route===k?'aria-current="page"':''}>${ic(r.icon)}<span class="lbl">${r.label}</span>${c!=null&&D?`<span class="nav-count ${r.type&&c?'hot':''}">${c}</span>`:''}</a></li>`};
+    return `<li><a class="nav-item" href="#/${k==='overview'?'':k}" ${st.route===k?'aria-current="page"':''}>${ic(r.icon)}<span class="lbl">${r.label}</span>${c!=null&&D?`<span class="nav-count ${(r.type||k==='deals')&&c?'hot':''}">${c}</span>`:''}</a></li>`};
   const group=(label,keys)=>`<li><div class="kicker kicker-micro">${label}</div><ul role="group">${keys.map(item).join('')}</ul></li>`;
-  $('#nav').innerHTML=group('מעקב',['overview','active','map'])+group(`שינויים · ${RANGES.find(r=>r[0]===st.days)[1]}`,['new','price_change','relisted','removed']);
+  $('#nav').innerHTML=group('מעקב',['overview','active','map'])+group('שוק',['deals'])+group(`שינויים · ${RANGES.find(r=>r[0]===st.days)[1]}`,['new','price_change','relisted','removed']);
   $('#navFoot').innerHTML=`<ul style="list-style:none;margin:0;padding:0">${item('settings')}</ul>`;
   const h=health();
   const live=h.state==='none'?'<span class="live-dot bad"></span><span>אין עדיין נתונים</span>'
@@ -619,6 +623,54 @@ function detailsStatus(){
   return `<span class="num">${done.length}</span> מתוך <span class="num">${apts.length}</span> נבדקו.${eta?` ממתינות: ${eta}.`:''}`+
     (failed.length?`<br><span class="muted">לא ניתן לבדוק ${failed.length}: ${failed.map(l=>`${esc(l.address)} (${esc(l.members.find(m=>m.details_error).details_error.reason)})`).join(', ')}. ייבדקו שוב בעוד שבוע.</span>`:'');
 }
+/* ================================================================== reported deals (nadlan.gov.il) */
+const dealSplit=d=>(ROOM_SPLITS[st.rooms]||ROOM_SPLITS[''])({rooms:d.rooms});
+const passesDeal=d=>{const [lo,hi]=roomRange(),r=d.rooms??0;return r>=lo&&r<=hi&&dealSplit(d)&&(!st.maxPrice||(d.price||0)<=+st.maxPrice)&&
+  (!st.q||(d.address||'').includes(st.q))};
+// "newly reported" = first seen by the daily check within the chosen range (the starting batch is not new)
+const dealsReported=()=>{const since=Date.now()-st.days*864e5;return (DEALS?.deals||[]).filter(d=>!d.baseline&&dt(d.first_seen)>=since&&passesDeal(d))};
+const normStreet=x=>{const s=(x||'').replace(/[\s"'׳״\-.]|רחוב/g,'');return s.startsWith('ה')&&s.length>3?s.slice(1):s};
+// an apartment we tracked at the same address, rooms and floor: probably the one that was sold
+function dealListing(d){
+  if(!d.street||!d.street_number)return null;
+  return D.listings.find(l=>l.members.some(m=>normStreet(m.street)===normStreet(d.street)&&String(m.street_number||'')===String(d.street_number)
+    &&(m.rooms==null||d.rooms==null||m.rooms===d.rooms)&&(d.floor==null||m.floor==null||String(m.floor)===String(d.floor))))||null;
+}
+function pageDeals(){
+  if(!DEALS){$('#page').innerHTML=header('עסקאות שדווחו','עדיין אין נתוני עסקאות','הבדיקה היומית מאתר הנדל״ן הממשלתי עוד לא רצה.');return}
+  const all=(DEALS.deals||[]).filter(passesDeal);
+  const fresh=new Set(dealsReported().map(d=>d.key));
+  const yearAgo=Date.now()-365*864e5;
+  const ppm=all.filter(d=>d.sqm&&d.price&&!d.nonstandard&&dt(d.date)>=yearAgo).map(d=>d.price/d.sqm).sort((a,b)=>a-b);
+  const med=ppm.length?ppm[Math.floor(ppm.length/2)]:null;
+  const last=DEALS.runs?.[DEALS.runs.length-1];
+  const lastDeal=all[0]?.date;
+  const phrase=RANGE_PHRASE[st.days];
+  const title=fresh.size?`${fresh.size} ${fresh.size===1?'עסקה חדשה דווחה':'עסקאות חדשות דווחו'} ${phrase}`:`לא דווחו עסקאות חדשות ${phrase}`;
+  const dek=`עסקאות מכירה ב${esc(DEALS.neighbourhood)}, מאתר הנדל״ן הממשלתי. עסקה מופיעה שם בדרך כלל 4–8 שבועות אחרי החתימה. נבדק פעם ביום${last?`; בדיקה אחרונה ${dayLabel(last.ts)} ב-${timeLabel(last.ts)}`:''}.`;
+  const fig=(hue,val,cap,label)=>`<div class="stat" style="cursor:default"><div class="kicker">${label}</div><div class="headline"><span class="dot" style="background:var(${hue})"></span><span class="num">${val}</span></div><div class="footnote">${cap}</div></div>`;
+  const rows=all.map(d=>{const l=dealListing(d),isNew=fresh.has(d.key);
+    return `<tr ${l?`data-id="${esc(l.id)}" style="cursor:pointer"`:'style="cursor:default"'}>
+      <td>${dateLabel(d.date)}${isNew?' <span class="badge b-new">חדשה</span>':''}</td>
+      <td><b>${d.address?esc(d.address):`<span class="muted">בניין חדש · גוש ${esc(d.gush)}</span>`}</b>${l?' <span class="badge b-active" title="דירה שעקבנו אחריה באותה כתובת, חדרים וקומה">הייתה במעקב</span>':''}</td>
+      <td><span class="num">${d.rooms??'—'}</span></td><td><span class="num">${d.sqm??'—'}</span></td><td>${esc(d.floor_text||'—')}</td>
+      <td><b>${ils(d.price)}</b>${d.nonstandard?' <span class="caption muted" title="האתר הממשלתי סימן את המחיר כלא סטנדרטי">⚠</span>':''}</td>
+      <td>${d.sqm&&d.price?ils(d.price/d.sqm):'—'}</td>
+      <td class="muted">${esc(d.trend||'')}</td></tr>`}).join('');
+  $('#page').innerHTML=header('עסקאות שדווחו',title,dek)+
+    `<div class="toolbar">${seg('rng',RANGES,st.days)}${seg('rms',[['',(()=>{const[lo,hi]=roomRange();return hi<99?`${lo}–${hi} חד׳`:'כל הדירות'})()],['4','4–4.5 חד׳'],['5','5 חד׳']],st.rooms)}
+     <span class="spacer"></span><a class="btn" href="${esc(DEALS.source_url)}" target="_blank" rel="noopener">${ic('ext',14)} באתר הממשלתי</a></div>`+
+    `<div class="stats">${fig('--badge-teal',fresh.size,fresh.size?'נכנסו מאז הבדיקה':'אין חדשות','דווחו '+RANGES.find(r=>r[0]===st.days)[1])}
+      ${fig('--badge-slate',all.length,lastDeal?`האחרונה מ-${dateLabel(lastDeal)}`:'—','עסקאות במעקב')}
+      ${fig('--badge-gold',med?ilsShort(med):'—',`חציון ₪ למ״ר, 12 חודשים (${ppm.length})`,'מחיר למ״ר')}
+      ${fig('--badge-cyan',DEALS.runs?.[DEALS.runs.length-1]?.total_reported??'—','לפי האתר הממשלתי','סה״כ בשכונה')}</div>`+
+    `<section class="card"><div class="card-head"><div><div class="kicker">עסקאות</div><div class="headline">מהחדשה לישנה, לפי תאריך העסקה</div></div><span class="caption muted">"הייתה במעקב": אותה כתובת, חדרים וקומה כמו דירה שעקבנו אחריה</span></div>
+     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>תאריך</th><th>כתובת</th><th>חדרים</th><th>מ״ר</th><th>קומה</th><th>מחיר</th><th>₪ למ״ר</th><th>מאז המכירה הקודמת</th></tr></thead><tbody>${rows}</tbody></table></div>
+     ${all.length?'':emptyState('אין עסקאות שמתאימות לסינון','אפשר לשנות את מספר החדרים.')}</section>`;
+  document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{st.days=+b.dataset.v;render()});
+  document.querySelectorAll('#rms button').forEach(b=>b.onclick=()=>{st.rooms=b.dataset.v;render()});
+  document.querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>openDrawer(tr.dataset.id));
+}
 function pageSettings(){
   const runs=[...D.runs].reverse().slice(0,20);
   $('#page').innerHTML=header('הגדרות חיפוש','מה המעקב בודק','ההגדרות נשמרות בקובץ <span class="num">config.json</span> ב-GitHub. שינוי שם נכנס לתוקף בבדיקה הבאה.')+
@@ -649,6 +701,7 @@ function render(){
   if(st.route==='active')pageActive();
   else if(st.route==='map')pageMap();
   else if(st.route==='settings')pageSettings();
+  else if(st.route==='deals')pageDeals();
   else pageOverview(r.type);
   const n=healthNotice();if(n)$('#page').insertAdjacentHTML('afterbegin',n);
   document.title=`${r.label} · מעקב דירות`;
