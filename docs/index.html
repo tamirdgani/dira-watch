@@ -314,6 +314,11 @@ textarea.note:focus{outline:0;border-color:var(--line-strong);background:var(--s
   .apt-list .apt-list-head{flex-wrap:wrap;gap:8px}
   .filter-note{margin:-8px 0 18px}
 }
+.sd-list{display:flex;flex-direction:column;margin-top:6px}
+.sd-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.sd-row:first-child{border-top:0}
+.sd-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sd-price{text-align:end;white-space:nowrap}
 .notice{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid color-mix(in oklab,var(--down) 35%,var(--line));border-radius:12px;padding:12px 16px;margin:0 0 24px;box-shadow:var(--shadow)}
 .notice .live-dot{margin-top:8px}
 .demo-bar{background:color-mix(in oklab,var(--badge-gold) 16%,var(--paper));color:var(--ink);text-align:center;font-size:13px;font-weight:600;padding:6px 12px;border-bottom:1px solid color-mix(in oklab,var(--badge-gold) 30%,transparent)}
@@ -1081,6 +1086,24 @@ function galleryHtml(l){
     <span class="g-count">1 / ${imgs.length}</span></div>`;
 }
 // who to call, per ad. Agents: name, office and phone. Private sellers: first name; the phone is on the source site.
+// the latest reported deals on the apartment's street (government site; Kiryat Pinchas Ailon, last 24 months)
+function streetDealsHtml(l){
+  if(!DEALS)return '';
+  const m=(l.members||[l]).find(x=>x.street)||l;
+  const head='<div class="d-sec"><div class="kicker">עסקאות אחרונות ברחוב</div>';
+  if(!m.street)return head+'<p class="caption muted" style="margin:6px 0 0">במודעה אין שם רחוב, לכן אי אפשר להתאים עסקאות.</p></div>';
+  const key=normStreet(m.street);
+  const ds=(DEALS.deals||[]).filter(d=>isHome(d)&&d.street&&normStreet(d.street)===key).sort((a,b)=>b.date.localeCompare(a.date));
+  const street=esc(m.street);
+  if(!ds.length)return head+`<p class="caption muted" style="margin:6px 0 0">לא נמצאו עסקאות ברחוב ${street} בנתונים שנאספו (שכונת ${esc(DEALS.neighbourhood.split(',')[0])}, 24 חודשים).</p></div>`;
+  const num=String(m.street_number||'');
+  const row=d=>{const same=num&&String(d.street_number||'')===num;
+    return `<div class="sd-row"><div class="sd-main"><div class="sd-top"><b>${esc(d.address)}</b>${same?'<span class="badge b-new">באותו בניין</span>':''}</div>
+      <div class="caption muted">${[dateLabel(d.date),d.rooms&&`${d.rooms} חדרים`,d.sqm&&`${d.sqm} מ״ר`,d.floor_text&&`קומה ${esc(d.floor_text)}`].filter(Boolean).join(' · ')}</div></div>
+      <div class="sd-price"><b>${ils(d.price)}</b>${d.sqm&&d.price?`<div class="caption muted">${ils(d.price/d.sqm)} למ״ר</div>`:''}</div></div>`};
+  return head+`<div class="sd-list">${ds.slice(0,3).map(row).join('')}</div>
+    <div class="caption muted" style="margin-top:8px">${ds.length>3?`עוד ${ds.length-3} עסקאות ברחוב ב-24 החודשים האחרונים · `:''}<a href="${esc(DEALS.source_url)}" target="_blank" rel="noopener" style="color:inherit">באתר הנדל״ן הממשלתי</a> · שטח לפי הרישום (נטו)</div></div>`;
+}
 function contactHtml(l){
   const ms=(l.members||[l]).filter(m=>m.status==='active');
   if(!ms.length)return '';
@@ -1129,6 +1152,7 @@ function openDrawer(id){
       ${v?`<div><span class="caption muted">מול עסקאות בשכונה</span><b class="${v.diff<=-3?'good':v.diff>=3?'bad':''}">${Math.abs(v.diff)<3?'בגובה':(v.diff<0?'זולה ב-':'יקרה ב-')+Math.abs(v.diff).toFixed(0)+'%'}</b>
         <span class="caption muted">מול חציון ${ils(v.b.med)} ב-${v.b.n} עסקאות של ${v.b.label}, 12 חודשים</span></div>`:''}
       </div><p class="caption muted" style="margin:8px 0 0">ההשוואה היא בין מחיר מבוקש למחירי סגירה של דירות עם אותו מספר חדרים; היא לא מתחשבת בקומה, בשטח או במצב הדירה.</p></div>`})()}
+    ${streetDealsHtml(l)}
     ${missingNow(l)?`<div class="d-sec"><span class="badge b-removed">לא הופיעה בבדיקה האחרונה</span><p class="callout" style="margin:8px 0 0">המודעה לא נמצאה בבדיקה האחרונה. אם גם הבדיקה הבאה לא תמצא אותה, היא תסומן "נמחקה" ותופיע בפיד.</p></div>`:''}
     ${contactHtml(l)}
     ${prev?`<div class="d-sec"><span class="badge b-relisted">פורסמה מחדש</span><p class="callout" style="margin:8px 0 0">אותה דירה פורסמה קודם במודעה אחרת ב-${ils(prev.price)}.</p></div>`:''}
