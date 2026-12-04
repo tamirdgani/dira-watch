@@ -99,6 +99,10 @@ def main(path):
             p = d.get("p")
             rec["details"] = {"elevator": d.get("e"), "parking": 1 if p else (0 if p is False else None),
                               "secure_room": d.get("s"), "renovated": d.get("rn"), "ts": ts}
+        for t in got.get("detailsFailed") or []:
+            rec = state["listings"].get(f"yad2:{t}")
+            if rec is not None and not rec.get("details"):
+                rec["details_error"] = {"reason": "עמוד המודעה ביד2 לא נטען", "ts": ts}
         for x in fresh:  # keep Yad2's own highlight tags on the record
             rec = state["listings"].get(f"yad2:{x['t']}")
             if rec is not None and x.get("tg"):

@@ -61,12 +61,12 @@
 
   // details (elevator / parking / safe room / renovated) from the listing page, a few per check
   const want = [...(known.needDetails || []), ...fresh.filter((x) => ROOMS[0] <= x.r && x.r <= ROOMS[1]).map((x) => x.t)];
-  const details = {};
+  const details = {}, detailsFailed = [];
   for (const t of [...new Set(want)].filter((t) => items.has(t)).slice(0, MAX_DETAILS)) {
     await pause();
     const d = nextData(await fetch('https://www.yad2.co.il/realestate/item/' + t, { credentials: 'include' }).then((r) => r.text()));
     const it = d && query(d, '"item"');
-    if (!it) { if (!d) return { ok: false, reason: 'verification', page: 'item ' + t, partial: true }; continue; }
+    if (!it) { if (!d) return { ok: false, reason: 'verification', page: 'item ' + t, partial: true }; detailsFailed.push(t); continue; }
     const ip = it.inProperty || {};
     details[t] = { e: ip.includeElevator ?? null, p: ip.includeParking ?? null, s: ip.includeSecurityRoom ?? null, rn: ip.isRenovated ?? null };
   }
@@ -76,5 +76,5 @@
   const rows = fresh.map((x) => JSON.stringify(KEYS.map((k) =>
     k === 'img' ? (x.img || '').replace('https://img.yad2.co.il/Pic/', '') : k === 'tg' ? x.tg.join(',') : x[k])));
   return { ok: true, v: 2, at: new Date().toISOString(), total, pages, seen: items.size, knownOk,
-           prices, gone, details, rows };
+           prices, gone, details, detailsFailed, rows };
 })();

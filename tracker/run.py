@@ -238,8 +238,14 @@ def export_dashboard(state, cfg):
     save_json(os.path.join(ROOT, "docs", "yad2-known.json"), {
         "active": {l["id"].split(":", 1)[1]: l.get("price") for l in y2},
         "needDetails": [l["id"].split(":", 1)[1] for l in sorted(y2, key=lambda l: l.get("first_seen", ""), reverse=True)
-                        if not l.get("details") and lo <= (l.get("rooms") or 0) <= hi][:20],
+                        if not l.get("details") and not group_has_details(listings, l)
+                        and lo <= (l.get("rooms") or 0) <= hi][:20],
     }, compact=True)
+
+
+def group_has_details(listings, rec):
+    g = rec.get("group")
+    return bool(g) and any(o is not rec and o.get("group") == g and o.get("details") for o in listings.values())
 
 
 DETAILS_MAX_AGE_DAYS = 60    # elevator/parking/safe room rarely change: re-read a listing page at most this often
@@ -256,6 +262,10 @@ def fill_details(state, cfg, scfg, source, ts, log):
 
     def stale(l):
         d = l.get("details")
+        if not d and group_has_details(state["listings"], l):
+            return False   # read already from the same apartment's ad on another site
+        if not d and l.get("details_error") and (now - _parse(l["details_error"]["ts"])).days < 7:
+            return False   # the page was unavailable lately: retry weekly, not every run
         return not d or (now - _parse(d["ts"])).days >= DETAILS_MAX_AGE_DAYS
 
     name = getattr(source, "NAME", "madlan")
@@ -269,9 +279,11 @@ def fill_details(state, cfg, scfg, source, ts, log):
         d = source.fetch_details(l["id"].split(":", 1)[1])
         if d is None:
             log(f"  details: {l['address']} - listing page not available")
+            l["details_error"] = {"reason": "עמוד המודעה לא זמין", "ts": ts}
             continue
         d["ts"] = ts
         l["details"] = d
+        l.pop("details_error", None)
         done += 1
         log(f"  details: {l['address']} - elevator={d['elevator']} parking={d['parking']} safe_room={d['secure_room']}")
     left = len(todo) - done
