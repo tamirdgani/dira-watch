@@ -578,6 +578,1794 @@
     }
    ],
    "baseline": true
+  },
+  "yad2:hcj0itqa": {
+   "address": "גאולים, חולון",
+   "street": "גאולים",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0157196101695,
+   "lng": 34.7848652711864,
+   "rooms": 5,
+   "area": 170,
+   "floor": "3",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202611/30/2_5/o/y2_7pa_010286_20261130111811.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/hcj0itqa",
+   "source_first_seen": null,
+   "id": "yad2:hcj0itqa",
+   "source": "yad2",
+   "price": 3050000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3050000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true,
+   "details": {
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "renovated": true,
+    "ts": "2026-12-04T11:24:15Z"
+   }
+  },
+  "yad2:mlmqmbzv": {
+   "address": "שושנה דמארי, חולון",
+   "street": "שושנה דמארי",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0077998,
+   "lng": 34.7751830222222,
+   "rooms": null,
+   "area": 348,
+   "floor": "0",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202607/16/2_5/o/y2_1pa_010882_20260716162952.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/mlmqmbzv",
+   "source_first_seen": null,
+   "id": "yad2:mlmqmbzv",
+   "source": "yad2",
+   "price": 850000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 850000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:oi7f6axh": {
+   "address": "גולדה מאיר, חולון",
+   "street": "גולדה מאיר",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0115176666667,
+   "lng": 34.7807193333333,
+   "rooms": 5,
+   "area": 122,
+   "floor": "9",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202610/18/2_5/o/y2_1pa_010446_20261018114119.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/oi7f6axh",
+   "source_first_seen": null,
+   "id": "yad2:oi7f6axh",
+   "source": "yad2",
+   "price": 2850000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2850000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true,
+   "details": {
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "renovated": true,
+    "ts": "2026-12-04T11:24:15Z"
+   },
+   "tags": [
+    "חניה",
+    "ממ\"ד",
+    "בהזדמנות"
+   ]
+  },
+  "yad2:cmkem7yk": {
+   "address": "החרצית 20, חולון",
+   "street": "החרצית",
+   "street_number": "20",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.008656,
+   "lng": 34.784459,
+   "rooms": 5,
+   "area": 120,
+   "floor": "1",
+   "condition": null,
+   "building_class": null,
+   "poc": "private",
+   "image": "https://img.yad2.co.il/Pic/202602/10/2_1/o/y2_1pa_010832_20260210142103.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/cmkem7yk",
+   "source_first_seen": null,
+   "id": "yad2:cmkem7yk",
+   "source": "yad2",
+   "price": 2950000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2950000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true,
+   "details": {
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "renovated": null,
+    "ts": "2026-12-04T11:24:15Z"
+   },
+   "tags": [
+    "3 כיווני אוויר",
+    "חניה",
+    "ממ\"ד"
+   ]
+  },
+  "yad2:rg6so6gq": {
+   "address": "גאולים 35, חולון",
+   "street": "גאולים",
+   "street_number": "35",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.015022,
+   "lng": 34.784083,
+   "rooms": 4,
+   "area": 90,
+   "floor": "4",
+   "condition": null,
+   "building_class": null,
+   "poc": "private",
+   "image": "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_1_01574_20261129193455.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/rg6so6gq",
+   "source_first_seen": "2026-11-29T18:57:56",
+   "id": "yad2:rg6so6gq",
+   "source": "yad2",
+   "price": 2100000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2100000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true,
+   "details": {
+    "elevator": true,
+    "parking": null,
+    "secure_room": false,
+    "renovated": null,
+    "ts": "2026-12-04T11:24:15Z"
+   },
+   "tags": [
+    "3 כיווני אוויר",
+    "בהזדמנות"
+   ]
+  },
+  "yad2:buvwknyd": {
+   "address": "הדס, חולון",
+   "street": "הדס",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0062452631579,
+   "lng": 34.7792834210526,
+   "rooms": 5,
+   "area": 135,
+   "floor": "8",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202611/15/2_5/o/y2_1pa_010710_20261115183519.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/buvwknyd",
+   "source_first_seen": null,
+   "id": "yad2:buvwknyd",
+   "source": "yad2",
+   "price": 3090000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3090000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true,
+   "details": {
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "renovated": true,
+    "ts": "2026-12-04T11:24:15Z"
+   },
+   "tags": [
+    "חניה",
+    "ממ\"ד"
+   ]
+  },
+  "yad2:k1up4ghv": {
+   "address": "גאולים 35, חולון",
+   "street": "גאולים",
+   "street_number": "35",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.015022,
+   "lng": 34.784083,
+   "rooms": 3.5,
+   "area": 90,
+   "floor": "2",
+   "condition": null,
+   "building_class": null,
+   "poc": "private",
+   "image": "https://img.yad2.co.il/Pic/202612/04/2_1/o/y2_1pa_010830_20261204110214.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/k1up4ghv",
+   "source_first_seen": "2026-12-04T11:05:54",
+   "id": "yad2:k1up4ghv",
+   "source": "yad2",
+   "price": 1950000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 1950000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:rgr287ay": {
+   "address": "יעקב פיכמן 5, חולון",
+   "street": "יעקב פיכמן",
+   "street_number": "5",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.016713,
+   "lng": 34.775571,
+   "rooms": 4,
+   "area": 117,
+   "floor": "21",
+   "condition": null,
+   "building_class": null,
+   "poc": "private",
+   "image": "https://img.yad2.co.il/Pic/202610/17/2_1/o/y2_1_07728_20261017055829.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/rgr287ay",
+   "source_first_seen": null,
+   "id": "yad2:rgr287ay",
+   "source": "yad2",
+   "price": 3099000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3099000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true,
+   "details": {
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "renovated": null,
+    "ts": "2026-12-04T11:24:15Z"
+   }
+  },
+  "yad2:qsmuuv5o": {
+   "address": "אמיר דרורי 2, חולון",
+   "street": "אמיר דרורי",
+   "street_number": "2",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.00571,
+   "lng": 34.780921,
+   "rooms": 4.5,
+   "area": 120,
+   "floor": "3",
+   "condition": null,
+   "building_class": null,
+   "poc": "private",
+   "image": "https://img.yad2.co.il/Pic/202608/19/2_1/o/y2_1pa_010170_20260819091348.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/qsmuuv5o",
+   "source_first_seen": null,
+   "id": "yad2:qsmuuv5o",
+   "source": "yad2",
+   "price": null,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": null,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:updr1r3t": {
+   "address": "היינץ כהן 6, חולון",
+   "street": "היינץ כהן",
+   "street_number": "6",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.016647,
+   "lng": 34.776094,
+   "rooms": 3,
+   "area": 75,
+   "floor": "13",
+   "condition": null,
+   "building_class": null,
+   "poc": "private",
+   "image": "https://img.yad2.co.il/Pic/202611/29/2_1/o/y2_1_01017_20261129140214.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/updr1r3t",
+   "source_first_seen": "2026-11-08T08:20:01",
+   "id": "yad2:updr1r3t",
+   "source": "yad2",
+   "price": 2800000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2800000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:1pgfe65d": {
+   "address": "ישראל גלילי 18, חולון",
+   "street": "ישראל גלילי",
+   "street_number": "18",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.013545,
+   "lng": 34.779863,
+   "rooms": 3.5,
+   "area": 122,
+   "floor": "5",
+   "condition": null,
+   "building_class": null,
+   "poc": "private",
+   "image": "https://img.yad2.co.il/Pic/202611/26/2_1/o/y2_1pa_010490_20261126105422.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/1pgfe65d",
+   "source_first_seen": "2026-11-26T11:05:02",
+   "id": "yad2:1pgfe65d",
+   "source": "yad2",
+   "price": 2950000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2950000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:7uekgdbq": {
+   "address": "אילונה פהר 14, חולון",
+   "street": "אילונה פהר",
+   "street_number": "14",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.008341,
+   "lng": 34.777459,
+   "rooms": 5,
+   "area": 13,
+   "floor": "3",
+   "condition": null,
+   "building_class": null,
+   "poc": "private",
+   "image": "https://img.yad2.co.il/Pic/202611/25/2_1/o/y2_1_01414_20261125122330.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/7uekgdbq",
+   "source_first_seen": "2026-11-06T16:04:06",
+   "id": "yad2:7uekgdbq",
+   "source": "yad2",
+   "price": null,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": null,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:gf2ciqxt": {
+   "address": "היינץ כהן 6, חולון",
+   "street": "היינץ כהן",
+   "street_number": "6",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.016647,
+   "lng": 34.776094,
+   "rooms": 4,
+   "area": 110,
+   "floor": "13",
+   "condition": null,
+   "building_class": null,
+   "poc": "private",
+   "image": "",
+   "url": "https://www.yad2.co.il/realestate/item/gf2ciqxt",
+   "source_first_seen": "2026-11-23T21:58:08",
+   "id": "yad2:gf2ciqxt",
+   "source": "yad2",
+   "price": 3100000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3100000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:j3ocu9gc": {
+   "address": "דגניה 9, חולון",
+   "street": "דגניה",
+   "street_number": "9",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.016342,
+   "lng": 34.77791,
+   "rooms": 3,
+   "area": 80,
+   "floor": "0",
+   "condition": null,
+   "building_class": null,
+   "poc": "private",
+   "image": "https://img.yad2.co.il/Pic/202611/14/2_1/o/y2_1pa_010523_20261114230436.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/j3ocu9gc",
+   "source_first_seen": "2026-11-14T23:09:18",
+   "id": "yad2:j3ocu9gc",
+   "source": "yad2",
+   "price": 2090000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2090000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:xubv74tw": {
+   "address": "יעקב פיכמן 5, חולון",
+   "street": "יעקב פיכמן",
+   "street_number": "5",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.016713,
+   "lng": 34.775571,
+   "rooms": 4,
+   "area": 115,
+   "floor": "18",
+   "condition": null,
+   "building_class": null,
+   "poc": "private",
+   "image": "https://img.yad2.co.il/Pic/202606/14/2_1/o/y2_1pa_010433_20260614121120.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/xubv74tw",
+   "source_first_seen": null,
+   "id": "yad2:xubv74tw",
+   "source": "yad2",
+   "price": 3100000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3100000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:tvdgn25b": {
+   "address": "נורית, חולון",
+   "street": "נורית",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0061558125,
+   "lng": 34.7824031875,
+   "rooms": 6,
+   "area": 380,
+   "floor": "0",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202602/20/2_5/o/y2_1_zPe2tTvu26_20260220.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/tvdgn25b",
+   "source_first_seen": null,
+   "id": "yad2:tvdgn25b",
+   "source": "yad2",
+   "price": null,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": null,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:mt1bses1": {
+   "address": "אהוד מנור, חולון",
+   "street": "אהוד מנור",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.005638625,
+   "lng": 34.7749005,
+   "rooms": 4,
+   "area": 105,
+   "floor": "3",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202604/28/2_5/o/y2_1pa_010444_20260428105737.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/mt1bses1",
+   "source_first_seen": null,
+   "id": "yad2:mt1bses1",
+   "source": "yad2",
+   "price": null,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": null,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:cfh74cyi": {
+   "address": "חולון",
+   "street": "",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.010877,
+   "lng": 34.77755,
+   "rooms": 4,
+   "area": 120,
+   "floor": "5",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202608/25/2_5/o/y2_1pa_010317_20260825120806.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/cfh74cyi",
+   "source_first_seen": null,
+   "id": "yad2:cfh74cyi",
+   "source": "yad2",
+   "price": 2550000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2550000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:3jobh2qk": {
+   "address": "חולון",
+   "street": "",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.013439,
+   "lng": 34.784569,
+   "rooms": null,
+   "area": 345,
+   "floor": "0",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "",
+   "url": "https://www.yad2.co.il/realestate/item/3jobh2qk",
+   "source_first_seen": null,
+   "id": "yad2:3jobh2qk",
+   "source": "yad2",
+   "price": 1483000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 1483000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:9tjq1qp1": {
+   "address": "יגאל ידין 12, חולון",
+   "street": "יגאל ידין",
+   "street_number": "12",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.011128,
+   "lng": 34.7842,
+   "rooms": 5,
+   "area": 122,
+   "floor": "4",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202606/07/2_5/o/y2_1pa_010501_20260607182820.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/9tjq1qp1",
+   "source_first_seen": null,
+   "id": "yad2:9tjq1qp1",
+   "source": "yad2",
+   "price": 2670000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2670000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:fy3t4s8i": {
+   "address": "אהוד מנור, חולון",
+   "street": "אהוד מנור",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.005638625,
+   "lng": 34.7749005,
+   "rooms": 5,
+   "area": 133,
+   "floor": "5",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202609/15/2_5/o/y2_1pa_010304_20260915160138.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/fy3t4s8i",
+   "source_first_seen": null,
+   "id": "yad2:fy3t4s8i",
+   "source": "yad2",
+   "price": 3100000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3100000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:57coftf9": {
+   "address": "חולון",
+   "street": "",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.010877,
+   "lng": 34.77755,
+   "rooms": 5,
+   "area": 135,
+   "floor": "5",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202606/08/2_5/o/y2_1pa_010740_20260608174222.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/57coftf9",
+   "source_first_seen": null,
+   "id": "yad2:57coftf9",
+   "source": "yad2",
+   "price": 3000000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3000000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:cexa3hlb": {
+   "address": "הדס, חולון",
+   "street": "הדס",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0062452631579,
+   "lng": 34.7792834210526,
+   "rooms": 5,
+   "area": 125,
+   "floor": "8",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202612/02/2_5/o/y2_1pa_010260_20261202101825.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/cexa3hlb",
+   "source_first_seen": null,
+   "id": "yad2:cexa3hlb",
+   "source": "yad2",
+   "price": 3000000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3000000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:53sjm3ph": {
+   "address": "עוזי חיטמן, חולון",
+   "street": "עוזי חיטמן",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0054297777778,
+   "lng": 34.7767253333333,
+   "rooms": 4,
+   "area": 120,
+   "floor": "7",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202412/05/2_5/o/y2_1_993509_20241205.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/53sjm3ph",
+   "source_first_seen": null,
+   "id": "yad2:53sjm3ph",
+   "source": "yad2",
+   "price": 2850000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2850000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:ybfetsnd": {
+   "address": "חולון",
+   "street": "",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.010877,
+   "lng": 34.77755,
+   "rooms": 4,
+   "area": 115,
+   "floor": "19",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202611/22/2_5/o/y2_7pa_010027_20261122113933.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/ybfetsnd",
+   "source_first_seen": null,
+   "id": "yad2:ybfetsnd",
+   "source": "yad2",
+   "price": 2990000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2990000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:m9ixjbv4": {
+   "address": "מנחם בגין, חולון",
+   "street": "מנחם בגין",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0046728181818,
+   "lng": 34.7739254181818,
+   "rooms": 5,
+   "area": 135,
+   "floor": "8",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202611/16/2_5/o/y2_3pa_010345_20261116104226.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/m9ixjbv4",
+   "source_first_seen": null,
+   "id": "yad2:m9ixjbv4",
+   "source": "yad2",
+   "price": 3090000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3090000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:2bu4zsun": {
+   "address": "חולון",
+   "street": "",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.013439,
+   "lng": 34.784569,
+   "rooms": 4,
+   "area": 120,
+   "floor": "3",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202508/31/2_5/o/y2_1pa_010565_20250831145033.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/2bu4zsun",
+   "source_first_seen": null,
+   "id": "yad2:2bu4zsun",
+   "source": "yad2",
+   "price": null,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": null,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:js3w4fpu": {
+   "address": "חולון",
+   "street": "",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.010877,
+   "lng": 34.77755,
+   "rooms": 5,
+   "area": 132,
+   "floor": "7",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202609/24/2_5/o/y2_1_6ItabD_z9I_20260924.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/js3w4fpu",
+   "source_first_seen": null,
+   "id": "yad2:js3w4fpu",
+   "source": "yad2",
+   "price": 3090000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3090000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:llfy6icd": {
+   "address": "יעקב פיכמן, חולון",
+   "street": "יעקב פיכמן",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0156984583333,
+   "lng": 34.7753375,
+   "rooms": 3,
+   "area": 93,
+   "floor": "1",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202605/20/2_5/o/y2_7_993834_20260520.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/llfy6icd",
+   "source_first_seen": null,
+   "id": "yad2:llfy6icd",
+   "source": "yad2",
+   "price": 2390000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2390000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:iw8oqpio": {
+   "address": "חולון",
+   "street": "",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.010877,
+   "lng": 34.77755,
+   "rooms": 5,
+   "area": 132,
+   "floor": "7",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202609/24/2_5/o/y2_1_cSIyCsdzyB_20260924.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/iw8oqpio",
+   "source_first_seen": null,
+   "id": "yad2:iw8oqpio",
+   "source": "yad2",
+   "price": 3090000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3090000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:fhgwfpru": {
+   "address": "גאולים, חולון",
+   "street": "גאולים",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0157196101695,
+   "lng": 34.7848652711864,
+   "rooms": 3.5,
+   "area": 90,
+   "floor": "3",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202609/16/2_5/o/y2_1pa_994468_20260916130125.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/fhgwfpru",
+   "source_first_seen": null,
+   "id": "yad2:fhgwfpru",
+   "source": "yad2",
+   "price": 2090000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2090000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:qpg4oajv": {
+   "address": "עוזי חיטמן, חולון",
+   "street": "עוזי חיטמן",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0054297777778,
+   "lng": 34.7767253333333,
+   "rooms": 4,
+   "area": 120,
+   "floor": "7",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202412/05/2_5/o/y2_1_999069_20241205.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/qpg4oajv",
+   "source_first_seen": null,
+   "id": "yad2:qpg4oajv",
+   "source": "yad2",
+   "price": 2850000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2850000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:7z8yjmag": {
+   "address": "יעקב פיכמן, חולון",
+   "street": "יעקב פיכמן",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0156984583333,
+   "lng": 34.7753375,
+   "rooms": 4,
+   "area": 100,
+   "floor": "9",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202512/09/2_5/o/y2_5_999530_20251209.jpg",
+   "url": "https://www.yad2.co.il/realestate/item/7z8yjmag",
+   "source_first_seen": null,
+   "id": "yad2:7z8yjmag",
+   "source": "yad2",
+   "price": 2990000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2990000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:x8fgs81t": {
+   "address": "נעמי שמר, חולון",
+   "street": "נעמי שמר",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0066327894737,
+   "lng": 34.7727873684211,
+   "rooms": 4,
+   "area": 95,
+   "floor": "2",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202606/25/2_5/o/y2_1pa_010001_20260625123549.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/x8fgs81t",
+   "source_first_seen": null,
+   "id": "yad2:x8fgs81t",
+   "source": "yad2",
+   "price": 2850000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2850000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:tdgamde7": {
+   "address": "דוד אלעזר, חולון",
+   "street": "דוד אלעזר",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0093652236842,
+   "lng": 34.7850305921053,
+   "rooms": 5,
+   "area": 220,
+   "floor": "5",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202611/24/2_5/o/y2_1pa_010118_20261124115429.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/tdgamde7",
+   "source_first_seen": null,
+   "id": "yad2:tdgamde7",
+   "source": "yad2",
+   "price": 2890000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2890000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:4sgue8eq": {
+   "address": "יעקב פיכמן, חולון",
+   "street": "יעקב פיכמן",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0156984583333,
+   "lng": 34.7753375,
+   "rooms": 4,
+   "area": 11,
+   "floor": "2",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202604/07/2_5/o/y2_1pa_998475_20260407170441.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/4sgue8eq",
+   "source_first_seen": null,
+   "id": "yad2:4sgue8eq",
+   "source": "yad2",
+   "price": 3030000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3030000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:d5bvwzyo": {
+   "address": "חולון",
+   "street": "",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.013439,
+   "lng": 34.784569,
+   "rooms": 2.5,
+   "area": 40,
+   "floor": "2",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202608/26/2_5/o/y2_1pa_010423_20260826115516.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/d5bvwzyo",
+   "source_first_seen": null,
+   "id": "yad2:d5bvwzyo",
+   "source": "yad2",
+   "price": 1695000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 1695000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:gcy0zbho": {
+   "address": "חולון",
+   "street": "",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.010877,
+   "lng": 34.77755,
+   "rooms": 7,
+   "area": 320,
+   "floor": "0",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "",
+   "url": "https://www.yad2.co.il/realestate/item/gcy0zbho",
+   "source_first_seen": null,
+   "id": "yad2:gcy0zbho",
+   "source": "yad2",
+   "price": null,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": null,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:ijcvm7kr": {
+   "address": "חולון",
+   "street": "",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.013439,
+   "lng": 34.784569,
+   "rooms": null,
+   "area": 250,
+   "floor": "0",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202607/29/2_5/o/y2_1pa_010015_20260729103505.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/ijcvm7kr",
+   "source_first_seen": null,
+   "id": "yad2:ijcvm7kr",
+   "source": "yad2",
+   "price": 1224997,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 1224997,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:lvnkzjzv": {
+   "address": "פנחס אילון, חולון",
+   "street": "פנחס אילון",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.008815,
+   "lng": 34.77811376,
+   "rooms": 4,
+   "area": 120,
+   "floor": "3",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202607/29/2_5/o/y2_1pa_010154_20260729164223.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/lvnkzjzv",
+   "source_first_seen": null,
+   "id": "yad2:lvnkzjzv",
+   "source": "yad2",
+   "price": 3050000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3050000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:g9vavd2y": {
+   "address": "הדס, חולון",
+   "street": "הדס",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0062452631579,
+   "lng": 34.7792834210526,
+   "rooms": 5,
+   "area": 132,
+   "floor": "4",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202607/08/2_5/o/y2_1pa_010474_20260708134232.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/g9vavd2y",
+   "source_first_seen": null,
+   "id": "yad2:g9vavd2y",
+   "source": "yad2",
+   "price": 3000000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3000000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:x8aamejz": {
+   "address": "נחמיה תמרי, חולון",
+   "street": "נחמיה תמרי",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0141025,
+   "lng": 34.7844805833333,
+   "rooms": 5,
+   "area": 140,
+   "floor": "7",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202605/03/2_5/o/y2_3_JLPXF3sYAu_20260503.jpg",
+   "url": "https://www.yad2.co.il/realestate/item/x8aamejz",
+   "source_first_seen": null,
+   "id": "yad2:x8aamejz",
+   "source": "yad2",
+   "price": null,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": null,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:jyyfx6bt": {
+   "address": "יגאל ידין, חולון",
+   "street": "יגאל ידין",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0118142857143,
+   "lng": 34.7838333809524,
+   "rooms": 5,
+   "area": 120,
+   "floor": "8",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202611/19/2_5/o/y2_1pa_010678_20261119161733.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/jyyfx6bt",
+   "source_first_seen": null,
+   "id": "yad2:jyyfx6bt",
+   "source": "yad2",
+   "price": 2990000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2990000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:1brhgy1r": {
+   "address": "אהוד מנור, חולון",
+   "street": "אהוד מנור",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.005638625,
+   "lng": 34.7749005,
+   "rooms": 5,
+   "area": 135,
+   "floor": "6",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202606/09/2_5/o/y2_1pa_992353_20260609115727.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/1brhgy1r",
+   "source_first_seen": null,
+   "id": "yad2:1brhgy1r",
+   "source": "yad2",
+   "price": 3000000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3000000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:6atwe1wh": {
+   "address": "ראובן ברקת 23, חולון",
+   "street": "ראובן ברקת",
+   "street_number": "23",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.00784,
+   "lng": 34.774086,
+   "rooms": 4,
+   "area": 110,
+   "floor": "4",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202607/14/2_5/o/y2_1pa_010804_20260714131525.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/6atwe1wh",
+   "source_first_seen": null,
+   "id": "yad2:6atwe1wh",
+   "source": "yad2",
+   "price": 2870000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2870000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:p5fhsw9t": {
+   "address": "חולון",
+   "street": "",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.010877,
+   "lng": 34.77755,
+   "rooms": 5,
+   "area": 116,
+   "floor": "7",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202610/20/2_5/o/y2_1pa_010671_20261020165809.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/p5fhsw9t",
+   "source_first_seen": null,
+   "id": "yad2:p5fhsw9t",
+   "source": "yad2",
+   "price": 2900000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2900000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:ve397c92": {
+   "address": "הדס, חולון",
+   "street": "הדס",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0062452631579,
+   "lng": 34.7792834210526,
+   "rooms": 5,
+   "area": 132,
+   "floor": "7",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202607/09/2_5/o/y2_1pa_998011_20260709164901.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/ve397c92",
+   "source_first_seen": null,
+   "id": "yad2:ve397c92",
+   "source": "yad2",
+   "price": 3000000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3000000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:3o5gjgqp": {
+   "address": "יעקב פיכמן, חולון",
+   "street": "יעקב פיכמן",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0156984583333,
+   "lng": 34.7753375,
+   "rooms": 4,
+   "area": 117,
+   "floor": "9",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202605/05/2_5/o/y2_1pa_010044_20260505115727.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/3o5gjgqp",
+   "source_first_seen": null,
+   "id": "yad2:3o5gjgqp",
+   "source": "yad2",
+   "price": 2880000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2880000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:0gntpm04": {
+   "address": "חולון",
+   "street": "",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.013439,
+   "lng": 34.784569,
+   "rooms": 4,
+   "area": 95,
+   "floor": "2",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202606/24/2_5/o/y2_1pa_010807_20260624154444.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/0gntpm04",
+   "source_first_seen": null,
+   "id": "yad2:0gntpm04",
+   "source": "yad2",
+   "price": 2830000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2830000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:408ek4h8": {
+   "address": "הדס, חולון",
+   "street": "הדס",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0062452631579,
+   "lng": 34.7792834210526,
+   "rooms": 5,
+   "area": 135,
+   "floor": "9",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202612/02/2_5/o/y2_2pa_010708_20261202112318.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/408ek4h8",
+   "source_first_seen": null,
+   "id": "yad2:408ek4h8",
+   "source": "yad2",
+   "price": 3000000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3000000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:uzf0uklm": {
+   "address": "הדס, חולון",
+   "street": "הדס",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0062452631579,
+   "lng": 34.7792834210526,
+   "rooms": 2,
+   "area": 120,
+   "floor": "9",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202611/16/2_5/o/y2_1pa_010979_20261116115623.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/uzf0uklm",
+   "source_first_seen": null,
+   "id": "yad2:uzf0uklm",
+   "source": "yad2",
+   "price": 3050000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3050000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:gxyt1mky": {
+   "address": "אילונה פהר 13, חולון",
+   "street": "אילונה פהר",
+   "street_number": "13",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.008855,
+   "lng": 34.777336,
+   "rooms": 4,
+   "area": 111,
+   "floor": "5",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202612/01/2_5/o/y2_5pa_010532_20261201124526.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/gxyt1mky",
+   "source_first_seen": null,
+   "id": "yad2:gxyt1mky",
+   "source": "yad2",
+   "price": 2750000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 2750000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:jeasqu46": {
+   "address": "יעקב פיכמן, חולון",
+   "street": "יעקב פיכמן",
+   "street_number": "",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.0156984583333,
+   "lng": 34.7753375,
+   "rooms": 4,
+   "area": 114,
+   "floor": "11",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202610/28/2_5/o/y2_1pa_010606_20261028002338.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/jeasqu46",
+   "source_first_seen": null,
+   "id": "yad2:jeasqu46",
+   "source": "yad2",
+   "price": 3075000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3075000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
+  },
+  "yad2:j85juwvi": {
+   "address": "עוזי חיטמן 3, חולון",
+   "street": "עוזי חיטמן",
+   "street_number": "3",
+   "neighbourhood": "קרית אילון",
+   "lat": 32.005602,
+   "lng": 34.77668,
+   "rooms": 5,
+   "area": 113,
+   "floor": "6",
+   "condition": null,
+   "building_class": null,
+   "poc": "agent",
+   "image": "https://img.yad2.co.il/Pic/202608/25/2_5/o/y2_1pa_010942_20260825194456.jpeg",
+   "url": "https://www.yad2.co.il/realestate/item/j85juwvi",
+   "source_first_seen": null,
+   "id": "yad2:j85juwvi",
+   "source": "yad2",
+   "price": 3090000,
+   "status": "active",
+   "first_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:24:15Z",
+   "missed": 0,
+   "price_history": [
+    {
+     "date": "2026-12-04T11:24:15Z",
+     "price": 3090000,
+     "by": "tracker"
+    }
+   ],
+   "baseline": true
   }
  },
  "events": [
@@ -664,8 +2452,22 @@
       "events": 0
      }
     }
+   },
+   {
+    "ts": "2026-12-04T11:24:15Z",
+    "sources": {
+     "yad2": {
+      "ok": true,
+      "healthy": true,
+      "fetched": 168,
+      "total_reported": 168,
+      "in_area": 54,
+      "events": 0,
+      "details": 6
+     }
+    }
    }
   ],
-  "last_run": "2026-12-04T10:12:59Z"
+  "last_run": "2026-12-04T11:24:15Z"
  }
 }
