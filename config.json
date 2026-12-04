@@ -32,7 +32,7 @@
       ],
       "nearby_pages_per_run": 3,
       "delay_jitter": 4,
-      "details_per_run": 5
+      "details_per_run": 3
     }
   },
   "removal_after_missed_runs": 2,

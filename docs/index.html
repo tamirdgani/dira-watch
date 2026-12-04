@@ -290,7 +290,8 @@ const sinceLabel=s=>{const h=(Date.now()-dt(s))/36e5;return h<1?'לפני פחו
 const roomRange=()=>{const d=(D&&D.display)||{};return [d.rooms_min??0,d.rooms_max??99]};
 const AMEN={elevator:{label:'מעלית',ok:d=>d.elevator===true},parking:{label:'חניה',ok:d=>(d.parking||0)>=1},secure_room:{label:'ממ״ד',ok:d=>d.secure_room===true}};
 const required=()=>st.req??(((D&&D.display)||{}).require||[]);
-const amenOk=l=>{const r=required();if(!r.length)return true;if(!l.details)return false;return r.every(k=>AMEN[k].ok(l.details))};
+const amenOk=l=>{const r=required();if(!r.length)return true;if(!l.details)return true; /* not checked yet: shown, tagged */return r.every(k=>AMEN[k].ok(l.details))};
+const pendingTag=l=>required().length&&!l.details?' <span class="badge b-active" title="עוד לא נבדק אם יש מעלית, חניה וממ״ד. נבדק בבדיקות הקרובות.">טרם נבדק</span>':'';
 const ROOM_SPLITS={'':l=>true,'4':l=>l.rooms<5,'5':l=>l.rooms>=5};
 const passes=l=>{if(!l)return false;const [lo,hi]=roomRange(),r=l.rooms??0;
   return r>=lo&&r<=hi&&amenOk(l)&&(ROOM_SPLITS[st.rooms]||ROOM_SPLITS[''])(l)&&(!st.maxPrice||(l.price||0)<=+st.maxPrice)&&
@@ -424,7 +425,7 @@ function feedRows(rows){
     if(d!==last){html+=`<div class="day kicker">${d}</div>`;last=d}
     html+=`<button class="row ${st.drawer===l.id?'sel':''}" data-id="${esc(l.id)}">
       <div class="thumb" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
-      <div style="min-width:0"><div class="row-top"><span class="badge b-${r.type}">${TYPE[r.type]}</span><span class="addr">${esc(l.address)}</span></div>
+      <div style="min-width:0"><div class="row-top"><span class="badge b-${r.type}">${TYPE[r.type]}</span><span class="addr">${esc(l.address)}</span>${pendingTag(l)}</div>
       <div class="facts">${factsLine(l)} · ${timeLabel(r.ts)}${r.by==='source'?' · <span title="השינוי קרה לפני תחילת המעקב, לפי היסטוריית המודעה במדלן">לפי מדלן</span>':''}</div></div>
       <div class="row-end">${priceCell(r,l)}</div></button>`;
   }
@@ -490,7 +491,7 @@ function pageActive(){
   const dek=act.length?`טווח מחירים ${ils(Math.min(...prices))} עד ${ils(Math.max(...prices))}. לחיצה על כותרת עמודה ממיינת.`:'';
   $('#page').innerHTML=header('דירות פעילות',`${act.length} דירות בשוק עכשיו`,dek)+toolbar({range:false})+
     `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(([c,l])=>`<th data-k="${c}" ${k===c?`aria-sort="${d>0?'ascending':'descending'}"`:''}>${l} <span class="arr">${k===c?(d>0?'▲':'▼'):'▼'}</span></th>`).join('')}</tr></thead>
-    <tbody>${act.map(l=>`<tr data-id="${esc(l.id)}"><td><b>${esc(l.address)}</b>${l.relist_of?' <span class="badge b-relisted">פורסמה מחדש</span>':''}</td><td><span class="num">${l.rooms??'—'}</span></td><td><span class="num">${l.area??'—'}</span></td>
+    <tbody>${act.map(l=>`<tr data-id="${esc(l.id)}"><td><b>${esc(l.address)}</b>${pendingTag(l)}${l.relist_of?' <span class="badge b-relisted">פורסמה מחדש</span>':''}</td><td><span class="num">${l.rooms??'—'}</span></td><td><span class="num">${l.area??'—'}</span></td>
       <td>${esc(l.floor??'—')}</td><td><b>${ils(l.price)}</b></td><td>${l.price&&l.area?ils(l.price/l.area):'—'}</td><td class="muted">${l.baseline?'תחילת המעקב':dateLabel(l.first_seen)}</td></tr>`).join('')}</tbody></table></div>
     ${act.length?'':emptyState('אין דירות שמתאימות לסינון','אפשר לשנות את מספר החדרים או את המחיר.')}</section>`;
   bindToolbar();bindRows();
@@ -512,7 +513,7 @@ function pageSettings(){
      <dt>אזור</dt><dd>כל קריית אילון, ועוד כל דירה עד <span class="num">${D.radius_m.toLocaleString('he-IL')}</span> מטר מבית הספר</dd>
      <dt>מחיר מקסימלי</dt><dd>${D.max_price?ils(D.max_price):'ללא הגבלה'}</dd>
      <dt>חדרים בתצוגה</dt><dd>${(()=>{const[lo,hi]=roomRange();return hi<99?`${lo} עד ${hi} (המעקב שומר את כל הדירות)`:'הכל'})()}</dd>
-     <dt>חובה בדירה</dt><dd>${(((D.display||{}).require)||[]).map(k=>AMEN[k].label).join(', ')||'—'}${(()=>{const w=D.listings.filter(l=>l.status==='active'&&!l.details).length;return w?` <span class="muted">· ${w} דירות עוד לא נבדקו (נבדקות בהדרגה, עד 5 בכל בדיקה)</span>`:''})()}</dd>
+     <dt>חובה בדירה</dt><dd>${(((D.display||{}).require)||[]).map(k=>AMEN[k].label).join(', ')||'—'}${(()=>{const w=D.listings.filter(l=>l.status==='active'&&!l.details).length;return w?` <span class="muted">· ${w} דירות עוד לא נבדקו (מוצגות עם התג ״טרם נבדק״ ונבדקות בהדרגה, עד 3 בכל בדיקה)</span>`:''})()}</dd>
      <dt>מקור</dt><dd>מדלן: קריית אילון בכל בדיקה${(D.pages_config?.nearby||[]).length?`, ועוד ${D.pages_config.nearby.length} ${D.pages_config.nearby.length===1?'שכונה סמוכה':'שכונות סמוכות'} בסבב`:''}</dd><dt>תדירות</dt><dd>פעמיים ביום</dd>
      <dt>מודעה נמחקה</dt><dd>אחרי שתי בדיקות רצופות שבהן לא הופיעה</dd></dl></section>
     <section class="card"><div class="card-head"><div><div class="kicker">היסטוריה</div><div class="headline">בדיקות אחרונות</div></div></div>
