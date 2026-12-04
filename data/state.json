@@ -600,7 +600,7 @@
    "price": 3050000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -639,7 +639,7 @@
    "price": 850000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -671,7 +671,7 @@
    "price": 2850000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -715,7 +715,7 @@
    "price": 2950000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -759,7 +759,7 @@
    "price": 2100000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -802,7 +802,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -845,7 +845,7 @@
    "price": 1950000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -877,7 +877,7 @@
    "price": 3099000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -916,7 +916,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -925,7 +925,14 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "details": {
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "renovated": true,
+    "ts": "2026-12-04T11:27:04Z"
+   }
   },
   "yad2:updr1r3t": {
    "address": "היינץ כהן 6, חולון",
@@ -948,7 +955,7 @@
    "price": 2800000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -980,7 +987,7 @@
    "price": 2950000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1012,7 +1019,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1021,7 +1028,14 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "details": {
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "renovated": true,
+    "ts": "2026-12-04T11:27:04Z"
+   }
   },
   "yad2:gf2ciqxt": {
    "address": "היינץ כהן 6, חולון",
@@ -1044,7 +1058,7 @@
    "price": 3100000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1053,7 +1067,14 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "details": {
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "renovated": null,
+    "ts": "2026-12-04T11:27:04Z"
+   }
   },
   "yad2:j3ocu9gc": {
    "address": "דגניה 9, חולון",
@@ -1076,7 +1097,7 @@
    "price": 2090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1108,7 +1129,7 @@
    "price": 3100000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1117,7 +1138,14 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "details": {
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "renovated": true,
+    "ts": "2026-12-04T11:27:04Z"
+   }
   },
   "yad2:tvdgn25b": {
    "address": "נורית, חולון",
@@ -1140,7 +1168,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1172,7 +1200,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1181,7 +1209,14 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "details": {
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "renovated": true,
+    "ts": "2026-12-04T11:27:04Z"
+   }
   },
   "yad2:cfh74cyi": {
    "address": "חולון",
@@ -1204,7 +1239,7 @@
    "price": 2550000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1213,7 +1248,14 @@
      "by": "tracker"
     }
    ],
-   "baseline": true
+   "baseline": true,
+   "details": {
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "renovated": true,
+    "ts": "2026-12-04T11:27:04Z"
+   }
   },
   "yad2:3jobh2qk": {
    "address": "חולון",
@@ -1236,7 +1278,7 @@
    "price": 1483000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1268,7 +1310,7 @@
    "price": 2670000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1300,7 +1342,7 @@
    "price": 3100000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1332,7 +1374,7 @@
    "price": 3000000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1364,7 +1406,7 @@
    "price": 3000000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1396,7 +1438,7 @@
    "price": 2850000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1428,7 +1470,7 @@
    "price": 2990000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1460,7 +1502,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1492,7 +1534,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1524,7 +1566,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1556,7 +1598,7 @@
    "price": 2390000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1588,7 +1630,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1620,7 +1662,7 @@
    "price": 2090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1652,7 +1694,7 @@
    "price": 2850000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1684,7 +1726,7 @@
    "price": 2990000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1716,7 +1758,7 @@
    "price": 2850000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1748,7 +1790,7 @@
    "price": 2890000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1780,7 +1822,7 @@
    "price": 3030000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1812,7 +1854,7 @@
    "price": 1695000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1844,7 +1886,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1876,7 +1918,7 @@
    "price": 1224997,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1908,7 +1950,7 @@
    "price": 3050000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1940,7 +1982,7 @@
    "price": 3000000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -1972,7 +2014,7 @@
    "price": null,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2004,7 +2046,7 @@
    "price": 2990000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2036,7 +2078,7 @@
    "price": 3000000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2068,7 +2110,7 @@
    "price": 2870000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2100,7 +2142,7 @@
    "price": 2900000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2132,7 +2174,7 @@
    "price": 3000000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2164,7 +2206,7 @@
    "price": 2880000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2196,7 +2238,7 @@
    "price": 2830000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2228,7 +2270,7 @@
    "price": 3000000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2260,7 +2302,7 @@
    "price": 3050000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2292,7 +2334,7 @@
    "price": 2750000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2324,7 +2366,7 @@
    "price": 3075000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2356,7 +2398,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T11:24:15Z",
-   "last_seen": "2026-12-04T11:24:15Z",
+   "last_seen": "2026-12-04T11:27:04Z",
    "missed": 0,
    "price_history": [
     {
@@ -2466,8 +2508,22 @@
       "details": 6
      }
     }
+   },
+   {
+    "ts": "2026-12-04T11:27:04Z",
+    "sources": {
+     "yad2": {
+      "ok": true,
+      "healthy": true,
+      "fetched": 168,
+      "total_reported": 168,
+      "in_area": 54,
+      "events": 0,
+      "details": 6
+     }
+    }
    }
   ],
-  "last_run": "2026-12-04T11:24:15Z"
+  "last_run": "2026-12-04T11:27:04Z"
  }
 }
