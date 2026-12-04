@@ -149,3 +149,44 @@ def fetch(cfg, log=print, core=None, nearby=None, budget=10):
         total += t
     log(f"  madlan: {sum(r['pages'] for r in read)} pages from {len(read)} neighbourhoods")
     return out, total, read
+
+
+def _amenities_record(state, listing_id):
+    found = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            am = o.get("amenities")
+            if isinstance(am, dict) and am.get("__typename") == "AmenitiesList" and o.get("id") == listing_id:
+                found.append(o)
+                return
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    walk(state)
+    return found[0] if found else None
+
+
+def fetch_details(listing_id):
+    """Reads one listing page for the facts the search results do not carry.
+    Returns {"elevator", "parking", "secure_room"} (None where the ad does not say), or None if the
+    listing page no longer exists. Raises on a block (403/429)."""
+    try:
+        html = _fetch(f"https://www.madlan.co.il/listings/{listing_id}", tries=1)
+    except RuntimeError as e:
+        if "blocked by site" in str(e):
+            raise
+        return None
+    rec = _amenities_record(_ssr_state(html), listing_id)
+    if rec is None:
+        return None
+    am = rec["amenities"]
+    parking = rec.get("parking")
+    return {
+        "elevator": am.get("elevator"),
+        "parking": parking if isinstance(parking, int) else None,
+        "secure_room": am.get("secureRoom"),
+    }

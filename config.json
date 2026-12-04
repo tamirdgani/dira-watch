@@ -9,7 +9,12 @@
   "max_price": 3100000,
   "display": {
     "rooms_min": 4,
-    "rooms_max": 5
+    "rooms_max": 5,
+    "require": [
+      "elevator",
+      "parking",
+      "secure_room"
+    ]
   },
   "neighbourhood_keywords": [
     "אילון"
@@ -26,7 +31,8 @@
         "שכונה-שדרת-המגדלים-חולון-ישראל"
       ],
       "nearby_pages_per_run": 3,
-      "delay_jitter": 4
+      "delay_jitter": 4,
+      "details_per_run": 5
     }
   },
   "removal_after_missed_runs": 2,

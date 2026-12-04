@@ -5,7 +5,9 @@ Usage:  python -m tracker.run
 import json
 import math
 import os
+import random
 import sys
+import time
 from datetime import datetime, timezone
 
 from .sources import SOURCES
@@ -229,6 +231,43 @@ def export_dashboard(state, cfg):
     save_json(DASH, out, compact=True)
 
 
+DETAILS_MAX_AGE_DAYS = 60    # elevator/parking/safe room rarely change: re-read a listing page at most this often
+
+
+def fill_details(state, cfg, scfg, source, ts, log):
+    """Reads listing pages for active listings that have no details yet (or old ones), within a per-run
+    budget, listings shown on the dashboard first. Stops at once on a block."""
+    if not hasattr(source, "fetch_details"):
+        return 0
+    disp = cfg.get("display", {})
+    lo, hi = disp.get("rooms_min", 0), disp.get("rooms_max", 99)
+    now = _parse(ts)
+
+    def stale(l):
+        d = l.get("details")
+        return not d or (now - _parse(d["ts"])).days >= DETAILS_MAX_AGE_DAYS
+
+    todo = [l for l in state["listings"].values() if l["status"] == "active" and stale(l)]
+    todo.sort(key=lambda l: (not (lo <= (l.get("rooms") or 0) <= hi), bool(l.get("details")), l.get("first_seen", "")))
+    budget = scfg.get("details_per_run", 5)
+    delay, jitter = scfg.get("delay_seconds", 12), scfg.get("delay_jitter", 4)
+    done = 0
+    for l in todo[:budget]:
+        time.sleep(max(2.0, delay + random.uniform(-jitter, jitter)))
+        d = source.fetch_details(l["id"].split(":", 1)[1])
+        if d is None:
+            log(f"  details: {l['address']} - listing page not available")
+            continue
+        d["ts"] = ts
+        l["details"] = d
+        done += 1
+        log(f"  details: {l['address']} - elevator={d['elevator']} parking={d['parking']} safe_room={d['secure_room']}")
+    left = len(todo) - done
+    if done or left:
+        log(f"details: {done} read this run, {max(left, 0)} waiting")
+    return done
+
+
 def prune_out_of_area(state, cfg):
     """Drops listings (and their events) that fall outside the configured area, e.g. after the radius
     shrinks, so they are not later reported as removed."""
@@ -281,6 +320,10 @@ def main():
             meta["visit_seq"] = meta.get("visit_seq", 0) + 1
             visits[r["slug"]] = {"ts": ts, "seq": meta["visit_seq"], "pages": r["pages"],
                                  "found": sum(1 for i in area_items if i.get("via") == r["slug"])}
+        try:
+            fill_details(state, cfg, scfg, SOURCES[name], ts, log)
+        except Exception as e:
+            log(f"[{name}] details FAILED: {e}")
         new_events = state["events"][n_events:]
         run["sources"][name] = {"ok": True, "healthy": healthy, "fetched": len(items), "total_reported": total,
                                 "in_area": len(area_items), "events": len(new_events),

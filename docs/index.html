@@ -100,7 +100,7 @@ svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 .seg{display:inline-flex;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:2px;gap:2px}
 .seg button{border:0;background:none;height:28px;padding:0 9px;border-radius:6px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .seg button:hover{color:var(--ink)}
-.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line)}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 24px}
 .toolbar .spacer{flex:1}
 .field{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;color:var(--muted)}
@@ -273,7 +273,7 @@ const RANGE_PHRASE={1:'ב-24 השעות האחרונות',3:'ב-3 הימים ה�
 
 /* ================================================================== state + helpers */
 const DEMO=new URLSearchParams(location.search).has('demo');
-const st={route:'overview',days:7,rooms:'',maxPrice:'',q:'',sort:{k:'first_seen',d:-1},drawer:null};
+const st={req:null,route:'overview',days:7,rooms:'',maxPrice:'',q:'',sort:{k:'first_seen',d:-1},drawer:null};
 let D=null,byId={},map=null,mapLayer=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -288,9 +288,12 @@ const dateLabel=s=>dt(s).toLocaleDateString('he-IL',{day:'numeric',month:'numeri
 const sinceLabel=s=>{const h=(Date.now()-dt(s))/36e5;return h<1?'לפני פחות משעה':h<24?`לפני ${Math.round(h)} שעות`:`לפני ${Math.round(h/24)} ימים`};
 // the configured room range applies everywhere; the toolbar narrows within it
 const roomRange=()=>{const d=(D&&D.display)||{};return [d.rooms_min??0,d.rooms_max??99]};
+const AMEN={elevator:{label:'מעלית',ok:d=>d.elevator===true},parking:{label:'חניה',ok:d=>(d.parking||0)>=1},secure_room:{label:'ממ״ד',ok:d=>d.secure_room===true}};
+const required=()=>st.req??(((D&&D.display)||{}).require||[]);
+const amenOk=l=>{const r=required();if(!r.length)return true;if(!l.details)return false;return r.every(k=>AMEN[k].ok(l.details))};
 const ROOM_SPLITS={'':l=>true,'4':l=>l.rooms<5,'5':l=>l.rooms>=5};
 const passes=l=>{if(!l)return false;const [lo,hi]=roomRange(),r=l.rooms??0;
-  return r>=lo&&r<=hi&&(ROOM_SPLITS[st.rooms]||ROOM_SPLITS[''])(l)&&(!st.maxPrice||(l.price||0)<=+st.maxPrice)&&
+  return r>=lo&&r<=hi&&amenOk(l)&&(ROOM_SPLITS[st.rooms]||ROOM_SPLITS[''])(l)&&(!st.maxPrice||(l.price||0)<=+st.maxPrice)&&
   (!st.q||(l.address||'').includes(st.q)||(l.street||'').includes(st.q));};
 const factsLine=l=>[l.rooms&&`${l.rooms} חד׳`,l.area&&`<span class="num">${l.area}</span> מ״ר`,(l.floor??'')!==''&&`קומה ${esc(l.floor)}`,
   l.price&&l.area&&`${ils(l.price/l.area)} למ״ר`].filter(Boolean).join(' · ');
@@ -380,11 +383,13 @@ function seg(id,opts,val){return `<div class="seg" role="tablist" id="${id}">${o
 function toolbar({range=true}={}){
   return `<div class="toolbar">${range?seg('rng',RANGES,st.days):''}
     ${seg('rms',[['',(()=>{const[lo,hi]=roomRange();return hi<99?`${lo}–${hi} חד׳`:'כל הדירות'})()],['4','4–4.5 חד׳'],['5','5 חד׳']],st.rooms)}
+    <div class="seg" id="amen" role="group" aria-label="חובה בדירה">${Object.entries(AMEN).map(([k,a])=>`<button aria-pressed="${required().includes(k)}" data-k="${k}">${required().includes(k)?'✓ ':''}${a.label}</button>`).join('')}</div>
     <label class="field">עד ₪<input id="mx" type="number" inputmode="numeric" step="50000" placeholder="${D&&D.max_price?D.max_price.toLocaleString('he-IL'):'מחיר'}" value="${esc(st.maxPrice)}"></label></div>`;
 }
 function bindToolbar(){
   document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{st.days=+b.dataset.v;render()});
   document.querySelectorAll('#rms button').forEach(b=>b.onclick=()=>{st.rooms=b.dataset.v;render()});
+  document.querySelectorAll('#amen button').forEach(b=>b.onclick=()=>{const r=new Set(required());r.has(b.dataset.k)?r.delete(b.dataset.k):r.add(b.dataset.k);st.req=[...r];render()});
   const mx=$('#mx');if(mx)mx.onchange=e=>{st.maxPrice=e.target.value;render()};
 }
 function statStrip(evs){
@@ -507,6 +512,7 @@ function pageSettings(){
      <dt>אזור</dt><dd>כל קריית אילון, ועוד כל דירה עד <span class="num">${D.radius_m.toLocaleString('he-IL')}</span> מטר מבית הספר</dd>
      <dt>מחיר מקסימלי</dt><dd>${D.max_price?ils(D.max_price):'ללא הגבלה'}</dd>
      <dt>חדרים בתצוגה</dt><dd>${(()=>{const[lo,hi]=roomRange();return hi<99?`${lo} עד ${hi} (המעקב שומר את כל הדירות)`:'הכל'})()}</dd>
+     <dt>חובה בדירה</dt><dd>${(((D.display||{}).require)||[]).map(k=>AMEN[k].label).join(', ')||'—'}${(()=>{const w=D.listings.filter(l=>l.status==='active'&&!l.details).length;return w?` <span class="muted">· ${w} דירות עוד לא נבדקו (נבדקות בהדרגה, עד 5 בכל בדיקה)</span>`:''})()}</dd>
      <dt>מקור</dt><dd>מדלן: קריית אילון בכל בדיקה${(D.pages_config?.nearby||[]).length?`, ועוד ${D.pages_config.nearby.length} ${D.pages_config.nearby.length===1?'שכונה סמוכה':'שכונות סמוכות'} בסבב`:''}</dd><dt>תדירות</dt><dd>פעמיים ביום</dd>
      <dt>מודעה נמחקה</dt><dd>אחרי שתי בדיקות רצופות שבהן לא הופיעה</dd></dl></section>
     <section class="card"><div class="card-head"><div><div class="kicker">היסטוריה</div><div class="headline">בדיקות אחרונות</div></div></div>
@@ -562,6 +568,8 @@ function openDrawer(id){
       <div><span class="caption muted">₪ למ״ר</span><b>${l.price&&l.area?ils(l.price/l.area):'—'}</b></div>
       <div><span class="caption muted">מפרסם</span><b>${l.poc==='agent'?'תיווך':l.poc==='private'?'פרטי':'—'}</b></div>
       <div><span class="caption muted">פורסמה</span><b>${l.source_first_seen?dateLabel(l.source_first_seen):'—'}</b></div>
+      ${(()=>{const d=l.details;const v=(k)=>!d?'<span class="muted">טרם נבדק</span>':k==='parking'?(d.parking==null?'<span class="muted">לא צוין</span>':d.parking?`${d.parking}`:'אין'):d[k]===true?'יש':d[k]===false?'אין':'<span class="muted">לא צוין</span>';
+        return `<div><span class="caption muted">מעלית</span><b>${v('elevator')}</b></div><div><span class="caption muted">חניה</span><b>${v('parking')}</b></div><div><span class="caption muted">ממ״ד</span><b>${v('secure_room')}</b></div>`})()}
     </div>
     ${prev?`<div class="d-sec"><span class="badge b-relisted">פורסמה מחדש</span><p class="callout" style="margin:8px 0 0">אותה דירה פורסמה קודם במודעה אחרת ב-${ils(prev.price)}.</p></div>`:''}
     <div class="d-sec"><div class="kicker">היסטוריית מחיר</div>${spark(h)}
