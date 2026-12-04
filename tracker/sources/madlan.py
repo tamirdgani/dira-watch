@@ -62,6 +62,7 @@ def _normalize(b):
     for ev in b.get("eventsHistory") or []:
         if ev.get("price"):
             history.append({"date": ev.get("date"), "price": ev["price"], "event": ev.get("eventType")})
+    gallery = [IMG_BASE + i["imageUrl"].lstrip("/") for i in imgs if i.get("imageUrl")][:15]
     street = (addr.get("streetName") or "").strip()
     num = (addr.get("streetNumber") or "").strip()
     return {
@@ -81,7 +82,8 @@ def _normalize(b):
         "condition": b.get("generalCondition"),
         "building_class": b.get("buildingClass"),
         "poc": (b.get("poc") or {}).get("type"),
-        "image": IMG_BASE + imgs[0]["imageUrl"] if imgs and imgs[0].get("imageUrl") else None,
+        "image": gallery[0] if gallery else None,
+        "images": gallery,
         "source_first_seen": b.get("firstTimeSeen"),
         "source_history": history,
     }

@@ -19,7 +19,7 @@ STATE = os.path.join(ROOT, "data", "state.json")
 DASH = os.path.join(ROOT, "docs", "data.json")
 
 TRACKED_FIELDS = ("address", "street", "street_number", "neighbourhood", "lat", "lng", "rooms", "area",
-                  "floor", "condition", "building_class", "poc", "image", "url", "source_first_seen")
+                  "floor", "condition", "building_class", "poc", "image", "images", "url", "source_first_seen")
 
 
 def now_iso():
@@ -218,6 +218,9 @@ def backfill_from_history(state):
 def export_dashboard(state, cfg):
     listings = state["listings"]
     assign_groups(listings)   # same apartment on several sites / posted twice -> one group
+    for l in listings.values():   # repair image addresses saved with a double slash (fixed in the source)
+        if l.get("image") and "300//" in l["image"]:
+            l["image"] = l["image"].replace("300//", "300/")
     out = {
         "generated_at": state["meta"].get("last_run"),
         "area_name": cfg["area_name"],
@@ -237,6 +240,7 @@ def export_dashboard(state, cfg):
     y2 = [l for l in listings.values() if l["source"] == "yad2" and l["status"] == "active"]
     save_json(os.path.join(ROOT, "docs", "yad2-known.json"), {
         "active": {l["id"].split(":", 1)[1]: l.get("price") for l in y2},
+        "needImages": [l["id"].split(":", 1)[1] for l in y2 if not l.get("images")][:20],
         "needDetails": [l["id"].split(":", 1)[1] for l in sorted(y2, key=lambda l: l.get("first_seen", ""), reverse=True)
                         if not l.get("details") and not group_has_details(listings, l)
                         and lo <= (l.get("rooms") or 0) <= hi][:20],

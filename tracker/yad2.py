@@ -13,7 +13,7 @@ import sys
 from . import run as R
 
 NAME = "yad2"
-KEYS = ["t", "pr", "r", "m", "f", "st", "h", "n", "la", "lo", "img", "ad", "at", "tg"]   # order of a v2 row
+KEYS = ["t", "pr", "r", "m", "f", "st", "h", "n", "la", "lo", "img", "ad", "at", "tg", "imgs"]   # order of a v2 row
 IMG = "https://img.yad2.co.il/Pic/"
 
 
@@ -26,6 +26,8 @@ def rows_of(got):
         x = dict(zip(KEYS, r))
         if x.get("img") and not str(x["img"]).startswith("http"):
             x["img"] = IMG + x["img"]
+        if isinstance(x.get("imgs"), str):
+            x["imgs"] = [IMG + p if not p.startswith("http") else p for p in x["imgs"].split("|") if p]
         if isinstance(x.get("tg"), str):
             x["tg"] = [t for t in x["tg"].split(",") if t]
         out.append(x)
@@ -44,7 +46,8 @@ def item_from(x, hood=""):
         "floor": None if x.get("f") is None else str(x["f"]), "price": x.get("pr") or None,
         "condition": None, "building_class": None,
         "poc": "private" if x.get("ad") == "private" else ("agent" if x.get("ad") else None),
-        "image": x.get("img"), "source_first_seen": x.get("at"), "source_history": [],
+        "image": x.get("img"), "images": x.get("imgs") or ([x["img"]] if x.get("img") else []),
+        "source_first_seen": x.get("at"), "source_history": [],
         "tags": x.get("tg") or [],
     }
 
@@ -99,6 +102,10 @@ def main(path):
             p = d.get("p")
             rec["details"] = {"elevator": d.get("e"), "parking": 1 if p else (0 if p is False else None),
                               "secure_room": d.get("s"), "renovated": d.get("rn"), "ts": ts}
+        for t, paths in (got.get("imgs") or {}).items():
+            rec = state["listings"].get(f"yad2:{t}")
+            if rec is not None and paths:
+                rec["images"] = [IMG + p if not p.startswith("http") else p for p in paths.split("|") if p]
         for t in got.get("detailsFailed") or []:
             rec = state["listings"].get(f"yad2:{t}")
             if rec is not None and not rec.get("details"):

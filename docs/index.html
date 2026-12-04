@@ -220,6 +220,15 @@ svg.spark{width:100%;height:84px;display:block;color:var(--up)}
 .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
 .sw.in{background:var(--up)}.sw.other{background:color-mix(in oklab,var(--up) 28%,var(--surface))}.sw.part{background:var(--up);opacity:.45}
 @media (max-width:700px){.chart-wrap{overflow-x:auto}.chart-wrap svg{min-width:640px}}
+.gallery{position:relative;height:260px;background:var(--surface-2)}
+.g-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.g-track::-webkit-scrollbar{display:none}
+.g-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;background:var(--surface-2)}
+.g-track img.broken{object-fit:none;opacity:.15}
+.g-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(20,21,24,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.g-prev{left:10px}.g-next{right:10px}
+.g-count{position:absolute;bottom:10px;right:10px;background:rgba(20,21,24,.6);color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
+.gallery-empty{display:grid;place-items:center;color:var(--muted);font-size:13px}
 .notice{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid color-mix(in oklab,var(--down) 35%,var(--line));border-radius:12px;padding:12px 16px;margin:0 0 24px;box-shadow:var(--shadow)}
 .notice .live-dot{margin-top:8px}
 .demo-bar{background:color-mix(in oklab,var(--badge-gold) 16%,var(--paper));color:var(--ink);text-align:center;font-size:13px;font-weight:600;padding:6px 12px;border-bottom:1px solid color-mix(in oklab,var(--badge-gold) 30%,transparent)}
@@ -363,7 +372,8 @@ function mergeApartments(){
       .filter((h,i,a)=>!(i&&a[i-1].price===h.price&&Math.abs(dt(h.date)-dt(a[i-1].date))<864e5*2));
     const apt={...rep,id:gid,members:ms,status:act.length?'active':'removed',
       sources:[...new Set(ms.map(m=>m.source))].sort((a,b)=>SRC_ORDER.indexOf(a)-SRC_ORDER.indexOf(b)),
-      image:rep.image||ms.find(m=>m.image)?.image||null,details:ms.some(m=>m.details)?det:null,price_history:hist,
+      image:rep.image||ms.find(m=>m.image)?.image||null,
+      images:[...new Set([rep.image,...rep.images||[],...ms.flatMap(m=>[m.image,...(m.images||[])])].filter(Boolean))],details:ms.some(m=>m.details)?det:null,price_history:hist,
       first_seen:ms.map(m=>m.first_seen).sort()[0],baseline:ms.every(m=>m.baseline),
       source_first_seen:ms.map(m=>m.source_first_seen).filter(Boolean).sort()[0]||null};
     apts.push(apt);
@@ -760,6 +770,16 @@ function spark(h){
   const lx=X(xs[xs.length-1]),ly=Y(ys[ys.length-1]);
   return `<svg class="spark" viewBox="0 0 400 84" preserveAspectRatio="none" style="transform:scaleX(-1)"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${lx}" cy="${ly}" r="3.5" fill="currentColor"/></svg>`;
 }
+// every photo of every ad of the apartment, swiped sideways; loaded from the sites' image servers
+function galleryHtml(l){
+  const imgs=(l.images&&l.images.length?l.images:(l.image?[l.image]:[]));
+  if(!imgs.length)return '<div class="hero gallery-empty"><span>אין תמונות במודעה</span></div>';
+  return `<div class="gallery" dir="ltr"><div class="g-track" onscroll="const i=Math.round(this.scrollLeft/this.clientWidth);this.parentNode.querySelector('.g-count').textContent=(i+1)+' / ${imgs.length}'">
+    ${imgs.map((u,i)=>`<img src="${esc(u)}" alt="תמונה ${i+1}" loading="${i<2?'eager':'lazy'}" referrerpolicy="no-referrer" onerror="this.classList.add('broken')">`).join('')}</div>
+    ${imgs.length>1?`<button class="g-nav g-prev" aria-label="הקודמת" onclick="const t=this.parentNode.querySelector('.g-track');t.scrollBy({left:-t.clientWidth,behavior:'smooth'})">‹</button>
+    <button class="g-nav g-next" aria-label="הבאה" onclick="const t=this.parentNode.querySelector('.g-track');t.scrollBy({left:t.clientWidth,behavior:'smooth'})">›</button>`:''}
+    <span class="g-count">1 / ${imgs.length}</span></div>`;
+}
 function openDrawer(id){
   const l=byId[id];if(!l)return;st.drawer=id;
   const h=[...l.price_history].sort((a,b)=>a.date.localeCompare(b.date));
@@ -770,7 +790,7 @@ function openDrawer(id){
   $('#drawer').innerHTML=`<div class="drawer-head"><div><div class="kicker">${esc(l.neighbourhood||'דירה')} · ${(l.sources||[l.source]).map(x=>SRC[x]).join(' · ')}</div><div class="headline t-title3">${esc(l.address)}</div></div>
     <button class="icon-btn" aria-label="סגירה" onclick="closeDrawer()">${ic('x',18)}</button></div>
    <div class="drawer-body">
-    <div class="hero" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
+    ${galleryHtml(l)}
     <div class="d-sec"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
       <div class="headline" style="font-size:30px">${ils(l.price)}</div><span class="badge b-${status}">${l.status==='removed'?'הוסרה':TYPE[status]}</span></div>
       ${chg!=null?`<div class="footnote"><span class="delta ${chg<0?'good':'bad'}">${chg<0?'▼':'▲'} <span class="num">${Math.abs(chg).toFixed(1)}%</span></span> <span class="muted">מאז הפרסום הראשון (${ils(first)})</span></div>`:''}

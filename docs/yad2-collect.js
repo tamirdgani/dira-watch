@@ -45,6 +45,7 @@
     f: it.address?.house?.floor ?? null, st: it.address?.street?.text || '', h: it.address?.house?.number ?? '',
     n: it.address?.neighborhood?.text || '', la: it.address?.coords?.lat ?? null, lo: it.address?.coords?.lon ?? null,
     img: it.metaData?.coverImage || null, ad: it.adType || null, at: it.dates?.approvedAt || null,
+    imgs: (it.metaData?.images || []).slice(0, 12),
     tg: (it.tags || []).map((x) => x.name),
   });
 
@@ -72,9 +73,16 @@
   }
 
   // compact rows (one short string per listing) so the result survives tools that cut long strings
-  const KEYS = ['t', 'pr', 'r', 'm', 'f', 'st', 'h', 'n', 'la', 'lo', 'img', 'ad', 'at', 'tg'];
+  const KEYS = ['t', 'pr', 'r', 'm', 'f', 'st', 'h', 'n', 'la', 'lo', 'img', 'ad', 'at', 'tg', 'imgs'];
+  const short = (u) => (u || '').replace('https://img.yad2.co.il/Pic/', '');
   const rows = fresh.map((x) => JSON.stringify(KEYS.map((k) =>
-    k === 'img' ? (x.img || '').replace('https://img.yad2.co.il/Pic/', '') : k === 'tg' ? x.tg.join(',') : x[k])));
+    k === 'img' ? short(x.img) : k === 'tg' ? x.tg.join(',') : k === 'imgs' ? x.imgs.map(short).join('|') : x[k])));
+  // galleries for listings tracked before galleries were collected (one short string each)
+  const imgs = {};
+  for (const t of (known.needImages || []).slice(0, 20)) {
+    const it = items.get(t);
+    if (it) imgs[t] = (it.metaData?.images || []).slice(0, 12).map(short).join('|');
+  }
   return { ok: true, v: 2, at: new Date().toISOString(), total, pages, seen: items.size, knownOk,
-           prices, gone, details, detailsFailed, rows };
+           prices, gone, details, detailsFailed, imgs, rows };
 })();
