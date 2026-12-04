@@ -652,7 +652,7 @@ function pageDeals(){
   const rows=all.map(d=>{const l=dealListing(d),isNew=fresh.has(d.key);
     return `<tr ${l?`data-id="${esc(l.id)}" style="cursor:pointer"`:'style="cursor:default"'}>
       <td>${dateLabel(d.date)}${isNew?' <span class="badge b-new">חדשה</span>':''}</td>
-      <td><b>${d.address?esc(d.address):`<span class="muted">בניין חדש · גוש ${esc(d.gush)}</span>`}</b>${l?' <span class="badge b-active" title="דירה שעקבנו אחריה באותה כתובת, חדרים וקומה">הייתה במעקב</span>':''}</td>
+      <td><b>${d.address?esc(d.address):`<span class="muted">בניין חדש · גוש ${esc(d.gush)}</span>`}</b>${l?(dt(d.date)>=dt(l.first_seen)-14*864e5?' <span class="badge b-removed" title="עקבנו אחרי דירה באותה כתובת, חדרים וקומה; כנראה זו שנמכרה">הייתה במעקב</span>':' <span class="badge b-active" title="דירה באותה כתובת, חדרים וקומה מוצעת עכשיו למכירה; העסקה הזו קדמה לה">מוצעת שוב כעת</span>'):''}</td>
       <td><span class="num">${d.rooms??'—'}</span></td><td><span class="num">${d.sqm??'—'}</span></td><td>${esc(d.floor_text||'—')}</td>
       <td><b>${ils(d.price)}</b>${d.nonstandard?' <span class="caption muted" title="האתר הממשלתי סימן את המחיר כלא סטנדרטי">⚠</span>':''}</td>
       <td>${d.sqm&&d.price?ils(d.price/d.sqm):'—'}</td>
@@ -664,7 +664,7 @@ function pageDeals(){
       ${fig('--badge-slate',all.length,lastDeal?`האחרונה מ-${dateLabel(lastDeal)}`:'—','עסקאות במעקב')}
       ${fig('--badge-gold',med?ilsShort(med):'—',`חציון ₪ למ״ר, 12 חודשים (${ppm.length})`,'מחיר למ״ר')}
       ${fig('--badge-cyan',DEALS.runs?.[DEALS.runs.length-1]?.total_reported??'—','לפי האתר הממשלתי','סה״כ בשכונה')}</div>`+
-    `<section class="card"><div class="card-head"><div><div class="kicker">עסקאות</div><div class="headline">מהחדשה לישנה, לפי תאריך העסקה</div></div><span class="caption muted">"הייתה במעקב": אותה כתובת, חדרים וקומה כמו דירה שעקבנו אחריה</span></div>
+    `<section class="card"><div class="card-head"><div><div class="kicker">עסקאות</div><div class="headline">מהחדשה לישנה, לפי תאריך העסקה</div></div><span class="caption muted">לחיצה על שורה מסומנת פותחת את הדירה המתאימה במעקב</span></div>
      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>תאריך</th><th>כתובת</th><th>חדרים</th><th>מ״ר</th><th>קומה</th><th>מחיר</th><th>₪ למ״ר</th><th>מאז המכירה הקודמת</th></tr></thead><tbody>${rows}</tbody></table></div>
      ${all.length?'':emptyState('אין עסקאות שמתאימות לסינון','אפשר לשנות את מספר החדרים.')}</section>`;
   document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{st.days=+b.dataset.v;render()});
