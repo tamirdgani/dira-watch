@@ -2,8 +2,17 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מעקב דירות</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="דירה">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1d21" media="(prefers-color-scheme: dark)">
 <script>
   // theme before first paint: saved preference, else the system's
   (function(){try{var p=localStorage.getItem('dw-theme')||'system';var d=p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}})();
@@ -69,7 +78,7 @@ svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 .nav-count.hot{color:var(--ink);background:var(--surface-2);border-radius:999px;padding:0 6px}
 .sidebar-foot{border-top:1px solid var(--line);padding:12px}
 .main{display:flex;flex-direction:column;min-width:0;min-height:0}
-.topbar{flex-shrink:0;border-bottom:1px solid color-mix(in oklab,var(--line) 70%,transparent);background:var(--paper);position:relative;z-index:30}
+.topbar{padding-top:env(safe-area-inset-top);flex-shrink:0;border-bottom:1px solid color-mix(in oklab,var(--line) 70%,transparent);background:var(--paper);position:relative;z-index:30}
 .topbar-in{max-width:var(--content-max);margin:auto;height:56px;display:flex;align-items:center;gap:12px;padding:0 var(--gutter)}
 .menu-btn{display:none;border:0;background:none;padding:6px;border-radius:6px;color:var(--ink-2);cursor:pointer;margin-inline-start:-4px}
 .menu-btn:hover{background:var(--surface-2)}
@@ -89,7 +98,7 @@ svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 .ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;
   background-image:radial-gradient(circle at center,var(--grid) 1px,transparent 1.5px);background-size:var(--grid-pitch) var(--grid-pitch);
   -webkit-mask-image:radial-gradient(ellipse 55% 60% at 0% 100%,#000 0%,rgb(0 0 0/.55) 35%,transparent 100%);mask-image:radial-gradient(ellipse 55% 60% at 0% 100%,#000 0%,rgb(0 0 0/.55) 35%,transparent 100%)}
-.page{position:relative;max-width:var(--content-max);margin:auto;padding:48px var(--gutter) 96px}
+.page{position:relative;max-width:var(--content-max);margin:auto;padding:48px var(--gutter) calc(96px + env(safe-area-inset-bottom))}
 @media (min-width:768px){:root{--gutter:32px}}
 @media (min-width:1200px){:root{--gutter:48px}}
 /* ------------------------------------------------------------------ components */
