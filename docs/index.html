@@ -183,6 +183,8 @@ svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 .btn:hover{border-color:var(--line-strong)}
 svg.spark{width:100%;height:84px;display:block;color:var(--up)}
 .hist td{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.notice{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid color-mix(in oklab,var(--down) 35%,var(--line));border-radius:12px;padding:12px 16px;margin:0 0 24px;box-shadow:var(--shadow)}
+.notice .live-dot{margin-top:8px}
 .demo-bar{background:color-mix(in oklab,var(--badge-gold) 16%,var(--paper));color:var(--ink);text-align:center;font-size:13px;font-weight:600;padding:6px 12px;border-bottom:1px solid color-mix(in oklab,var(--badge-gold) 30%,transparent)}
 /* ------------------------------------------------------------------ narrow: sidebar becomes a drawer */
 @media (max-width:1023px){
@@ -339,12 +341,31 @@ function renderChrome(){
   const group=(label,keys)=>`<li><div class="kicker kicker-micro">${label}</div><ul role="group">${keys.map(item).join('')}</ul></li>`;
   $('#nav').innerHTML=group('מעקב',['overview','active','map'])+group(`שינויים · ${RANGES.find(r=>r[0]===st.days)[1]}`,['new','price_change','relisted','removed']);
   $('#navFoot').innerHTML=`<ul style="list-style:none;margin:0;padding:0">${item('settings')}</ul>`;
-  let live='';
-  if(D&&D.runs.length){
-    const last=D.runs[D.runs.length-1],ok=Object.values(last.sources).every(s=>s.ok);
-    live=`<span class="live-dot ${ok?'':'bad'}"></span><span>${ok?'עודכן':'הריצה האחרונה נכשלה'} <span class="lbl-long">${sinceLabel(last.ts)}</span></span>`;
-  } else live='<span class="live-dot bad"></span><span>אין עדיין נתונים</span>';
+  const h=health();
+  const live=h.state==='none'?'<span class="live-dot bad"></span><span>אין עדיין נתונים</span>'
+    :`<span class="live-dot ${h.state==='ok'?'':'bad'}"></span><span>${h.state==='ok'?'עודכן':h.state==='stale'?'לא עודכן':'הבדיקה האחרונה נכשלה'} <span class="lbl-long">${sinceLabel(h.state==='stale'?h.lastOk.ts:h.last.ts)}</span></span>`;
   $('#live').innerHTML=live;
+}
+
+/* ================================================================== health of the checks */
+const STALE_HOURS=26;   // two checks a day: more than a day without a successful one means something is wrong
+function health(){
+  if(!D||!D.runs.length)return {state:'none'};
+  const okRun=r=>Object.values(r.sources).some(s=>s.ok);
+  const last=D.runs[D.runs.length-1],lastOk=[...D.runs].reverse().find(okRun);
+  if(!lastOk)return {state:'failed',last,lastOk:last};
+  if(!DEMO&&(Date.now()-dt(lastOk.ts))/36e5>STALE_HOURS)return {state:'stale',last,lastOk};
+  if(!okRun(last))return {state:'failed',last,lastOk};
+  return {state:'ok',last,lastOk};
+}
+function healthNotice(){
+  const h=health();if(h.state==='ok'||h.state==='none')return '';
+  const when=`${dayLabel(h.lastOk.ts)} ב-${timeLabel(h.lastOk.ts)}`;
+  const err=Object.values(h.last.sources).map(s=>s.error||'').join(' ');
+  const why=h.state==='stale'?'הבדיקות רצות מהמק פעמיים ביום. אם המק היה כבוי או במצב שינה, הבדיקה תרוץ כשהוא יתעורר.'
+    :/403|blocked/.test(err)?'מדלן חסם את הבדיקה האחרונה. הבדיקה הבאה תנסה שוב.':'הבדיקה האחרונה נכשלה. הבדיקה הבאה תנסה שוב.';
+  return `<div class="notice" role="status"><span class="live-dot bad"></span><div><b>${h.state==='stale'?'הנתונים לא עודכנו יותר מיום':'הבדיקה האחרונה נכשלה'}</b>
+    <div class="footnote muted">עדכון מוצלח אחרון: ${when}. ${why}</div></div></div>`;
 }
 
 /* ================================================================== page pieces */
@@ -501,6 +522,7 @@ function render(){
   else if(st.route==='map')pageMap();
   else if(st.route==='settings')pageSettings();
   else pageOverview(r.type);
+  const n=healthNotice();if(n)$('#page').insertAdjacentHTML('afterbegin',n);
   document.title=`${r.label} · מעקב דירות`;
 }
 
