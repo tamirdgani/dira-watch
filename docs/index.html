@@ -419,7 +419,8 @@ function renderTheme(){
 function renderChrome(){
   const evs=D?eventsInRange():[];
   const cnt=t=>evs.filter(e=>e.type===t).length;
-  const counts={active:D?activeListings().length:0,new:cnt('new'),price_change:cnt('price_change'),relisted:cnt('relisted'),removed:cnt('removed')};
+  // the map count follows the map's inside / outside-the-radius toggle
+  const counts={map:D?activeListings().filter(l=>st.ring==='in'?inRing(l):!inRing(l)).length:0,active:D?activeListings().length:0,new:cnt('new'),price_change:cnt('price_change'),relisted:cnt('relisted'),removed:cnt('removed')};
   const item=k=>{const r=ROUTES[k],c=counts[k];
     return `<li><a class="nav-item" href="#/${k==='overview'?'':k}" ${st.route===k?'aria-current="page"':''}>${ic(r.icon)}<span class="lbl">${r.label}</span>${c!=null&&D?`<span class="nav-count ${r.type&&c?'hot':''}">${c}</span>`:''}</a></li>`};
   const group=(label,keys)=>`<li><div class="kicker kicker-micro">${label}</div><ul role="group">${keys.map(item).join('')}</ul></li>`;
