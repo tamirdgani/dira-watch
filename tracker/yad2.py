@@ -101,7 +101,9 @@ def main(path):
                 continue
             p = d.get("p")
             rec["details"] = {"elevator": d.get("e"), "parking": 1 if p else (0 if p is False else None),
-                              "secure_room": d.get("s"), "renovated": d.get("rn"), "ts": ts}
+                              "secure_room": d.get("s"), "renovated": d.get("rn"), "ts": ts,
+                              "contact": {"type": rec.get("poc") and ("agent" if rec["poc"] == "agent" else "private"),
+                                          "name": d.get("cn"), "office": d.get("ca")}}
         for t, paths in (got.get("imgs") or {}).items():
             rec = state["listings"].get(f"yad2:{t}")
             if rec is not None and paths:

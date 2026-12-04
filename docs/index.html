@@ -229,6 +229,9 @@ svg.spark{width:100%;height:84px;display:block;color:var(--up)}
 .g-prev{left:10px}.g-next{right:10px}
 .g-count{position:absolute;bottom:10px;right:10px;background:rgba(20,21,24,.6);color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
 .gallery-empty{display:grid;place-items:center;color:var(--muted);font-size:13px}
+.contact-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.contact-row:first-of-type{border-top:0}
+.contact-row .btn{height:36px;flex-shrink:0}
 .notice{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid color-mix(in oklab,var(--down) 35%,var(--line));border-radius:12px;padding:12px 16px;margin:0 0 24px;box-shadow:var(--shadow)}
 .notice .live-dot{margin-top:8px}
 .demo-bar{background:color-mix(in oklab,var(--badge-gold) 16%,var(--paper));color:var(--ink);text-align:center;font-size:13px;font-weight:600;padding:6px 12px;border-bottom:1px solid color-mix(in oklab,var(--badge-gold) 30%,transparent)}
@@ -298,6 +301,7 @@ const ICON={
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
   monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
   x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
   ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
 };
 const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}>${ICON[n]||''}</svg>`;
@@ -780,6 +784,18 @@ function galleryHtml(l){
     <button class="g-nav g-next" aria-label="הבאה" onclick="const t=this.parentNode.querySelector('.g-track');t.scrollBy({left:t.clientWidth,behavior:'smooth'})">›</button>`:''}
     <span class="g-count">1 / ${imgs.length}</span></div>`;
 }
+// who to call, per ad. Agents: name, office and phone. Private sellers: first name; the phone is on the source site.
+function contactHtml(l){
+  const ms=(l.members||[l]).filter(m=>m.status==='active');
+  if(!ms.length)return '';
+  const row=m=>{const c=m.details?.contact||{},kind=c.type||(m.poc==='agent'?'agent':m.poc==='private'?'private':null);
+    const who=[c.name,c.office].filter(Boolean).map(esc).join(' · ')||(m.details?'<span class="muted">לא צוין שם</span>':'<span class="muted">ייקרא בבדיקה הקרובה</span>');
+    const call=c.phone?`<a class="btn primary" href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}">${ic('phone',14)} <span class="num">${esc(c.phone)}</span></a>`
+      :`<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${ic('ext',14)} לטלפון ב${SRC[m.source]||'אתר'}</a>`;
+    return `<div class="contact-row"><div><div class="caption muted">${SRC[m.source]||''} · ${kind==='agent'?'תיווך':kind==='private'?'פרטי':'מפרסם'}</div><b>${who}</b></div>${call}</div>`};
+  return `<div class="d-sec"><div class="kicker">איש קשר</div>${ms.map(row).join('')}
+    ${ms.some(m=>(m.details?.contact?.type||m.poc)!=='agent')?'<p class="caption muted" style="margin:8px 0 0">טלפון של מוכר פרטי לא מוצג כאן, כי האתר פתוח לכל מי שיש לו את הקישור.</p>':''}</div>`;
+}
 function openDrawer(id){
   const l=byId[id];if(!l)return;st.drawer=id;
   const h=[...l.price_history].sort((a,b)=>a.date.localeCompare(b.date));
@@ -807,6 +823,7 @@ function openDrawer(id){
     </div>
     ${(()=>{const ms=(l.members||[]).filter(m=>m.status==='active');if(ms.length<2)return '';const ps=new Set(ms.map(m=>m.price));
       return `<div class="d-sec"><div class="kicker">מפורסמת ב-${ms.length} מודעות</div><table class="hist" style="width:100%;border-collapse:collapse">${ms.map(m=>`<tr><td>${SRC[m.source]}</td><td><b>${ils(m.price)}</b></td><td class="muted caption" style="text-align:end">${ps.size>1&&m.price===Math.min(...ms.map(x=>x.price||Infinity))?'הזול מביניהם':''}</td></tr>`).join('')}</table></div>`})()}
+    ${contactHtml(l)}
     ${prev?`<div class="d-sec"><span class="badge b-relisted">פורסמה מחדש</span><p class="callout" style="margin:8px 0 0">אותה דירה פורסמה קודם במודעה אחרת ב-${ils(prev.price)}.</p></div>`:''}
     <div class="d-sec"><div class="kicker">היסטוריית מחיר</div>${spark(h)}
       <table class="hist" style="width:100%;border-collapse:collapse">${h.slice().reverse().map(p=>`<tr><td>${dateLabel(p.date)}</td><td><b>${ils(p.price)}</b></td><td class="muted caption" style="text-align:end">${SRC[p.src]||''} · ${p.by==='source'?'היסטוריית המודעה':'זוהה במעקב'}</td></tr>`).join('')}</table></div>

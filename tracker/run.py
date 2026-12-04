@@ -242,7 +242,7 @@ def export_dashboard(state, cfg):
         "active": {l["id"].split(":", 1)[1]: l.get("price") for l in y2},
         "needImages": [l["id"].split(":", 1)[1] for l in y2 if not l.get("images")][:20],
         "needDetails": [l["id"].split(":", 1)[1] for l in sorted(y2, key=lambda l: l.get("first_seen", ""), reverse=True)
-                        if not l.get("details") and not group_has_details(listings, l)
+                        if (not l.get("details") or "contact" not in l["details"]) and not group_has_details(listings, l)
                         and lo <= (l.get("rooms") or 0) <= hi][:20],
     }, compact=True)
 
@@ -270,7 +270,7 @@ def fill_details(state, cfg, scfg, source, ts, log):
             return False   # read already from the same apartment's ad on another site
         if not d and l.get("details_error") and (now - _parse(l["details_error"]["ts"])).days < 7:
             return False   # the page was unavailable lately: retry weekly, not every run
-        return not d or (now - _parse(d["ts"])).days >= DETAILS_MAX_AGE_DAYS
+        return not d or "contact" not in d or (now - _parse(d["ts"])).days >= DETAILS_MAX_AGE_DAYS
 
     name = getattr(source, "NAME", "madlan")
     todo = [l for l in state["listings"].values() if l["status"] == "active" and l["source"] == name and stale(l)]

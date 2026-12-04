@@ -173,6 +173,33 @@ def _amenities_record(state, listing_id):
     return found[0] if found else None
 
 
+def _contact(poc):
+    """Who to call. Agents: name, office and phone (business contact they publish). Private sellers: the
+    first name only; their phone stays on the source site (not republished on an open dashboard)."""
+    poc = poc or {}
+    kind = "agent" if poc.get("type") == "agent" else ("private" if poc.get("type") == "private" else None)
+    infos = []
+
+    def walk(o, key=""):
+        if isinstance(o, dict):
+            if o.get("__typename") == "ContactInfo":
+                infos.append((key, o))
+            for k, v in o.items():
+                walk(v, k)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, key)
+
+    walk(poc)
+    person = next((o for k, o in infos if k != "officeContact" and o.get("name")), None)
+    office = next((o for k, o in infos if k == "officeContact"), None) or {}
+    out = {"type": kind, "name": (person or {}).get("name") or None,
+           "office": poc.get("officeName") or office.get("name") or None}
+    if kind == "agent":
+        out["phone"] = (person or {}).get("phone") or office.get("phone") or poc.get("displayNumber") or None
+    return out
+
+
 def fetch_details(listing_id):
     """Reads one listing page for the facts the search results do not carry.
     Returns {"elevator", "parking", "secure_room"} (None where the ad does not say), or None if the
@@ -189,6 +216,7 @@ def fetch_details(listing_id):
     am = rec["amenities"]
     parking = rec.get("parking")
     return {
+        "contact": _contact(rec.get("poc")),
         "elevator": am.get("elevator"),
         "parking": parking if isinstance(parking, int) else None,
         "secure_room": am.get("secureRoom"),

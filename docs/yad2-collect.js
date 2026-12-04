@@ -69,7 +69,9 @@
     const it = d && query(d, '"item"');
     if (!it) { if (!d) return { ok: false, reason: 'verification', page: 'item ' + t, partial: true }; detailsFailed.push(t); continue; }
     const ip = it.inProperty || {};
-    details[t] = { e: ip.includeElevator ?? null, p: ip.includeParking ?? null, s: ip.includeSecurityRoom ?? null, rn: ip.isRenovated ?? null };
+    const cu = it.customer || {};   // first name / agency only: the phone stays behind Yad2's "show number"
+    details[t] = { e: ip.includeElevator ?? null, p: ip.includeParking ?? null, s: ip.includeSecurityRoom ?? null, rn: ip.isRenovated ?? null,
+                   cn: cu.name || null, ca: cu.agencyName || cu.brokerName || null };
   }
 
   // compact rows (one short string per listing) so the result survives tools that cut long strings
