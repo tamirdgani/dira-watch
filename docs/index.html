@@ -82,7 +82,7 @@ svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 .topbar-in{max-width:var(--content-max);margin:auto;height:56px;display:flex;align-items:center;gap:12px;padding:0 var(--gutter)}
 .menu-btn{display:none;border:0;background:none;padding:6px;border-radius:6px;color:var(--ink-2);cursor:pointer;margin-inline-start:-4px}
 .menu-btn:hover{background:var(--surface-2)}
-.search{flex:1;max-width:320px;display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted)}
+.search{flex:1;min-width:0;max-width:320px;display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted)}
 .search input{border:0;outline:0;background:none;flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink)}
 .search:focus-within{border-color:var(--line-strong);box-shadow:0 0 0 3px color-mix(in oklab,var(--up) 18%,transparent)}
 .kbd{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted);font-family:var(--font-sans)}
@@ -104,7 +104,7 @@ svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 /* ------------------------------------------------------------------ components */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
 .card-head{padding:20px 20px 12px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
-.card-head>div:first-child{flex-shrink:0}
+.card-head>div:first-child{min-width:0;flex:1 1 auto}
 .card-head .headline{font-size:20px;line-height:1.25;margin-top:2px}
 .seg{display:inline-flex;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:2px;gap:2px}
 .seg button{border:0;background:none;height:28px;padding:0 9px;border-radius:6px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
@@ -130,7 +130,7 @@ svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){padding-inline-end:0}.stat:nth-child(3){padding-inline-start:0}}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px;align-items:start}
 .sticky{position:sticky;top:24px}
-@media (max-width:1100px){.cols{grid-template-columns:1fr}.sticky{position:static}}
+@media (max-width:1100px){.cols{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
 /* feed rows inside a card */
 .day{padding:14px 20px 6px;border-top:1px solid var(--line)}
 .day:first-child{border-top:0}
@@ -178,7 +178,8 @@ svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 :root[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.6)}
 .leaflet-tooltip{font-family:var(--font-sans);font-size:13px}
 /* settings */
-.dl{display:grid;grid-template-columns:160px 1fr;gap:0;margin:0}
+.dl{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:0;margin:0}
+.dl dd{overflow-wrap:anywhere}
 .dl dt,.dl dd{padding:12px 20px;border-top:1px solid var(--line);margin:0;font-size:14px}
 .dl dt{color:var(--muted)}
 .ok{color:var(--up)}.fail{color:var(--down)}
@@ -188,7 +189,9 @@ svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 .drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100vw);background:var(--surface);z-index:70;box-shadow:var(--shadow-pop);
   transform:translateX(-100%);transition:transform .28s cubic-bezier(.22,1,.36,1),visibility 0s linear .28s;visibility:hidden;display:flex;flex-direction:column}
 .drawer.on{transform:none;visibility:visible;transition-delay:0s}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 14px 20px;border-bottom:1px solid var(--line)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 14px 20px;border-bottom:1px solid var(--line)}
+.drawer-head>div:first-child{min-width:0}
+.drawer-head .headline{overflow-wrap:anywhere}
 .icon-btn{border:0;background:none;padding:6px;border-radius:6px;color:var(--ink-2);cursor:pointer;display:grid;place-items:center}
 .icon-btn:hover{background:var(--surface-2)}
 .drawer-body{flex:1;overflow-y:auto;padding:0 0 24px}
@@ -263,7 +266,13 @@ textarea.note:focus{outline:0;border-color:var(--line-strong);background:var(--s
   .page{padding-top:32px}
   .t-large{font-size:30px;line-height:1.2}
 }
-@media (max-width:560px){.live .lbl-long{display:none}.search .kbd{display:none}.d-facts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.live .lbl-long{display:none}.search .kbd{display:none}.d-facts{grid-template-columns:repeat(2,1fr)}
+  .topbar-in{gap:8px}.live>span:not(.live-dot){display:none}#theme button{padding:0 6px}
+  .dl{grid-template-columns:minmax(0,1fr)}.dl dt{padding-bottom:0;border-top:1px solid var(--line)}.dl dd{border-top:0;padding-top:2px}
+  .t-large{font-size:26px}.dek{font-size:16px}.stat .headline{font-size:24px}
+  .row{grid-template-columns:56px minmax(0,1fr);}.row .row-end{grid-column:2;text-align:start}
+  .hid-card{grid-template-columns:72px minmax(0,1fr)}.hid-card .unhide{grid-column:1 / -1}
+  .fav-grid{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
