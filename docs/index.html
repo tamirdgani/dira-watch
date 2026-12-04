@@ -153,6 +153,17 @@ svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 /* map */
 #map{height:520px;border-radius:0 0 12px 12px;z-index:0}
 .map-full #map{height:calc(100vh - 330px);min-height:420px}
+.map-cols .map-full #map{height:calc(100vh - 250px);min-height:380px}
+.apt-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+.apt-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 4px}
+.apt-card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);cursor:pointer;text-align:start;width:100%;font:inherit;color:inherit;transition:border-color .12s,box-shadow .12s}
+.apt-card:hover{border-color:var(--line-strong)}
+.apt-card.sel{border-color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--ink)}
+.apt-card .thumb{width:96px;height:80px}
+.apt-card .addr{font-size:14px}
+.apt-card .row-top{gap:6px}
+.apt-card .price-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:2px}
+@media (max-width:1100px){.map-cols .map-full #map{height:340px;min-height:0}}
 .legend{display:flex;flex-wrap:wrap;gap:6px}
 .leaflet-container{font:inherit;background:var(--surface-2)}
 :root[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.6)}
@@ -276,7 +287,7 @@ const RANGE_PHRASE={1:'ב-24 השעות האחרונות',3:'ב-3 הימים ה�
 /* ================================================================== state + helpers */
 const DEMO=new URLSearchParams(location.search).has('demo');
 const st={req:null,route:'overview',days:7,rooms:'',maxPrice:'',q:'',sort:{k:'first_seen',d:-1},drawer:null};
-let D=null,byId={},map=null,mapLayer=null;
+let D=null,byId={},map=null,mapLayer=null,markers={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ils=n=>n==null?'—':`<span class="num">₪${Math.round(n).toLocaleString('he-IL')}</span>`;
@@ -500,11 +511,13 @@ function drawMap(points){
   const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   L.circle([D.center.lat,D.center.lng],{radius:D.radius_m,color:css('--muted'),weight:1,fillOpacity:.04,dashArray:'4 4'}).addTo(map);
   L.circleMarker([D.center.lat,D.center.lng],{radius:6,color:css('--ink'),fillColor:css('--surface'),fillOpacity:1,weight:3}).addTo(map).bindTooltip(D.center.label);
-  mapLayer=L.layerGroup().addTo(map);
+  mapLayer=L.layerGroup().addTo(map);markers={};
   const seen=new Set(),bounds=[];
   points.forEach(({l,type})=>{if(!l||l.lat==null||seen.has(l.id))return;seen.add(l.id);bounds.push([l.lat,l.lng]);
-    L.circleMarker([l.lat,l.lng],{radius:type==='active'?5:7,color:css('--surface'),weight:2,fillColor:css(HUE[type]),fillOpacity:type==='active'?.7:.95})
-     .addTo(mapLayer).bindTooltip(`${esc(l.address)} · ${ilsShort(l.price)}`).on('click',()=>openDrawer(l.id))});
+    const mk=L.circleMarker([l.lat,l.lng],{radius:type==='active'?5:7,color:css('--surface'),weight:2,fillColor:css(HUE[type]),fillOpacity:type==='active'?.7:.95})
+     .addTo(mapLayer).bindTooltip(`${esc(l.address)} · ${ilsShort(l.price)}`).on('click',()=>{openDrawer(l.id);
+       const c=document.querySelector(`.apt-card[data-id="${CSS.escape(l.id)}"]`);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})});
+    markers[l.id]={m:mk,r:type==='active'?5:7}});
   setTimeout(()=>map.invalidateSize(),50);
 }
 function bindRows(){document.querySelectorAll('[data-id]').forEach(n=>n.onclick=()=>openDrawer(n.dataset.id))}
@@ -555,10 +568,24 @@ function pageActive(){
 }
 function pageMap(){
   const evs=eventsInRange();
-  const evIds=new Set(evs.map(e=>e.id));
-  const pts=[...evs.map(e=>({l:byId[e.id],type:e.type})),...activeListings().filter(l=>!evIds.has(l.id)).map(l=>({l,type:'active'}))];
-  $('#page').innerHTML=header('מפה','איפה הדירות',`העיגול הוא רדיוס של <span class="num">${(D.radius_m/1000).toFixed(1)}</span> ק״מ סביב ${esc(D.center.label)}. נקודות אפורות הן דירות פעילות בלי שינוי ${RANGE_PHRASE[st.days]}.`)+toolbar()+mapCard('כל הדירות',true);
+  const last={};for(const e of evs)if(!last[e.id]||e.ts>last[e.id].ts)last[e.id]=e;   // latest change per apartment
+  const apts=activeListings().sort((a,b)=>((last[b.id]?.ts||'')).localeCompare(last[a.id]?.ts||'')||(a.price||9e9)-(b.price||9e9));
+  const removed=evs.filter(e=>e.type==='removed').map(e=>byId[e.id]).filter(Boolean);
+  const pts=[...apts.map(l=>({l,type:last[l.id]?.type||'active'})),...removed.map(l=>({l,type:'removed'}))];
+  const card=l=>{const e=last[l.id];return `<button class="apt-card" data-id="${esc(l.id)}">
+    <div class="thumb" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
+    <div style="min-width:0"><div class="row-top">${e?`<span class="badge b-${e.type}">${TYPE[e.type]}</span>`:''}<span class="addr">${esc(l.address)}</span>${srcTag(l)}${pendingTag(l)}</div>
+      <div class="price-line">${e&&(e.type==='price_change'||e.type==='relisted')?priceCell(e,l).replace('<div class="price">','<span class="price">').replace('</div><div>','</span><span>').replace(/<\/div>$/,'</span>'):`<span class="price">${ils(l.price)}</span>`}</div>
+      <div class="facts">${factsLine(l)}</div></div></button>`};
+  $('#page').innerHTML=header('מפה','איפה הדירות',`העיגול הוא רדיוס של <span class="num">${D.radius_m.toLocaleString('he-IL')}</span> מטר סביב ${esc(D.center.label)}, ובנוסף כל קריית אילון. לחיצה על דירה ברשימה או במפה פותחת את פרטיה.`)+toolbar()+
+    `<div class="cols map-cols"><div class="sticky">${mapCard('כל הדירות',true)}</div>
+     <aside class="apt-list"><div class="apt-list-head"><div class="kicker">${apts.length} דירות באזור</div><span class="caption muted">שינויים אחרונים קודם</span></div>
+     ${apts.length?apts.map(card).join(''):`<section class="card">${emptyState('אין דירות שמתאימות לסינון','אפשר לשנות את החדרים, המחיר או מעלית/חניה/ממ״ד.')}</section>`}</aside></div>`;
   bindToolbar();drawMap(pts);
+  document.querySelectorAll('.apt-card').forEach(c=>{const id=c.dataset.id;
+    c.onclick=()=>openDrawer(id);
+    c.onmouseenter=()=>{const k=markers[id];if(k){k.m.setStyle({radius:k.r+5,weight:3});k.m.bringToFront();k.m.openTooltip()}};
+    c.onmouseleave=()=>{const k=markers[id];if(k){k.m.setStyle({radius:k.r,weight:2});k.m.closeTooltip()}};});
 }
 function pageSettings(){
   const runs=[...D.runs].reverse().slice(0,20);
@@ -636,11 +663,11 @@ function openDrawer(id){
     <div class="d-sec" style="border:0;display:flex;gap:8px">${(l.members||[l]).filter(m=>m.status==='active').concat((l.members||[l]).every(m=>m.status!=='active')?(l.members||[l]):[]).map((m,i)=>`<a class="btn ${i?'':'primary'}" style="flex:1" href="${esc(m.url)}" target="_blank" rel="noopener">${ic('ext',14)} ${SRC[m.source]||'מודעה'}${(l.members||[]).filter(x=>x.source===m.source).length>1?' ('+ils(m.price)+')':''}</a>`).join('')}</div>
    </div>`;
   $('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');
-  document.querySelectorAll('.row').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));
+  document.querySelectorAll('.row,.apt-card').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));
   if(map&&l.lat!=null)map.setView([l.lat,l.lng],17);
 }
 function closeDrawer(){st.drawer=null;$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');
-  if(!$('#sidebar').classList.contains('on'))$('#scrim').classList.remove('on');document.querySelectorAll('.row.sel').forEach(r=>r.classList.remove('sel'))}
+  if(!$('#sidebar').classList.contains('on'))$('#scrim').classList.remove('on');document.querySelectorAll('.row.sel,.apt-card.sel').forEach(r=>r.classList.remove('sel'))}
 </script>
 </body>
 </html>
