@@ -137,6 +137,55 @@ def process_source(name, fetched, state, cfg, ts, log):
     return healthy
 
 
+HISTORY_MERGE_HOURS = 6      # price edits this close together are one change (typo fixes, quick re-edits)
+HISTORY_NEW_DAYS = 30        # a listing counts as "new" from the source's history only if published this recently
+
+
+def _parse(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def history_events(rec, now):
+    """Events reconstructed from the price history the source itself reports (before we started watching).
+
+    Edits within HISTORY_MERGE_HOURS of each other collapse into one point with the last price, so an ad
+    that was corrected minutes after publishing does not show as a price change."""
+    pts = sorted((h for h in rec.get("price_history", []) if h.get("by") == "source" and h.get("date") and h.get("price")),
+                 key=lambda h: h["date"])
+    merged = []
+    for h in pts:
+        if merged and (_parse(h["date"]) - _parse(merged[-1]["last"])).total_seconds() <= HISTORY_MERGE_HOURS * 3600:
+            merged[-1].update(price=h["price"], last=h["date"])
+        else:
+            merged.append({"date": h["date"], "last": h["date"], "price": h["price"], "event": h.get("event")})
+    out = []
+    for i, p in enumerate(merged):
+        if i == 0:
+            fresh = (now - _parse(p["date"])).days <= HISTORY_NEW_DAYS
+            if p["event"] == "new" and fresh and rec.get("baseline"):
+                out.append(dict(ts=p["date"], type="new", id=rec["id"], new_price=p["price"], by="source"))
+            continue
+        prev = merged[i - 1]["price"]
+        if p["price"] != prev:
+            out.append(dict(ts=p["last"], type="price_change", id=rec["id"], old_price=prev, new_price=p["price"], by="source"))
+    return out
+
+
+def backfill_from_history(state):
+    """Adds history-based events that are not in the log yet. Idempotent: safe to call on every run."""
+    now = datetime.now(timezone.utc)
+    have = {(e["id"], e["type"], e["ts"]) for e in state["events"]}
+    added = 0
+    for rec in state["listings"].values():
+        for e in history_events(rec, now):
+            if (e["id"], e["type"], e["ts"]) not in have:
+                state["events"].append(e)
+                have.add((e["id"], e["type"], e["ts"]))
+                added += 1
+    state["events"].sort(key=lambda e: e["ts"])
+    return added
+
+
 def export_dashboard(state, cfg):
     listings = state["listings"]
     out = {
@@ -181,6 +230,9 @@ def main():
                                 "in_area": len(area_items), "events": len(new_events)}
         log(f"[{name}] {len(items)} fetched, {len(area_items)} in area, {len(new_events)} events")
         any_ok = True
+    backfilled = backfill_from_history(state)
+    if backfilled:
+        log(f"history: {backfilled} events reconstructed from the source's own price history")
     state["meta"]["runs"].append(run)
     state["meta"]["runs"] = state["meta"]["runs"][-500:]
     state["meta"]["last_run"] = ts

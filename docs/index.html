@@ -395,7 +395,7 @@ function feedRows(rows){
     html+=`<button class="row ${st.drawer===l.id?'sel':''}" data-id="${esc(l.id)}">
       <div class="thumb" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
       <div style="min-width:0"><div class="row-top"><span class="badge b-${r.type}">${TYPE[r.type]}</span><span class="addr">${esc(l.address)}</span></div>
-      <div class="facts">${factsLine(l)} · ${timeLabel(r.ts)}</div></div>
+      <div class="facts">${factsLine(l)} · ${timeLabel(r.ts)}${r.by==='source'?' · <span title="השינוי קרה לפני תחילת המעקב, לפי היסטוריית המודעה במדלן">לפי מדלן</span>':''}</div></div>
       <div class="row-end">${priceCell(r,l)}</div></button>`;
   }
   return html;
@@ -431,7 +431,7 @@ function pageOverview(type){
   if(!type){
     kicker='סקירה';
     title=evs.length?`${evs.length} שינויים ${phrase}`:`שקט ${phrase}`;
-    dek=`${esc(D.area_name)}${D.max_price?`, עד ${ils(D.max_price)}`:''}. כל שינוי במודעות מופיע כאן: מה עלה, מה ירד מחיר ומה נמכר או הוסר.`;
+    dek=`${esc(D.area_name)}${D.max_price?`, עד ${ils(D.max_price)}`:''}. כל שינוי במודעות מופיע כאן: מה עלה, מה ירד מחיר ומה נמכר או הוסר. שינויים שקרו לפני תחילת המעקב מסומנים ״לפי מדלן״.`;
   } else {
     const r=ROUTES[type];kicker=r.label;
     const T={new:['מודעות חדשות','מודעות','שלא היו קודם באזור ובטווח המחיר שלך.'],
@@ -441,7 +441,7 @@ function pageOverview(type){
     title=rows.length?`${rows.length} ${T[1]} ${phrase}`:`אין ${r.label} ${phrase}`;
     dek=`${T[0]} ${T[2]}`;
   }
-  const baseline=D.events.length===0;
+  const baseline=!D.events.some(e=>e.by!=='source');
   const body=rows.length?feedRows(rows):baseline?emptyState('המעקב התחיל','כל הדירות שנמצאו בבדיקה הראשונה נשמרו כנקודת התחלה. מעכשיו כל שינוי יופיע כאן.')
     :emptyState('אין שינויים בטווח הזה',`אפשר להרחיב את טווח הזמן או לעבור ל<button class="linkbtn" onclick="location.hash='#/active'">דירות הפעילות</button>.`);
   $('#page').innerHTML=header(kicker,title,dek)+toolbar()+(type?'':statStrip(evs))+
