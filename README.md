@@ -4,7 +4,8 @@
 
 - **מקור:** מדלן (עמוד השכונה בלבד, פעמיים ביום). אם האתר חוסם (403/429) הריצה נעצרת מיד בלי ניסיונות חוזרים.
 - **הגדרות:** `config.json`: מרכז החיפוש, רדיוס ושכונות.
-- **הרצה:** GitHub Actions (`.github/workflows/track.yml`). אפשר להפעיל ידנית מלשונית Actions → track → Run workflow.
+- **הרצה:** על המק, פעמיים ביום (08:13 ו-18:43), מעותק ב-`~/dira-watch`. כל ריצה דוחפת את הנתונים ל-GitHub והדשבורד מתעדכן. מדלן חוסם את השרתים של GitHub, לכן הריצה לא בענן.
+- **התקנה:** `bash ~/dira-watch/mac/install.sh` · הסרה: `bash ~/dira-watch/mac/install.sh uninstall` · יומן: `~/dira-watch/logs/`
 - **נתונים:** `data/state.json` (כל ההיסטוריה), `docs/data.json` (מה שהדשבורד קורא).
 - **דשבורד:** `docs/index.html`, מוגש דרך GitHub Pages.
 

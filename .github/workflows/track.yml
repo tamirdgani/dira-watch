@@ -1,10 +1,7 @@
 name: track
 
 on:
-  schedule:
-    # Twice a day, gently (UTC): ~08:13 and ~18:43 Israel time
-    - cron: "13 5 * * *"
-    - cron: "43 15 * * *"
+  # The scheduled runs happen on the Mac (mac/install.sh): Madlan blocks GitHub's servers.
   workflow_dispatch:
 
 permissions:
