@@ -249,6 +249,8 @@ textarea.note{width:100%;margin-top:6px;font:inherit;font-size:14px;color:var(--
 textarea.note:focus{outline:0;border-color:var(--line-strong);background:var(--surface)}
 .fav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:10px}
 .apt-card.gone{opacity:.6}
+.hid-card{grid-template-columns:96px minmax(0,1fr) auto}
+.hid-card .unhide{height:34px}
 .notice{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid color-mix(in oklab,var(--down) 35%,var(--line));border-radius:12px;padding:12px 16px;margin:0 0 24px;box-shadow:var(--shadow)}
 .notice .live-dot{margin-top:8px}
 .demo-bar{background:color-mix(in oklab,var(--badge-gold) 16%,var(--paper));color:var(--ink);text-align:center;font-size:13px;font-weight:600;padding:6px 12px;border-bottom:1px solid color-mix(in oklab,var(--badge-gold) 30%,transparent)}
@@ -333,6 +335,7 @@ const ROUTES={
   overview:{label:'סקירה',group:'track',icon:'overview'},
   deals:{label:'עסקאות שדווחו',group:'market',icon:'deals'},
   favorites:{label:'מועדפות',group:'track',icon:'star'},
+  hidden:{label:'מוסתרות',group:'track',icon:'eyeoff'},
   active:{label:'דירות פעילות',group:'track',icon:'active'},
   map:{label:'מפה',group:'track',icon:'map'},
   new:{label:'חדשות',group:'changes',icon:'new',type:'new'},
@@ -378,6 +381,7 @@ const mids=l=>(l.members||[l]).map(m=>m.id);
 const isFav=l=>!!l&&mids(l).some(i=>MARKS.fav[i]);
 const isHidden=l=>!!l&&mids(l).some(i=>MARKS.hidden[i]);
 const noteOf=l=>(l&&mids(l).map(i=>MARKS.notes[i]).find(Boolean))||'';
+const hideTime=l=>Math.max(0,...mids(l).map(i=>+MARKS.hidden[i]||0));
 const favTime=l=>Math.max(0,...mids(l).map(i=>+MARKS.fav[i]||0));
 function setMark(kind,l,val){for(const i of mids(l)){if(val)MARKS[kind][i]=kind==='notes'?val:Date.now();else delete MARKS[kind][i]}saveMarks()}
 const starBtn=l=>`<span class="mk ${isFav(l)?'on':''}" role="button" tabindex="0" data-mark="fav" data-id="${esc(l.id)}" title="${isFav(l)?'הסרה מהמועדפות':'הוספה למועדפות'}">${ic('star',15)}</span>`;
@@ -492,11 +496,11 @@ function renderChrome(){
   const evs=D?eventsInRange():[];
   const cnt=t=>evs.filter(e=>e.type===t).length;
   // the map count follows the map's inside / outside-the-radius toggle
-  const counts={favorites:D?D.listings.filter(l=>isFav(l)&&!isHidden(l)&&l.status==='active').length:0,deals:DEALS?dealsReported().length:undefined,map:D?activeListings().filter(l=>st.ring==='in'?inRing(l):!inRing(l)).length:0,active:D?activeListings().length:0,new:cnt('new'),price_change:cnt('price_change'),relisted:cnt('relisted'),removed:cnt('removed')};
+  const counts={hidden:D?D.listings.filter(isHidden).length:0,favorites:D?D.listings.filter(l=>isFav(l)&&!isHidden(l)&&l.status==='active').length:0,deals:DEALS?dealsReported().length:undefined,map:D?activeListings().filter(l=>st.ring==='in'?inRing(l):!inRing(l)).length:0,active:D?activeListings().length:0,new:cnt('new'),price_change:cnt('price_change'),relisted:cnt('relisted'),removed:cnt('removed')};
   const item=k=>{const r=ROUTES[k],c=counts[k];
     return `<li><a class="nav-item" href="#/${k==='overview'?'':k}" ${st.route===k?'aria-current="page"':''}>${ic(r.icon)}<span class="lbl">${r.label}</span>${c!=null&&D?`<span class="nav-count ${(r.type||k==='deals')&&c?'hot':''}">${c}</span>`:''}</a></li>`};
   const group=(label,keys)=>`<li><div class="kicker kicker-micro">${label}</div><ul role="group">${keys.map(item).join('')}</ul></li>`;
-  $('#nav').innerHTML=group('מעקב',['overview','favorites','active','map'])+group('שוק',['deals'])+group(`שינויים · ${RANGES.find(r=>r[0]===st.days)[1]}`,['new','price_change','relisted','removed']);
+  $('#nav').innerHTML=group('מעקב',['overview','favorites','active','map',...(D&&D.listings.some(isHidden)?['hidden']:[])])+group('שוק',['deals'])+group(`שינויים · ${RANGES.find(r=>r[0]===st.days)[1]}`,['new','price_change','relisted','removed']);
   $('#navFoot').innerHTML=`<ul style="list-style:none;margin:0;padding:0">${item('settings')}</ul>`;
   const h=health();
   const live=h.state==='none'?'<span class="live-dot bad"></span><span>אין עדיין נתונים</span>'
@@ -770,6 +774,21 @@ function pageDeals(){
   document.querySelectorAll('#rms button').forEach(b=>b.onclick=()=>{st.rooms=b.dataset.v;render()});
   document.querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>openDrawer(tr.dataset.id));
 }
+function pageHidden(){
+  const hid=D.listings.filter(isHidden).sort((a,b)=>hideTime(b)-hideTime(a));
+  const card=l=>`<div class="apt-card hid-card" data-id="${esc(l.id)}" role="button" tabindex="0">${thumbHtml(l)}
+    <div style="min-width:0"><div class="row-top"><span class="addr">${esc(l.address)}</span>${srcTag(l)}${l.status!=='active'?' <span class="badge b-removed">ירדה מהפרסום</span>':''}</div>
+      <div class="price-line"><span class="price">${ils(l.price)}</span></div><div class="facts">${factsLine(l)}</div>
+      <div class="caption muted">הוסתרה ${hideTime(l)?sinceLabel(new Date(hideTime(l)).toISOString()):''}</div></div>
+    <button class="btn unhide" data-unhide="${esc(l.id)}">${ic('eye',14)} החזרה</button></div>`;
+  $('#page').innerHTML=header('מוסתרות',hid.length?`${hid.length} ${hid.length===1?'דירה מוסתרת':'דירות מוסתרות'}`:'אין דירות מוסתרות',
+    'דירות שסימנת "לא רלוונטית". הן לא מופיעות ברשימות, בפיד ובמונים. "החזרה" מחזירה דירה לכל המסכים.')+
+    (hid.length?`<div class="toolbar"><span class="spacer"></span><button class="btn" id="unhideAll">${ic('eye',14)} החזרת כולן</button></div><div class="fav-grid">${hid.map(card).join('')}</div>`
+      :`<section class="card">${emptyState('אין דירות מוסתרות','מסתירים דירה מחלון הדירה, בכפתור העין.')}</section>`);
+  document.querySelectorAll('[data-unhide]').forEach(b=>b.onclick=e=>{e.stopPropagation();setMark('hidden',byId[b.dataset.unhide],false);render()});
+  document.querySelectorAll('.hid-card').forEach(c=>c.onclick=()=>openDrawer(c.dataset.id));
+  const all=$('#unhideAll');if(all)all.onclick=()=>{for(const l of hid)setMark('hidden',l,false);render()};
+}
 function pageFavorites(){
   const favs=D.listings.filter(l=>isFav(l)&&(st.showHidden||!isHidden(l))).sort((a,b)=>favTime(b)-favTime(a));
   const act=favs.filter(l=>l.status==='active'),gone=favs.filter(l=>l.status!=='active');
@@ -824,6 +843,7 @@ function render(){
   else if(st.route==='settings'){pageSettings();bindMarksBackup()}
   else if(st.route==='deals')pageDeals();
   else if(st.route==='favorites')pageFavorites();
+  else if(st.route==='hidden')pageHidden();
   else pageOverview(r.type);
   const n=healthNotice();if(n)$('#page').insertAdjacentHTML('afterbegin',n);
   document.title=`${r.label} · מעקב דירות`;
