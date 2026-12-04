@@ -2723,9 +2723,18 @@
       "error": "blocked by site (HTTP 403) - stopping this run"
      }
     }
+   },
+   {
+    "ts": "2026-12-04T17:02:53Z",
+    "sources": {
+     "yad2": {
+      "ok": false,
+      "error": "yad2 error"
+     }
+    }
    }
   ],
-  "last_run": "2026-12-04T16:43:02Z",
+  "last_run": "2026-12-04T17:02:53Z",
   "page_visits": {
    "שכונה-קרית-אילון-חולון-ישראל": {
     "ts": "2026-12-04T14:54:51Z",
