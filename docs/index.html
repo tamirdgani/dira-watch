@@ -267,6 +267,7 @@ textarea.note:focus{outline:0;border-color:var(--line-strong);background:var(--s
   .t-large{font-size:30px;line-height:1.2}
 }
 @media (max-width:560px){.live .lbl-long{display:none}.search .kbd{display:none}.d-facts{grid-template-columns:repeat(2,1fr)}
+  .d-facts div:last-child:nth-child(odd){grid-column:1 / -1}
   .topbar-in{gap:8px}.live>span:not(.live-dot){display:none}#theme button{padding:0 6px}
   .dl{grid-template-columns:minmax(0,1fr)}.dl dt{padding-bottom:0;border-top:1px solid var(--line)}.dl dd{border-top:0;padding-top:2px}
   .t-large{font-size:26px}.dek{font-size:16px}.stat .headline{font-size:24px}
@@ -465,12 +466,12 @@ const activeListings=()=>D.listings.filter(l=>l.status==='active'&&passes(l));
 /* ================================================================== boot */
 const src=DEMO?'demo-data.json':'data.json';
 let DEALS=null;
-const dealsLoad=DEMO?Promise.resolve(null):fetch('deals.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+const dealsLoad=fetch('deals.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
 fetch(src+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async d=>{D=d;mergeApartments();DEALS=await dealsLoad;boot()})
   .catch(()=>{D=null;boot()});
 
 function boot(){
-  if(DEMO)$('#demo').innerHTML='<div class="demo-bar">מצב הדגמה · מודעות אמיתיות מקריית אילון, השינויים מדומים</div>';
+  if(DEMO)$('#demo').innerHTML='<div class="demo-bar">מצב הדגמה · מודעות ועסקאות אמיתיות, חלק מהשינויים בפיד מדומים · <a href="./" style="color:inherit">לדשבורד האמיתי</a></div>';
   if(DEMO)document.getElementById('app').style.height='calc(100% - 31px)';
   renderTheme();
   window.addEventListener('hashchange',route);
