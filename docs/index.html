@@ -467,6 +467,7 @@ function mcard(l,o={}){
   const e=o.e;let tag='';
   if(e){const t=e.type==='price_change'?(e.new_price<e.old_price?'ירד מחיר':'עלה מחיר'):TYPE[e.type];tag=`<span class="m-status b-${e.type}">${t}</span>`}
   else if(l.status!=='active')tag='<span class="m-status b-removed">ירדה מהפרסום</span>';
+  if(!e&&missingNow(l))tag+='<span class="m-status b-removed">לא הופיעה בבדיקה האחרונה</span>';
   if(isHidden(l))tag+='<span class="m-status b-active">מוסתרת</span>';
   let price;
   if(e&&(e.type==='price_change'||e.type==='relisted')&&e.old_price&&e.new_price){const p=pct(e.old_price,e.new_price);
@@ -485,7 +486,9 @@ function mcard(l,o={}){
     <div class="m-body"><div class="m-priceline">${price}</div><div class="m-addr">${esc(shortAddr(l.address))}</div>
       <div class="m-facts">${basicFacts(l)}</div>${meta||vsLine?`<div class="m-meta">${meta}${vsLine}</div>`:''}${o.extra||''}</div></article>`;
 }
-const markTags=l=>(noteOf(l)?` <span class="note-chip" title="${esc(noteOf(l))}">הערה</span>`:'')+(isHidden(l)?' <span class="badge b-active">מוסתרת</span>':'');
+const missingNow=l=>l&&l.status==='active'&&(l.members||[l]).filter(m=>m.status==='active').every(m=>(m.missed||0)>0);
+const missTag=l=>missingNow(l)?' <span class="badge b-removed" title="המודעה לא נמצאה בבדיקה האחרונה. אם גם הבדיקה הבאה לא תמצא אותה, היא תסומן נמחקה.">לא הופיעה בבדיקה האחרונה</span>':'';
+const markTags=l=>missTag(l)+(noteOf(l)?` <span class="note-chip" title="${esc(noteOf(l))}">הערה</span>`:'')+(isHidden(l)?' <span class="badge b-active">מוסתרת</span>':'');
 document.addEventListener('click',e=>{const b=e.target.closest('.mk');if(!b)return;e.preventDefault();e.stopPropagation();
   const l=byId[b.dataset.id];if(!l)return;const kind=b.dataset.mark;setMark(kind,l,!(kind==='fav'?isFav(l):isHidden(l)));
   const open=st.drawer;render();if(open)openDrawer(open);},true);
@@ -1126,6 +1129,7 @@ function openDrawer(id){
       ${v?`<div><span class="caption muted">מול עסקאות בשכונה</span><b class="${v.diff<=-3?'good':v.diff>=3?'bad':''}">${Math.abs(v.diff)<3?'בגובה':(v.diff<0?'זולה ב-':'יקרה ב-')+Math.abs(v.diff).toFixed(0)+'%'}</b>
         <span class="caption muted">מול חציון ${ils(v.b.med)} ב-${v.b.n} עסקאות של ${v.b.label}, 12 חודשים</span></div>`:''}
       </div><p class="caption muted" style="margin:8px 0 0">ההשוואה היא בין מחיר מבוקש למחירי סגירה של דירות עם אותו מספר חדרים; היא לא מתחשבת בקומה, בשטח או במצב הדירה.</p></div>`})()}
+    ${missingNow(l)?`<div class="d-sec"><span class="badge b-removed">לא הופיעה בבדיקה האחרונה</span><p class="callout" style="margin:8px 0 0">המודעה לא נמצאה בבדיקה האחרונה. אם גם הבדיקה הבאה לא תמצא אותה, היא תסומן "נמחקה" ותופיע בפיד.</p></div>`:''}
     ${contactHtml(l)}
     ${prev?`<div class="d-sec"><span class="badge b-relisted">פורסמה מחדש</span><p class="callout" style="margin:8px 0 0">אותה דירה פורסמה קודם במודעה אחרת ב-${ils(prev.price)}.</p></div>`:''}
     <div class="d-sec"><div class="kicker">היסטוריית מחיר</div>${spark(h)}
