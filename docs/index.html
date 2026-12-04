@@ -264,6 +264,51 @@ textarea.note:focus{outline:0;border-color:var(--line-strong);background:var(--s
 @media (max-width:560px){.ins{grid-template-columns:1fr}}
 .tb-label{font-size:12px;font-weight:600;color:var(--muted)}
 .filter-note{font-size:13px;color:var(--ink-2);margin:-12px 0 20px;padding:8px 12px;background:var(--surface-2);border-radius:8px}
+.mcard{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;text-align:start;color:inherit;font:inherit;width:100%}
+.mcard.sel{border-color:var(--ink)}
+.mcard.gone{opacity:.65}
+.m-media{position:relative;height:176px;background:var(--surface-2)}
+.m-media img{width:100%;height:100%;object-fit:cover;display:block}
+.m-noimg{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:12px}
+.m-noimg .no-photo-art{width:84px;height:auto}
+.m-tags{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:6px}
+.m-status{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(20,21,24,.72);color:#fff;backdrop-filter:blur(6px)}
+.dcard .m-status{background:var(--surface-2);color:var(--ink-2)}
+.dcard .m-status.b-new{background:color-mix(in oklab,var(--badge-teal) 16%,var(--surface));color:var(--ink)}
+.m-star{position:absolute;top:10px;inset-inline-end:10px}
+.m-star .mk{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);color:#62666f;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.m-star .mk.on{color:#c79a00}
+.m-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.m-priceline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.m-price{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.m-delta{font-size:13px;font-weight:700}.m-delta.good{color:var(--up)}.m-delta.bad{color:var(--down)}
+.m-was{font-size:13px;color:var(--muted);text-decoration:line-through}
+.m-addr{font-size:16px;font-weight:600;line-height:1.35}
+.m-facts{font-size:14px;color:var(--ink-2)}
+.m-meta{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:2px 0}
+.m-meta .good{color:var(--up);font-weight:600}.m-meta .bad{color:var(--down);font-weight:600}
+.m-dot{margin:0 6px;opacity:.6}
+.m-note{margin-top:8px;font-size:13px;color:var(--ink-2);background:var(--surface-2);border-radius:8px;padding:8px 10px}
+.m-unhide{margin-top:12px;width:100%;height:40px}
+.d-top{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.m-date{font-size:13px;font-weight:600;color:var(--muted)}
+.mlist{display:flex;flex-direction:column;gap:14px}
+.sortbar{display:flex;align-items:center;gap:10px;margin:-8px 0 16px}
+.hide-phone{display:none}
+@media (max-width:560px){
+  .page{padding-top:24px}
+  .toolbar{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--gutter));padding:2px var(--gutter) 6px;scrollbar-width:none;gap:8px}
+  .toolbar::-webkit-scrollbar{display:none}
+  .toolbar>*{flex-shrink:0}
+  .rule{margin:18px 0}
+  .stats{margin-bottom:24px}
+  .stat{padding:12px 12px}.stat .footnote{font-size:12px}
+  .feed-card{background:none;border:0;box-shadow:none;border-radius:0}
+  .feed-card>.card-head{padding:0 2px 4px}.feed-card>.card-head .caption{display:none}
+  .feed-card .day{padding:18px 2px 10px;border:0}
+  .apt-list .apt-list-head{flex-wrap:wrap;gap:8px}
+  .filter-note{margin:-8px 0 18px}
+}
 .notice{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid color-mix(in oklab,var(--down) 35%,var(--line));border-radius:12px;padding:12px 16px;margin:0 0 24px;box-shadow:var(--shadow)}
 .notice .live-dot{margin-top:8px}
 .demo-bar{background:color-mix(in oklab,var(--badge-gold) 16%,var(--paper));color:var(--ink);text-align:center;font-size:13px;font-weight:600;padding:6px 12px;border-bottom:1px solid color-mix(in oklab,var(--badge-gold) 30%,transparent)}
@@ -405,6 +450,36 @@ const hideTime=l=>Math.max(0,...mids(l).map(i=>+MARKS.hidden[i]||0));
 const favTime=l=>Math.max(0,...mids(l).map(i=>+MARKS.fav[i]||0));
 function setMark(kind,l,val){for(const i of mids(l)){if(val)MARKS[kind][i]=kind==='notes'?val:Date.now();else delete MARKS[kind][i]}saveMarks()}
 const starBtn=l=>`<span class="mk ${isFav(l)?'on':''}" role="button" tabindex="0" data-mark="fav" data-id="${esc(l.id)}" title="${isFav(l)?'הסרה מהמועדפות':'הוספה למועדפות'}">${ic('star',15)}</span>`;
+/* ------------------------------------------------------------------ phone cards
+   On a phone every list shows the same calm card: photo on top (one status label, the star), then price,
+   address, the three basic facts, and one quiet line of context. Everything else lives in the drawer. */
+const MQ=matchMedia('(max-width:560px)');
+const isPhone=()=>MQ.matches;
+try{MQ.addEventListener('change',()=>{if(D)render()})}catch(e){}
+const shortAddr=a=>(a||'').replace(/,\s*חולון$/,'');
+const basicFacts=l=>[l.rooms&&`${l.rooms} חדרים`,l.area&&`${l.area} מ״ר`,(l.floor??'')!==''&&`קומה ${esc(l.floor)}`].filter(Boolean).join(' · ');
+function mcard(l,o={}){
+  const e=o.e;let tag='';
+  if(e){const t=e.type==='price_change'?(e.new_price<e.old_price?'ירד מחיר':'עלה מחיר'):TYPE[e.type];tag=`<span class="m-status b-${e.type}">${t}</span>`}
+  else if(l.status!=='active')tag='<span class="m-status b-removed">ירדה מהפרסום</span>';
+  if(isHidden(l))tag+='<span class="m-status b-active">מוסתרת</span>';
+  let price;
+  if(e&&(e.type==='price_change'||e.type==='relisted')&&e.old_price&&e.new_price){const p=pct(e.old_price,e.new_price);
+    price=`<span class="m-price">${ils(e.new_price)}</span><span class="m-delta ${p<0?'good':'bad'}">${p<0?'▼':'▲'} ${Math.abs(p).toFixed(1)}%</span><span class="m-was">${ils(e.old_price)}</span>`}
+  else if(e&&e.type==='removed')price=`<span class="m-price muted">${ils(e.old_price)}</span><span class="m-was" style="text-decoration:none">מחיר אחרון</span>`;
+  else price=`<span class="m-price">${ils(l.price)}</span>`;
+  const v=vsDeals(l),dom=daysOnMarket(l);
+  const meta=[...(o.meta||[]),
+    (l.sources||[l.source]).map(x=>SRC[x]).join(' + '),
+    dom&&(dom.exact||dom.days>=1)?`${dom.exact?'':'לפחות '}${dom.days} ימים בשוק`:'',
+    v&&Math.abs(v.diff)>=3?`<span class="${v.diff<0?'good':'bad'}">${v.diff<0?'זולה':'יקרה'} ${Math.abs(v.diff).toFixed(0)}% מהעסקאות</span>`:'',
+    noteOf(l)?'יש הערה':''].filter(Boolean).join('<span class="m-dot">·</span>');
+  return `<article class="mcard apt-card${o.cls?' '+o.cls:''}" data-id="${esc(l.id)}" role="button" tabindex="0">
+    <div class="m-media">${l.image?`<img src="${esc(l.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="m-noimg">${NO_PHOTO_SVG}<span>לנכס זה לא פורסמו תמונות</span></div>`}
+      ${tag?`<div class="m-tags">${tag}</div>`:''}<span class="m-star">${starBtn(l)}</span></div>
+    <div class="m-body"><div class="m-priceline">${price}</div><div class="m-addr">${esc(shortAddr(l.address))}</div>
+      <div class="m-facts">${basicFacts(l)}</div>${meta?`<div class="m-meta">${meta}</div>`:''}${o.extra||''}</div></article>`;
+}
 const markTags=l=>(noteOf(l)?` <span class="note-chip" title="${esc(noteOf(l))}">הערה</span>`:'')+(isHidden(l)?' <span class="badge b-active">מוסתרת</span>':'');
 document.addEventListener('click',e=>{const b=e.target.closest('.mk');if(!b)return;e.preventDefault();e.stopPropagation();
   const l=byId[b.dataset.id];if(!l)return;const kind=b.dataset.mark;setMark(kind,l,!(kind==='fav'?isFav(l):isHidden(l)));
@@ -594,6 +669,12 @@ function priceCell(e,l){
 function feedRows(rows){
   if(!rows.length)return '';
   let html='',last='';
+  if(isPhone()){
+    for(const r of rows){const l=byId[r.id];if(!l)continue;const d=dayLabel(r.ts);
+      if(d!==last){html+=`${last?'</div>':''}<div class="day kicker">${d}</div><div class="mlist">`;last=d}
+      html+=mcard(l,{e:r,meta:[timeLabel(r.ts)]})}
+    return html+(last?'</div>':'');
+  }
   for(const r of rows){
     const l=byId[r.id];if(!l)continue;
     const d=dayLabel(r.ts);
@@ -653,7 +734,7 @@ function pageOverview(type){
   const body=rows.length?feedRows(rows):baseline?emptyState('המעקב התחיל','כל הדירות שנמצאו בבדיקה הראשונה נשמרו כנקודת התחלה. מעכשיו כל שינוי יופיע כאן.')
     :emptyState('אין שינויים בטווח הזה',`אפשר להרחיב את טווח הזמן או לעבור ל<button class="linkbtn" onclick="location.hash='#/active'">דירות הפעילות</button>.`);
   $('#page').innerHTML=header(kicker,title,dek)+toolbar()+(type?'':statStrip(evs))+
-    `<div class="cols"><section class="card"><div class="card-head"><div><div class="kicker">${type?ROUTES[type].label:'פיד שינויים'}</div><div class="headline">לפי סדר הזמן</div></div><span class="caption muted">לחיצה פותחת את פרטי הדירה</span></div>${body}</section>
+    `<div class="cols"><section class="card feed-card"><div class="card-head"><div><div class="kicker">${type?ROUTES[type].label:'פיד שינויים'}</div><div class="headline">לפי סדר הזמן</div></div><span class="caption muted">לחיצה פותחת את פרטי הדירה</span></div>${body}</section>
      <div class="sticky">${mapCard()}</div></div>`;
   bindToolbar();bindRows();
   drawMap(rows.map(e=>({l:byId[e.id],type:e.type})));
@@ -666,6 +747,16 @@ function pageActive(){
   const cols=[['address','כתובת'],['rooms','חדרים'],['area','מ״ר'],['floor','קומה'],['price','מחיר'],['ppm','₪ למ״ר'],['vs','מול עסקאות'],['dom','ימים בשוק']];
   const prices=act.map(l=>l.price).filter(Boolean);
   const dek=act.length?`טווח מחירים ${ils(Math.min(...prices))} עד ${ils(Math.max(...prices))}. "מול עסקאות" משווה את המחיר לחציון העסקאות בשכונה עם אותו מספר חדרים. "+" בימים בשוק: ידוע רק מתחילת המעקב. לחיצה על כותרת עמודה ממיינת.`:'';
+  if(isPhone()){
+    const SORTS=[['price','מחיר'],['dom','ימים בשוק'],['vs','מול עסקאות'],['first_seen','חדשות']];
+    const sk=SORTS.some(x=>x[0]===k)?k:'first_seen';
+    $('#page').innerHTML=header('דירות פעילות',`${act.length} דירות בשוק עכשיו`,'')+toolbar({range:false})+
+      `<div class="sortbar"><span class="tb-label">מיון</span>${seg('msort',SORTS,sk)}</div><div class="mlist">${act.map(l=>mcard(l)).join('')}</div>`+
+      (act.length?'':`<section class="card">${emptyState('אין דירות שמתאימות לסינון','אפשר לשנות את מספר החדרים או את המחיר.')}</section>`);
+    bindToolbar();bindRows();
+    document.querySelectorAll('#msort button').forEach(b=>b.onclick=()=>{const c=b.dataset.v;st.sort={k:c,d:c==='price'||c==='vs'?1:-1};render()});
+    return;
+  }
   $('#page').innerHTML=header('דירות פעילות',`${act.length} דירות בשוק עכשיו`,dek)+toolbar({range:false})+
     `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(([c,l])=>`<th data-k="${c}" ${k===c?`aria-sort="${d>0?'ascending':'descending'}"`:''}>${l} <span class="arr">${k===c?(d>0?'▲':'▼'):'▼'}</span></th>`).join('')}</tr></thead>
     <tbody>${act.map(l=>`<tr data-id="${esc(l.id)}"><td>${starBtn(l)} <b>${esc(l.address)}</b>${srcTag(l)}${pendingTag(l)}${markTags(l)}${l.relist_of?' <span class="badge b-relisted">פורסמה מחדש</span>':''}</td><td><span class="num">${l.rooms??'—'}</span></td><td><span class="num">${l.area??'—'}</span></td>
@@ -686,7 +777,7 @@ function pageMap(){
   const apts=allApts.filter(ring).sort((a,b)=>((last[b.id]?.ts||'')).localeCompare(last[a.id]?.ts||'')||(a.price||9e9)-(b.price||9e9));
   const removed=evs.filter(e=>e.type==='removed').map(e=>byId[e.id]).filter(l=>l&&ring(l));
   const pts=[...apts.map(l=>({l,type:last[l.id]?.type||'active'})),...removed.map(l=>({l,type:'removed'}))];
-  const card=l=>{const e=last[l.id];return `<button class="apt-card" data-id="${esc(l.id)}">
+  const card=l=>{const e=last[l.id];if(isPhone())return mcard(l,{e});return `<button class="apt-card" data-id="${esc(l.id)}">
     ${thumbHtml(l)}
     <div style="min-width:0"><div class="row-top">${starBtn(l)}${e?`<span class="badge b-${e.type}">${TYPE[e.type]}</span>`:''}<span class="addr">${esc(l.address)}</span>${srcTag(l)}${pendingTag(l)}${markTags(l)}</div>
       <div class="price-line">${e&&(e.type==='price_change'||e.type==='relisted')?priceCell(e,l).replace('<div class="price">','<span class="price">').replace('</div><div>','</span><span>').replace(/<\/div>$/,'</span>'):`<span class="price">${ils(l.price)}</span>`}${vsTag(l)}</div>
@@ -825,12 +916,19 @@ function pageDeals(){
       ${fig('--badge-cyan',medPpm?ilsShort(medPpm):'—','לפי השטח הרשום (נטו)','₪ למ״ר חציוני')}
       ${fig('--badge-teal',weekNew.length,weekNew.length?'נכנסו בבדיקות היומיות':'אין חדשות השבוע','דווחו בשבוע האחרון')}</div>`+
     `<p class="filter-note">המספרים, שני הגרפים והטבלה מציגים <b>${lbl}</b>. התקופה (${DEAL_PERIODS.find(p=>p[0]===st.dealMonths)[1]}) חלה על המספרים ועל הטבלה; הגרפים תמיד מציגים 24 חודשים.</p>`+
-    dealsChart()+trendChart()+`<section class="card"><div class="card-head"><div><div class="kicker">עסקאות · ${lbl} · ${DEAL_PERIODS.find(p=>p[0]===st.dealMonths)[1]}</div><div class="headline">מהחדשה לישנה, לפי תאריך העסקה</div></div><span class="caption muted">לחיצה על שורה מסומנת פותחת את הדירה המתאימה במעקב</span></div>
-     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>תאריך</th><th>כתובת</th><th>חדרים</th><th>מ״ר</th><th>קומה</th><th>מחיר</th><th>₪ למ״ר</th><th>מאז המכירה הקודמת</th></tr></thead><tbody>${rows}</tbody></table></div>
+    dealsChart()+trendChart()+`<section class="card feed-card"><div class="card-head"><div><div class="kicker">עסקאות · ${lbl} · ${DEAL_PERIODS.find(p=>p[0]===st.dealMonths)[1]}</div><div class="headline">מהחדשה לישנה, לפי תאריך העסקה</div></div><span class="caption muted">לחיצה על שורה מסומנת פותחת את הדירה המתאימה במעקב</span></div>
+     ${isPhone()?`<div class="mlist dlist">${all.map(d=>{const l=dealListing(d),isNew=fresh.has(d.key);
+        return `<article class="mcard dcard" ${l?`data-id="${esc(l.id)}" role="button" tabindex="0"`:''}><div class="m-body">
+          <div class="d-top"><span class="m-date">${dateLabel(d.date)}</span>${isNew?'<span class="m-status b-new">דווחה השבוע</span>':''}${l?'<span class="m-status b-active">במעקב</span>':''}</div>
+          <div class="m-priceline"><span class="m-price">${ils(d.price)}</span>${d.nonstandard?'<span class="m-was" style="text-decoration:none">מחיר חריג</span>':''}</div>
+          <div class="m-addr">${d.address?esc(d.address):`בניין חדש · גוש ${esc(d.gush)}`}</div>
+          <div class="m-facts">${[d.rooms&&`${d.rooms} חדרים`,d.sqm&&`${d.sqm} מ״ר`,d.floor_text&&`קומה ${esc(d.floor_text)}`].filter(Boolean).join(' · ')}</div>
+          ${d.sqm&&d.price||d.trend?`<div class="m-meta">${[d.sqm&&d.price?`${ils(d.price/d.sqm)} למ״ר`:'',d.trend?`${esc(d.trend)} מאז המכירה הקודמת`:''].filter(Boolean).join('<span class="m-dot">·</span>')}</div>`:''}</div></article>`}).join('')}</div>`:''}
+     <div class="tbl-wrap${isPhone()?' hide-phone':''}"><table class="tbl"><thead><tr><th>תאריך</th><th>כתובת</th><th>חדרים</th><th>מ״ר</th><th>קומה</th><th>מחיר</th><th>₪ למ״ר</th><th>מאז המכירה הקודמת</th></tr></thead><tbody>${rows}</tbody></table></div>
      ${all.length?'':emptyState('אין עסקאות שמתאימות לסינון','אפשר להאריך את התקופה או לבחור יותר חדרים.')}</section>`;
   document.querySelectorAll('#drm button').forEach(b=>b.onclick=()=>{st.dealRooms=b.dataset.v;render()});
   document.querySelectorAll('#dper button').forEach(b=>b.onclick=()=>{st.dealMonths=+b.dataset.v;render()});
-  document.querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>openDrawer(tr.dataset.id));
+  document.querySelectorAll('tr[data-id], .dcard[data-id]').forEach(tr=>tr.onclick=()=>openDrawer(tr.dataset.id));
 }
 /* ================================================================== insights
    Days on market: from the first publication the sites report (Madlan's first seen / its price history,
@@ -868,7 +966,7 @@ const vsTag=l=>{const v=vsDeals(l);if(!v)return '';const a=Math.abs(v.diff).toFi
   return v.diff<0?` <span class="vs vs-low" title="${tip}">זולה ב-${a}% מהעסקאות</span>`:` <span class="vs vs-high" title="${tip}">יקרה ב-${a}% מהעסקאות</span>`};
 function pageHidden(){
   const hid=D.listings.filter(isHidden).sort((a,b)=>hideTime(b)-hideTime(a));
-  const card=l=>`<div class="apt-card hid-card" data-id="${esc(l.id)}" role="button" tabindex="0">${thumbHtml(l)}
+  const card=l=>isPhone()?mcard(l,{cls:'hid-card',extra:`<button class="btn unhide m-unhide" data-unhide="${esc(l.id)}">${ic('eye',14)} החזרה לרשימות</button>`}):`<div class="apt-card hid-card" data-id="${esc(l.id)}" role="button" tabindex="0">${thumbHtml(l)}
     <div style="min-width:0"><div class="row-top"><span class="addr">${esc(l.address)}</span>${srcTag(l)}${l.status!=='active'?' <span class="badge b-removed">ירדה מהפרסום</span>':''}</div>
       <div class="price-line"><span class="price">${ils(l.price)}</span>${vsTag(l)}</div><div class="facts">${factsLine(l)}</div>
       <div class="caption muted">הוסתרה ${hideTime(l)?sinceLabel(new Date(hideTime(l)).toISOString()):''}</div></div>
@@ -884,7 +982,7 @@ function pageHidden(){
 function pageFavorites(){
   const favs=D.listings.filter(l=>isFav(l)&&(st.showHidden||!isHidden(l))).sort((a,b)=>favTime(b)-favTime(a));
   const act=favs.filter(l=>l.status==='active'),gone=favs.filter(l=>l.status!=='active');
-  const card=l=>`<button class="apt-card ${l.status!=='active'?'gone':''}" data-id="${esc(l.id)}">${thumbHtml(l)}
+  const card=l=>isPhone()?mcard(l,{cls:l.status!=='active'?'gone':'',extra:noteOf(l)?`<div class="m-note">“${esc(noteOf(l))}”</div>`:''}):`<button class="apt-card ${l.status!=='active'?'gone':''}" data-id="${esc(l.id)}">${thumbHtml(l)}
     <div style="min-width:0"><div class="row-top">${starBtn(l)}<span class="addr">${esc(l.address)}</span>${srcTag(l)}${l.status!=='active'?' <span class="badge b-removed">ירדה מהפרסום</span>':''}${markTags(l)}</div>
       <div class="price-line"><span class="price">${ils(l.price)}</span>${vsTag(l)}</div><div class="facts">${factsLine(l)}</div>
       ${noteOf(l)?`<div class="note-line">“${esc(noteOf(l))}”</div>`:''}</div></button>`;
