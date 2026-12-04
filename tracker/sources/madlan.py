@@ -1,5 +1,6 @@
-"""Madlan source: reads the server-rendered search results for configured neighbourhoods."""
+"""Madlan source: reads the server-rendered search results for configured neighbourhoods (core every run, nearby on rotation)."""
 import json
+import random
 import re
 import time
 import urllib.error
@@ -85,30 +86,66 @@ def _normalize(b):
     }
 
 
-def fetch(cfg, log=print):
-    """Reads each configured neighbourhood search (a few pages each). Returns (listings, total_reported)."""
-    out, seen, total = [], set(), 0
-    for slug_raw in cfg["neighbourhood_slugs"]:
-        slug = urllib.parse.quote(slug_raw)
-        hood_total = None
-        for page in range(1, cfg.get("max_pages", 6) + 1):
-            if page > 1:
-                time.sleep(cfg.get("delay_seconds", 8))
-            url = f"https://www.madlan.co.il/for-sale/{slug}" + (f"?page={page}" if page > 1 else "")
-            state = _ssr_state(_fetch(url))
-            data = (((state.get("reduxInitialState") or {}).get("domainData") or {}).get("searchList") or {}).get("data") or {}
-            res = data.get("searchPoiV2") or {}
-            if hood_total is None:
-                hood_total = res.get("total") or 0
-                total += hood_total
-            pois = res.get("poi") or []
-            fresh = [p for p in pois if p.get("id") not in seen]
-            for p in fresh:
-                seen.add(p.get("id"))
-                if p.get("__typename") == "Bulletin" and p.get("dealType") == "unitBuy":
-                    out.append(_normalize(p))
-            log(f"  madlan {slug_raw} p{page}: {len(pois)} results, {len(fresh)} unseen")
-            # stop when the page is empty, repeats, or we've covered the reported total
-            if not fresh or len(pois) < 50 or page * 50 >= hood_total:
-                break
-    return out, total
+def _read_slug(slug_raw, cfg, seen, out, log, pause):
+    """Reads one neighbourhood search, page by page. Returns (pages read, total reported)."""
+    slug = urllib.parse.quote(slug_raw)
+    hood_total, prev_ids, pages = None, None, 0
+    for page in range(1, cfg.get("max_pages", 6) + 1):
+        pause()
+        url = f"https://www.madlan.co.il/for-sale/{slug}" + (f"?page={page}" if page > 1 else "")
+        state = _ssr_state(_fetch(url))
+        pages += 1
+        data = (((state.get("reduxInitialState") or {}).get("domainData") or {}).get("searchList") or {}).get("data") or {}
+        res = data.get("searchPoiV2") or {}
+        if hood_total is None:
+            hood_total = res.get("total") or 0
+        pois = res.get("poi") or []
+        ids = [p.get("id") for p in pois]
+        fresh = 0
+        for p in pois:
+            if p.get("id") in seen:
+                continue
+            seen.add(p.get("id"))
+            if p.get("__typename") == "Bulletin" and p.get("dealType") == "unitBuy":
+                item = _normalize(p)
+                item["via"] = slug_raw
+                out.append(item)
+                fresh += 1
+        log(f"  madlan {slug_raw} p{page}: {len(pois)} results, {fresh} new to this run")
+        # stop when the page is empty, short, repeats the previous one, or the reported total is covered
+        if not pois or len(pois) < 50 or ids == prev_ids or page * 50 >= hood_total:
+            break
+        prev_ids = ids
+    return pages, hood_total or 0
+
+
+def fetch(cfg, log=print, core=None, nearby=None, budget=10):
+    """Reads the core neighbourhood pages, then nearby ones in the given order until `budget` nearby pages
+    have been read. Waits an irregular interval before every request. Any block (403/429) stops the run.
+
+    Returns (listings, total_reported, pages_read) where pages_read = [{"slug", "pages"}] for every
+    neighbourhood that was read completely."""
+    core = list(core if core is not None else cfg.get("neighbourhood_slugs", []))
+    nearby = list(nearby or [])
+    delay, jitter = cfg.get("delay_seconds", 12), cfg.get("delay_jitter", 4)
+    first = [True]
+
+    def pause():
+        if not first[0]:
+            time.sleep(max(2.0, delay + random.uniform(-jitter, jitter)))
+        first[0] = False
+
+    out, seen, total, read, used = [], set(), 0, [], 0
+    for slug in core:
+        pages, t = _read_slug(slug, cfg, seen, out, log, pause)
+        read.append({"slug": slug, "pages": pages})
+        total += t
+    for slug in nearby:
+        if used >= budget:
+            break
+        pages, t = _read_slug(slug, cfg, seen, out, log, pause)
+        read.append({"slug": slug, "pages": pages})
+        used += pages
+        total += t
+    log(f"  madlan: {sum(r['pages'] for r in read)} pages from {len(read)} neighbourhoods")
+    return out, total, read

@@ -286,8 +286,12 @@ function dayLabel(s){const d=dt(s),t=new Date(),y=new Date(Date.now()-864e5);
 const timeLabel=s=>dt(s).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
 const dateLabel=s=>dt(s).toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'2-digit'});
 const sinceLabel=s=>{const h=(Date.now()-dt(s))/36e5;return h<1?'לפני פחות משעה':h<24?`לפני ${Math.round(h)} שעות`:`לפני ${Math.round(h/24)} ימים`};
-const passes=l=>!!l&&(!st.rooms||(l.rooms||0)>=+st.rooms)&&(!st.maxPrice||(l.price||0)<=+st.maxPrice)&&
-  (!st.q||(l.address||'').includes(st.q)||(l.street||'').includes(st.q));
+// the configured room range applies everywhere; the toolbar narrows within it
+const roomRange=()=>{const d=(D&&D.display)||{};return [d.rooms_min??0,d.rooms_max??99]};
+const ROOM_SPLITS={'':l=>true,'4':l=>l.rooms<5,'5':l=>l.rooms>=5};
+const passes=l=>{if(!l)return false;const [lo,hi]=roomRange(),r=l.rooms??0;
+  return r>=lo&&r<=hi&&(ROOM_SPLITS[st.rooms]||ROOM_SPLITS[''])(l)&&(!st.maxPrice||(l.price||0)<=+st.maxPrice)&&
+  (!st.q||(l.address||'').includes(st.q)||(l.street||'').includes(st.q));};
 const factsLine=l=>[l.rooms&&`${l.rooms} חד׳`,l.area&&`<span class="num">${l.area}</span> מ״ר`,(l.floor??'')!==''&&`קומה ${esc(l.floor)}`,
   l.price&&l.area&&`${ils(l.price/l.area)} למ״ר`].filter(Boolean).join(' · ');
 const pct=(a,b)=>((b-a)/a*100);
@@ -375,7 +379,7 @@ function header(kicker,title,dek){
 function seg(id,opts,val){return `<div class="seg" role="tablist" id="${id}">${opts.map(([v,l])=>`<button role="tab" data-v="${v}" aria-selected="${String(v)===String(val)}">${l}</button>`).join('')}</div>`}
 function toolbar({range=true}={}){
   return `<div class="toolbar">${range?seg('rng',RANGES,st.days):''}
-    ${seg('rms',[['','כל הדירות'],['3','3+ חד׳'],['4','4+ חד׳'],['5','5+ חד׳']],st.rooms)}
+    ${seg('rms',[['',(()=>{const[lo,hi]=roomRange();return hi<99?`${lo}–${hi} חד׳`:'כל הדירות'})()],['4','4–4.5 חד׳'],['5','5 חד׳']],st.rooms)}
     <label class="field">עד ₪<input id="mx" type="number" inputmode="numeric" step="50000" placeholder="${D&&D.max_price?D.max_price.toLocaleString('he-IL'):'מחיר'}" value="${esc(st.maxPrice)}"></label></div>`;
 }
 function bindToolbar(){
@@ -499,10 +503,11 @@ function pageSettings(){
   $('#page').innerHTML=header('הגדרות חיפוש','מה המעקב בודק','ההגדרות נשמרות בקובץ <span class="num">config.json</span> ב-GitHub. שינוי שם נכנס לתוקף בבדיקה הבאה.')+
    `<div class="cols"><section class="card"><div class="card-head"><div><div class="kicker">אזור ומחיר</div><div class="headline">החיפוש</div></div>
      <a class="btn" href="https://github.com/tamirdgani/dira-watch/edit/main/config.json" target="_blank" rel="noopener">${ic('ext',14)} עריכה</a></div>
-     <dl class="dl"><dt>אזור</dt><dd>${esc(D.area_name)}</dd><dt>מרכז</dt><dd>${esc(D.center.label)}</dd>
-     <dt>רדיוס</dt><dd><span class="num">${D.radius_m.toLocaleString('he-IL')}</span> מטר</dd>
+     <dl class="dl"><dt>שם</dt><dd>${esc(D.area_name)}</dd><dt>מרכז</dt><dd>${esc(D.center.label)}</dd>
+     <dt>אזור</dt><dd>כל קריית אילון, ועוד כל דירה עד <span class="num">${D.radius_m.toLocaleString('he-IL')}</span> מטר מבית הספר</dd>
      <dt>מחיר מקסימלי</dt><dd>${D.max_price?ils(D.max_price):'ללא הגבלה'}</dd>
-     <dt>מקור</dt><dd>מדלן, עמוד השכונה</dd><dt>תדירות</dt><dd>פעמיים ביום</dd>
+     <dt>חדרים בתצוגה</dt><dd>${(()=>{const[lo,hi]=roomRange();return hi<99?`${lo} עד ${hi} (המעקב שומר את כל הדירות)`:'הכל'})()}</dd>
+     <dt>מקור</dt><dd>מדלן: קריית אילון בכל בדיקה${(D.pages_config?.nearby||[]).length?`, ועוד ${D.pages_config.nearby.length} ${D.pages_config.nearby.length===1?'שכונה סמוכה':'שכונות סמוכות'} בסבב`:''}</dd><dt>תדירות</dt><dd>פעמיים ביום</dd>
      <dt>מודעה נמחקה</dt><dd>אחרי שתי בדיקות רצופות שבהן לא הופיעה</dd></dl></section>
     <section class="card"><div class="card-head"><div><div class="kicker">היסטוריה</div><div class="headline">בדיקות אחרונות</div></div></div>
      <div class="tbl-wrap"><table class="tbl" style="cursor:default"><thead><tr><th>מתי</th><th>תוצאה</th><th>מודעות</th><th>שינויים</th></tr></thead><tbody>

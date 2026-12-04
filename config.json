@@ -5,8 +5,12 @@
     "lng": 34.7772942,
     "label": "בי\"ס אריאל שרון"
   },
-  "radius_m": 1200,
+  "radius_m": 300,
   "max_price": 3100000,
+  "display": {
+    "rooms_min": 4,
+    "rooms_max": 5
+  },
   "neighbourhood_keywords": [
     "אילון"
   ],
@@ -17,10 +21,15 @@
         "שכונה-קרית-אילון-חולון-ישראל"
       ],
       "max_pages": 6,
-      "delay_seconds": 8
+      "delay_seconds": 12,
+      "nearby_slugs": [
+        "שכונה-שדרת-המגדלים-חולון-ישראל"
+      ],
+      "nearby_pages_per_run": 3,
+      "delay_jitter": 4
     }
   },
   "removal_after_missed_runs": 2,
   "min_healthy_ratio": 0.6,
-  "note": "להוספת שכונות סמוכות: הוסיפו את ה-slug מכתובת העמוד במדלן לרשימה neighbourhood_slugs. מודעות מחוץ לשכונה נכללות רק אם הן בתוך radius_m מבית הספר."
+  "note": "אזור: כל קריית אילון (neighbourhood_keywords) ועוד כל דירה עד radius_m מבית הספר. neighbourhood_slugs נבדקות בכל בדיקה; nearby_slugs בסבב, עד nearby_pages_per_run עמודים. max_price מגביל מודעות חדשות. display.rooms_min/max מסנן רק את מה שמוצג בדשבורד; המעקב שומר את כל הדירות."
 }

@@ -81,27 +81,40 @@ def find_previous_ad(item, listings):
     return best
 
 
-def process_source(name, fetched, state, cfg, ts, log):
+def process_source(name, fetched, state, cfg, ts, log, visited=None, new_slugs=(), core_slug=None):
+    """Diffs one source's results against the stored state.
+
+    visited:   the search pages fully read this run. A listing counts as missing only when every page that
+               ever returned it was read this run (neighbourhoods are checked on rotation).
+    new_slugs: pages read for the first time; listings found only there are a starting point, not "new".
+    """
     listings, events = state["listings"], state["events"]
     baseline = not any(l["source"] == name for l in listings.values())
-    prev_active = [l for l in listings.values() if l["source"] == name and l["status"] == "active"]
-    healthy = baseline or len(fetched) >= cfg.get("min_healthy_ratio", 0.6) * len(prev_active)
+    visited = set(visited or [])
+    via_of = lambda l: set(l.get("via") or ([core_slug] if core_slug else []))
+    relevant = [l for l in listings.values() if l["source"] == name and l["status"] == "active"
+                and (not visited or via_of(l) <= visited)]
+    fetched_ids = {i["id"] for i in fetched}
+    seen_relevant = sum(1 for l in relevant if l["id"] in fetched_ids)
+    healthy = baseline or not relevant or seen_relevant >= cfg.get("min_healthy_ratio", 0.6) * len(relevant)
     if not healthy:
-        log(f"  {name}: only {len(fetched)} listings vs {len(prev_active)} active - skipping removals this run")
+        log(f"  {name}: only {seen_relevant} of {len(relevant)} expected listings returned - skipping removals this run")
 
-    seen_ids = set()
     for item in fetched:
-        seen_ids.add(item["id"])
         cur = listings.get(item["id"])
+        via = item.get("via")
         if cur is None:
             hist = [{"date": h["date"], "price": h["price"], "by": "source", "event": h.get("event")}
                     for h in item.get("source_history", []) if h.get("date")]
             if not hist or hist[-1]["price"] != item["price"]:
                 hist.append({"date": ts, "price": item["price"], "by": "tracker"})
+            first_look = baseline or (via in new_slugs)
             rec = {k: item.get(k) for k in TRACKED_FIELDS}
             rec.update(id=item["id"], source=name, price=item["price"], status="active", first_seen=ts,
-                       last_seen=ts, missed=0, price_history=hist, baseline=baseline)
-            if not baseline:
+                       last_seen=ts, missed=0, price_history=hist, baseline=first_look)
+            if via:
+                rec["via"] = [via]
+            if not first_look:
                 prev = find_previous_ad(item, listings)
                 if prev and prev.get("price") and prev["price"] != item["price"]:
                     rec["relist_of"] = prev["id"]
@@ -115,6 +128,8 @@ def process_source(name, fetched, state, cfg, ts, log):
         for k in TRACKED_FIELDS:
             if item.get(k) is not None:
                 cur[k] = item[k]
+        if via:
+            cur["via"] = sorted(via_of(cur) | {via})
         cur["last_seen"], cur["missed"] = ts, 0
         if cur["status"] == "removed":
             cur["status"] = "active"
@@ -127,14 +142,24 @@ def process_source(name, fetched, state, cfg, ts, log):
         cur["price"] = item["price"] or cur.get("price")
 
     if healthy:
-        for l in prev_active:
-            if l["id"] in seen_ids:
+        for l in relevant:
+            if l["id"] in fetched_ids:
                 continue
             l["missed"] = l.get("missed", 0) + 1
             if l["missed"] >= cfg.get("removal_after_missed_runs", 2):
                 l["status"], l["removed_at"] = "removed", ts
                 events.append(dict(ts=ts, type="removed", id=l["id"], old_price=l.get("price")))
     return healthy
+
+
+def plan_pages(scfg, meta, log):
+    """Which neighbourhood pages to read this run: the core ones always, then nearby ones on rotation,
+    least recently read first, within a page budget."""
+    core = list(scfg.get("neighbourhood_slugs", []))
+    nearby = [n for n in scfg.get("nearby_slugs", []) if n not in core]
+    visits = meta.setdefault("page_visits", {})
+    order = sorted(nearby, key=lambda n: visits.get(n, {}).get("seq", -1))  # never read first, then oldest read
+    return core, order
 
 
 HISTORY_MERGE_HOURS = 6      # price edits this close together are one change (typo fixes, quick re-edits)
@@ -194,11 +219,25 @@ def export_dashboard(state, cfg):
         "center": cfg["center"],
         "radius_m": cfg["radius_m"],
         "max_price": cfg.get("max_price"),
+        "display": cfg.get("display", {}),
+        "page_visits": state["meta"].get("page_visits", {}),
+        "pages_config": {"core": cfg["sources"].get("madlan", {}).get("neighbourhood_slugs", []), "nearby": cfg["sources"].get("madlan", {}).get("nearby_slugs", [])},
         "runs": state["meta"]["runs"][-60:],
         "listings": list(listings.values()),
         "events": state["events"][-3000:],
     }
     save_json(DASH, out, compact=True)
+
+
+def prune_out_of_area(state, cfg):
+    """Drops listings (and their events) that fall outside the configured area, e.g. after the radius
+    shrinks, so they are not later reported as removed."""
+    gone = {k for k, l in state["listings"].items() if not in_area(l, cfg)}
+    for k in gone:
+        del state["listings"][k]
+    if gone:
+        state["events"] = [e for e in state["events"] if e["id"] not in gone]
+    return len(gone)
 
 
 def main():
@@ -207,27 +246,45 @@ def main():
     state = load_json(STATE, {"listings": {}, "events": [], "meta": {"runs": []}})
     ts = now_iso()
     run = {"ts": ts, "sources": {}}
+    pruned = prune_out_of_area(state, cfg)
+    if pruned:
+        log(f"area: {pruned} tracked listings are outside the configured area now - removed from tracking")
     any_ok = False
     for name, scfg in cfg["sources"].items():
         if not scfg.get("enabled") or name not in SOURCES:
             continue
         log(f"[{name}] fetching...")
+        meta = state["meta"]
+        visits = meta.setdefault("page_visits", {})
+        core = list(scfg.get("neighbourhood_slugs", []))
+        if not visits and state["listings"]:
+            # state from before rotation existed: the core pages were already being read
+            visits.update({c: {"ts": meta.get("last_run", ts), "pages": 0, "found": 0} for c in core})
+        core, nearby = plan_pages(scfg, meta, log)
         try:
-            items, total = SOURCES[name].fetch(scfg, log=log)
+            items, total, read = SOURCES[name].fetch(scfg, log=log, core=core, nearby=nearby,
+                                                     budget=scfg.get("nearby_pages_per_run", 10))
         except Exception as e:
             log(f"[{name}] FAILED: {e}")
             run["sources"][name] = {"ok": False, "error": str(e)[:300]}
             continue
+        new_slugs = {r["slug"] for r in read if r["slug"] not in visits}
         max_price = cfg.get("max_price")
         # New listings must be within the price limit; listings already tracked stay tracked even if
         # their price rises above it, so a price increase is reported as a change, not a removal.
         area_items = [i for i in items if in_area(i, cfg) and
                       (not max_price or (i.get("price") or 0) <= max_price or i["id"] in state["listings"])]
         n_events = len(state["events"])
-        healthy = process_source(name, area_items, state, cfg, ts, log)
+        healthy = process_source(name, area_items, state, cfg, ts, log, visited={r["slug"] for r in read},
+                                 new_slugs=new_slugs, core_slug=core[0] if core else None)
+        for r in read:
+            meta["visit_seq"] = meta.get("visit_seq", 0) + 1
+            visits[r["slug"]] = {"ts": ts, "seq": meta["visit_seq"], "pages": r["pages"],
+                                 "found": sum(1 for i in area_items if i.get("via") == r["slug"])}
         new_events = state["events"][n_events:]
         run["sources"][name] = {"ok": True, "healthy": healthy, "fetched": len(items), "total_reported": total,
-                                "in_area": len(area_items), "events": len(new_events)}
+                                "in_area": len(area_items), "events": len(new_events),
+                                "pages": [r["slug"] for r in read]}
         log(f"[{name}] {len(items)} fetched, {len(area_items)} in area, {len(new_events)} events")
         any_ok = True
     backfilled = backfill_from_history(state)
