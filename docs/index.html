@@ -295,7 +295,7 @@ const required=()=>st.req??(((D&&D.display)||{}).require||[]);
 const amenOk=l=>{const r=required();if(!r.length)return true;if(!l.details)return true; /* not checked yet: shown, tagged */return r.every(k=>AMEN[k].ok(l.details))};
 const pendingTag=l=>required().length&&!l.details?' <span class="badge b-active" title="עוד לא נבדק אם יש מעלית, חניה וממ״ד. נבדק בבדיקות הקרובות.">טרם נבדק</span>':'';
 const SRC={madlan:'מדלן',yad2:'יד2'};
-const srcTag=l=>` <span class="src src-${esc(l.source)}">${SRC[l.source]||esc(l.source)}</span>`;
+const srcTag=l=>' '+(l.sources||[l.source]).map(x=>`<span class="src src-${esc(x)}" title="${(l.sources||[]).length>1?'הדירה מפורסמת באתרים: '+l.sources.map(y=>SRC[y]).join(' ו'):''}">${SRC[x]||esc(x)}</span>`).join('');
 const ROOM_SPLITS={'':l=>true,'4':l=>l.rooms<5,'5':l=>l.rooms>=5};
 const passes=l=>{if(!l)return false;const [lo,hi]=roomRange(),r=l.rooms??0;
   return r>=lo&&r<=hi&&amenOk(l)&&(ROOM_SPLITS[st.rooms]||ROOM_SPLITS[''])(l)&&(!st.maxPrice||(l.price||0)<=+st.maxPrice)&&
@@ -304,12 +304,64 @@ const factsLine=l=>[l.rooms&&`${l.rooms} חד׳`,l.area&&`<span class="num">${l.
   l.price&&l.area&&`${ils(l.price/l.area)} למ״ר`].filter(Boolean).join(' · ');
 const pct=(a,b)=>((b-a)/a*100);
 
+/* ================================================================== one apartment, several ads
+   The tracker groups ads of the same apartment (on Madlan and Yad2, or posted twice). Here each group
+   becomes one apartment: shown once, with every site it is on, and its events deduplicated. */
+const SRC_ORDER=['madlan','yad2'];
+function mergeApartments(){
+  D.rawListings=D.listings;D.rawEvents=D.events;
+  const groups={};
+  for(const l of D.listings)(groups[l.group||l.id]??=[]).push(l);
+  const apts=[];
+  for(const [gid,ms] of Object.entries(groups)){
+    const act=ms.filter(m=>m.status==='active');
+    const pool=act.length?act:ms;
+    // the ad that represents the apartment: an active one, with a full address, Madlan first (precise location)
+    const rep=[...pool].sort((a,b)=>(!!b.street_number-!!a.street_number)||(SRC_ORDER.indexOf(a.source)-SRC_ORDER.indexOf(b.source)))[0];
+    const det={};
+    for(const m of ms)if(m.details)for(const k of ['elevator','parking','secure_room','renovated']){
+      const v=m.details[k];if(v===true||(typeof v==='number'&&v>0))det[k]=v;else if(!(k in det)&&v!=null)det[k]=v;}
+    const hist=ms.flatMap(m=>(m.price_history||[]).map(h=>({...h,src:m.source})))
+      .sort((a,b)=>a.date.localeCompare(b.date))
+      .filter((h,i,a)=>!(i&&a[i-1].price===h.price&&Math.abs(dt(h.date)-dt(a[i-1].date))<864e5*2));
+    const apt={...rep,id:gid,members:ms,status:act.length?'active':'removed',
+      sources:[...new Set(ms.map(m=>m.source))].sort((a,b)=>SRC_ORDER.indexOf(a)-SRC_ORDER.indexOf(b)),
+      image:rep.image||ms.find(m=>m.image)?.image||null,details:ms.some(m=>m.details)?det:null,price_history:hist,
+      first_seen:ms.map(m=>m.first_seen).sort()[0],baseline:ms.every(m=>m.baseline),
+      source_first_seen:ms.map(m=>m.source_first_seen).filter(Boolean).sort()[0]||null};
+    apts.push(apt);
+    for(const m of ms)byId[m.id]=apt;
+    byId[gid]=apt;
+  }
+  D.listings=apts;
+  // events: re-point to the apartment, drop what only repeats another ad of the same apartment
+  const seen=new Set(),out=[];
+  for(const e of [...D.rawEvents].sort((a,b)=>a.ts.localeCompare(b.ts))){
+    const apt=byId[e.id];if(!apt)continue;
+    const x={...e,id:apt.id,member:e.id,src:(D.rawListings.find(l=>l.id===e.id)||{}).source};
+    if(e.prev_id&&byId[e.prev_id])x.prev_id=byId[e.prev_id].id;
+    if(x.type==='new'){
+      // the apartment was already known from another ad: "also on Yad2" is not a new apartment
+      if(seen.has(apt.id+'|new')||apt.members.some(m=>m.id!==e.id&&m.first_seen&&dt(m.first_seen)<dt(e.ts)-36e5))continue;
+      seen.add(apt.id+'|new');
+    } else if(x.type==='removed'){
+      if(apt.status==='active')continue;              // still listed on another site
+      if(apt.members.some(m=>m.status==='removed'&&m.removed_at>e.ts))continue;  // the last ad to go is the removal
+    } else if(x.type==='price_change'){
+      const k=apt.id+'|pc|'+x.new_price;
+      const prev=out.find(o=>o.id===apt.id&&o.type==='price_change'&&o.new_price===x.new_price&&Math.abs(dt(o.ts)-dt(x.ts))<3*864e5);
+      if(prev){prev.srcs=[...new Set([...(prev.srcs||[prev.src]),x.src])];continue}
+    }
+    out.push(x);
+  }
+  D.events=out;
+}
 function eventsInRange(){const since=Date.now()-st.days*864e5;return D.events.filter(e=>dt(e.ts)>=since&&passes(byId[e.id]))}
 const activeListings=()=>D.listings.filter(l=>l.status==='active'&&passes(l));
 
 /* ================================================================== boot */
 const src=DEMO?'demo-data.json':'data.json';
-fetch(src+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;D.listings.forEach(l=>byId[l.id]=l);boot()})
+fetch(src+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;mergeApartments();boot()})
   .catch(()=>{D=null;boot()});
 
 function boot(){
@@ -555,10 +607,10 @@ function openDrawer(id){
   const l=byId[id];if(!l)return;st.drawer=id;
   const h=[...l.price_history].sort((a,b)=>a.date.localeCompare(b.date));
   const first=h[0]?.price,chg=first&&l.price&&first!==l.price?pct(first,l.price):null;
-  const prev=l.relist_of&&byId[l.relist_of];
+  const prev=(l.members||[l]).map(m=>m.relist_of&&byId[m.relist_of]).find(p=>p&&p.id!==l.id);
   const evs=D.events.filter(e=>e.id===id).sort((a,b)=>b.ts.localeCompare(a.ts));
   const status=l.status==='removed'?'removed':evs[0]?.type||'active';
-  $('#drawer').innerHTML=`<div class="drawer-head"><div><div class="kicker">${esc(l.neighbourhood||'דירה')} · ${SRC[l.source]||''}</div><div class="headline t-title3">${esc(l.address)}</div></div>
+  $('#drawer').innerHTML=`<div class="drawer-head"><div><div class="kicker">${esc(l.neighbourhood||'דירה')} · ${(l.sources||[l.source]).map(x=>SRC[x]).join(' · ')}</div><div class="headline t-title3">${esc(l.address)}</div></div>
     <button class="icon-btn" aria-label="סגירה" onclick="closeDrawer()">${ic('x',18)}</button></div>
    <div class="drawer-body">
     <div class="hero" style="${l.image?`background-image:url('${esc(l.image)}')`:''}"></div>
@@ -576,10 +628,12 @@ function openDrawer(id){
       ${(()=>{const d=l.details;const v=(k)=>!d?'<span class="muted">טרם נבדק</span>':k==='parking'?(d.parking==null?'<span class="muted">לא צוין</span>':d.parking?`${d.parking}`:'אין'):d[k]===true?'יש':d[k]===false?'אין':'<span class="muted">לא צוין</span>';
         return `<div><span class="caption muted">מעלית</span><b>${v('elevator')}</b></div><div><span class="caption muted">חניה</span><b>${v('parking')}</b></div><div><span class="caption muted">ממ״ד</span><b>${v('secure_room')}</b></div>`})()}
     </div>
+    ${(()=>{const ms=(l.members||[]).filter(m=>m.status==='active');if(ms.length<2)return '';const ps=new Set(ms.map(m=>m.price));
+      return `<div class="d-sec"><div class="kicker">מפורסמת ב-${ms.length} מודעות</div><table class="hist" style="width:100%;border-collapse:collapse">${ms.map(m=>`<tr><td>${SRC[m.source]}</td><td><b>${ils(m.price)}</b></td><td class="muted caption" style="text-align:end">${ps.size>1&&m.price===Math.min(...ms.map(x=>x.price||Infinity))?'הזול מביניהם':''}</td></tr>`).join('')}</table></div>`})()}
     ${prev?`<div class="d-sec"><span class="badge b-relisted">פורסמה מחדש</span><p class="callout" style="margin:8px 0 0">אותה דירה פורסמה קודם במודעה אחרת ב-${ils(prev.price)}.</p></div>`:''}
     <div class="d-sec"><div class="kicker">היסטוריית מחיר</div>${spark(h)}
-      <table class="hist" style="width:100%;border-collapse:collapse">${h.slice().reverse().map(p=>`<tr><td>${dateLabel(p.date)}</td><td><b>${ils(p.price)}</b></td><td class="muted caption" style="text-align:end">${p.by==='source'?'לפי מדלן':'זוהה במעקב'}</td></tr>`).join('')}</table></div>
-    <div class="d-sec" style="border:0;display:flex;gap:8px"><a class="btn primary" style="flex:1" href="${esc(l.url)}" target="_blank" rel="noopener">${ic('ext',14)} למודעה ב${SRC[l.source]||'אתר'}</a></div>
+      <table class="hist" style="width:100%;border-collapse:collapse">${h.slice().reverse().map(p=>`<tr><td>${dateLabel(p.date)}</td><td><b>${ils(p.price)}</b></td><td class="muted caption" style="text-align:end">${SRC[p.src]||''} · ${p.by==='source'?'היסטוריית המודעה':'זוהה במעקב'}</td></tr>`).join('')}</table></div>
+    <div class="d-sec" style="border:0;display:flex;gap:8px">${(l.members||[l]).filter(m=>m.status==='active').concat((l.members||[l]).every(m=>m.status!=='active')?(l.members||[l]):[]).map((m,i)=>`<a class="btn ${i?'':'primary'}" style="flex:1" href="${esc(m.url)}" target="_blank" rel="noopener">${ic('ext',14)} ${SRC[m.source]||'מודעה'}${(l.members||[]).filter(x=>x.source===m.source).length>1?' ('+ils(m.price)+')':''}</a>`).join('')}</div>
    </div>`;
   $('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');
   document.querySelectorAll('.row').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));

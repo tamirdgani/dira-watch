@@ -10,6 +10,7 @@ import sys
 import time
 from datetime import datetime, timezone
 
+from .dedupe import assign_groups
 from .sources import SOURCES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -216,6 +217,7 @@ def backfill_from_history(state):
 
 def export_dashboard(state, cfg):
     listings = state["listings"]
+    assign_groups(listings)   # same apartment on several sites / posted twice -> one group
     out = {
         "generated_at": state["meta"].get("last_run"),
         "area_name": cfg["area_name"],
