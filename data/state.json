@@ -2924,9 +2924,18 @@
       "details": 6
      }
     }
+   },
+   {
+    "ts": "2026-12-05T06:13:04Z",
+    "sources": {
+     "madlan": {
+      "ok": false,
+      "error": "blocked by site (HTTP 403) - stopping this run"
+     }
+    }
    }
   ],
-  "last_run": "2026-12-04T17:05:23Z",
+  "last_run": "2026-12-05T06:13:04Z",
   "page_visits": {
    "שכונה-קרית-אילון-חולון-ישראל": {
     "ts": "2026-12-04T14:54:51Z",
