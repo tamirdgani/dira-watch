@@ -21,7 +21,7 @@
    "price": 2880000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -85,7 +85,7 @@
    "price": 2950000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -143,7 +143,7 @@
    "price": 2380000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -191,7 +191,7 @@
    "price": 2750000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -256,7 +256,7 @@
    "price": 2980000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -311,7 +311,7 @@
    "price": 2450000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -371,7 +371,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -417,7 +417,7 @@
    "price": 2599990,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -467,7 +467,7 @@
    "price": 2670000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -527,7 +527,7 @@
    "price": 2850000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -550,7 +550,19 @@
    ],
    "via": [
     "שכונה-קרית-אילון-חולון-ישראל"
-   ]
+   ],
+   "details": {
+    "contact": {
+     "type": "agent",
+     "name": "טל לוי",
+     "office": "בוטיק נדל\"ן",
+     "phone": "0533561982"
+    },
+    "elevator": true,
+    "parking": 2,
+    "secure_room": true,
+    "ts": "2026-12-06T10:53:43Z"
+   }
   },
   "madlan:vMNDKDRBLlX": {
    "address": "נעמי שמר 4, חולון",
@@ -573,7 +585,7 @@
    "price": 2690000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -596,7 +608,19 @@
    ],
    "via": [
     "שכונה-קרית-אילון-חולון-ישראל"
-   ]
+   ],
+   "details": {
+    "contact": {
+     "type": "agent",
+     "name": "מורן וגבי שאולוב",
+     "office": "MG נדל\"ן",
+     "phone": "0542141278"
+    },
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "ts": "2026-12-06T10:53:43Z"
+   }
   },
   "madlan:TWPEGGRLbVF": {
    "address": "פנחס אילון 6, חולון",
@@ -619,7 +643,7 @@
    "price": 3050000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -671,7 +695,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -717,7 +741,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -763,7 +787,7 @@
    "price": 2550000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -807,7 +831,7 @@
    "price": 3095000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -862,7 +886,7 @@
    "price": 1225000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-06T06:13:02Z",
+   "last_seen": "2026-12-06T10:53:43Z",
    "missed": 0,
    "price_history": [
     {
@@ -3318,23 +3342,40 @@
       "details": 6
      }
     }
+   },
+   {
+    "ts": "2026-12-06T10:53:43Z",
+    "sources": {
+     "madlan": {
+      "ok": true,
+      "healthy": true,
+      "fetched": 127,
+      "in_area": 17,
+      "events": 0,
+      "pages": [
+       "שכונה-קרית-אילון-חולון-ישראל",
+       "שכונה-שדרת-המגדלים-חולון-ישראל"
+      ],
+      "via": "chrome"
+     }
+    }
    }
   ],
-  "last_run": "2026-12-06T09:21:55Z",
+  "last_run": "2026-12-06T10:53:43Z",
   "page_visits": {
    "שכונה-קרית-אילון-חולון-ישראל": {
-    "ts": "2026-12-06T06:13:02Z",
-    "seq": 3,
+    "ts": "2026-12-06T10:53:43Z",
+    "seq": 5,
     "pages": 3,
     "found": 17
    },
    "שכונה-שדרת-המגדלים-חולון-ישראל": {
-    "ts": "2026-12-06T06:13:02Z",
-    "seq": 4,
+    "ts": "2026-12-06T10:53:43Z",
+    "seq": 6,
     "pages": 1,
     "found": 0
    }
   },
-  "visit_seq": 4
+  "visit_seq": 6
  }
 }
