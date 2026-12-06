@@ -35,7 +35,7 @@ elif [ $status -ne 0 ]; then
   esac
 fi
 
-git add data docs/data.json docs/yad2-known.json
+git add data docs/data.json docs/yad2-known.json docs/madlan-known.json
 if git diff --cached --quiet; then echo "no changes"
 elif git commit -q -m "yad2 $(date -u +%Y-%m-%dT%H:%MZ) (mac)" && git push -q; then echo "pushed"
 else problem="${problem:+$problem }הנתונים נשמרו במק אבל לא עלו לאתר."; fi

@@ -245,6 +245,27 @@ def export_dashboard(state, cfg):
                         if (not l.get("details") or "contact" not in l["details"]) and not group_has_details(listings, l)
                         and lo <= (l.get("rooms") or 0) <= hi][:20],
     }, compact=True)
+    export_madlan_known(state, cfg)
+
+
+def export_madlan_known(state, cfg):
+    """What the Chrome collector (docs/madlan-collect.js) needs: tracked ids and prices, the pages to read
+    this time (core + the nearby page due on rotation), the area test, and which listings need details."""
+    scfg = cfg["sources"].get("madlan", {})
+    meta = state["meta"]
+    core, nearby = plan_pages(scfg, meta, lambda *a: None)
+    slugs = core + nearby[:max(0, int(scfg.get("nearby_pages_per_run", 1)))]
+    mine = [l for l in state["listings"].values() if l["source"] == "madlan"]
+    ts = meta.get("last_run") or now_iso()
+    save_json(os.path.join(ROOT, "docs", "madlan-known.json"), {
+        "active": {l["id"].split(":", 1)[1]: l.get("price") for l in mine if l["status"] == "active"},
+        "tracked": [l["id"].split(":", 1)[1] for l in mine],
+        "slugs": slugs, "max_pages": scfg.get("max_pages", 6), "max_price": cfg.get("max_price") or 10 ** 12,
+        "area": {"lat": cfg["center"]["lat"], "lng": cfg["center"]["lng"], "r": cfg["radius_m"],
+                 "kw": cfg.get("neighbourhood_keywords", [])},
+        "needDetails": [l["id"].split(":", 1)[1] for l in details_todo(state, cfg, "madlan", ts)][:10],
+        "detailsPerRun": scfg.get("details_per_run", 2),
+    }, compact=True)
 
 
 def group_has_details(listings, rec):
@@ -255,11 +276,8 @@ def group_has_details(listings, rec):
 DETAILS_MAX_AGE_DAYS = 60    # elevator/parking/safe room rarely change: re-read a listing page at most this often
 
 
-def fill_details(state, cfg, scfg, source, ts, log):
-    """Reads listing pages for active listings that have no details yet (or old ones), within a per-run
-    budget, listings shown on the dashboard first. Stops at once on a block."""
-    if not hasattr(source, "fetch_details"):
-        return 0
+def details_todo(state, cfg, name, ts):
+    """Active listings of one source whose details are missing or old, the ones shown on the dashboard first."""
     disp = cfg.get("display", {})
     lo, hi = disp.get("rooms_min", 0), disp.get("rooms_max", 99)
     now = _parse(ts)
@@ -272,9 +290,21 @@ def fill_details(state, cfg, scfg, source, ts, log):
             return False   # the page was unavailable lately: retry weekly, not every run
         return not d or "contact" not in d or (now - _parse(d["ts"])).days >= DETAILS_MAX_AGE_DAYS
 
-    name = getattr(source, "NAME", "madlan")
     todo = [l for l in state["listings"].values() if l["status"] == "active" and l["source"] == name and stale(l)]
     todo.sort(key=lambda l: (not (lo <= (l.get("rooms") or 0) <= hi), bool(l.get("details")), l.get("first_seen", "")))
+    return todo
+
+
+def fill_details(state, cfg, scfg, source, ts, log):
+    """Reads listing pages for active listings that have no details yet (or old ones), within a per-run
+    budget, listings shown on the dashboard first. Stops at once on a block."""
+    if not hasattr(source, "fetch_details"):
+        return 0
+    disp = cfg.get("display", {})
+    lo, hi = disp.get("rooms_min", 0), disp.get("rooms_max", 99)
+    now = _parse(ts)
+
+    todo = details_todo(state, cfg, getattr(source, "NAME", "madlan"), ts)
     budget = scfg.get("details_per_run", 5)
     delay, jitter = scfg.get("delay_seconds", 12), scfg.get("delay_jitter", 4)
     done = 0
@@ -319,7 +349,7 @@ def main():
         log(f"area: {pruned} tracked listings are outside the configured area now - removed from tracking")
     any_ok = False
     for name, scfg in cfg["sources"].items():
-        if not scfg.get("enabled") or name not in SOURCES:
+        if not scfg.get("enabled") or name not in SOURCES or scfg.get("collect") == "chrome":
             continue
         log(f"[{name}] fetching...")
         meta = state["meta"]

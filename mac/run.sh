@@ -52,7 +52,7 @@ else
   fi
 
   echo "$out" | grep -q "blocked by site" || rm -f "$BLOCK_FILE"
-  git add data docs/data.json
+  git add data docs/data.json docs/yad2-known.json docs/madlan-known.json
   if git diff --cached --quiet; then
     echo "no changes"
   elif git commit -q -m "update $(date -u +%Y-%m-%dT%H:%MZ) (mac)" && git push -q; then
