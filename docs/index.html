@@ -201,6 +201,7 @@ svg.i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 .d-facts div{background:var(--surface);padding:10px 20px}
 .d-facts div:nth-child(3n+1){padding-inline-start:20px}
 .d-facts b{display:block;font-size:16px;font-weight:600}
+.d-facts div.d-age{grid-column:1 / -1}.d-age b{display:inline;margin-inline-end:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .btn:hover{border-color:var(--line-strong)}
@@ -1232,8 +1233,8 @@ function openDrawer(id){
       <div><span class="caption muted">פורסמה</span><b>${l.source_first_seen?dateLabel(l.source_first_seen):'—'}</b></div>
       ${(()=>{const d=l.details;const v=(k)=>!d?'<span class="muted">טרם נבדק</span>':k==='parking'?(d.parking==null?'<span class="muted">לא צוין</span>':d.parking?`${d.parking}`:'אין'):d[k]===true?'יש':d[k]===false?'אין':'<span class="muted">לא צוין</span>';
         return `<div><span class="caption muted">מעלית</span><b>${v('elevator')}</b></div><div><span class="caption muted">חניה</span><b>${v('parking')}</b></div><div><span class="caption muted">ממ״ד</span><b>${v('secure_room')}</b></div>`})()}
-      ${(()=>{const y=buildingYear(l);if(!y)return `<div title="שנת הבנייה נאספת מעסקאות שדווחו באותו בניין, בבדיקות הקרובות של מדלן."><span class="caption muted">בן כמה הבניין</span><b><span class="muted">טרם ידוע</span></b></div>`;
-        const a=new Date().getFullYear()-y;return `<div><span class="caption muted">בן כמה הבניין</span><b>${a<=0?'חדש':a===1?'שנה':`<span class="num">${a}</span> שנים`}</b><span class="caption muted">נבנה ב-<span class="num">${y}</span></span></div>`})()}
+      ${(()=>{const y=buildingYear(l);if(!y)return `<div class="d-age" title="שנת הבנייה נאספת מעסקאות שדווחו באותו בניין, בבדיקות הקרובות של מדלן."><span class="caption muted" style="display:block">בן כמה הבניין</span><b><span class="muted">טרם ידוע</span></b><span class="caption muted">נאסף בבדיקות הקרובות של מדלן</span></div>`;
+        const a=new Date().getFullYear()-y;return `<div class="d-age"><span class="caption muted" style="display:block">בן כמה הבניין</span><b>${a<=0?'חדש':a===1?'שנה':`<span class="num">${a}</span> שנים`}</b><span class="caption muted">נבנה ב-<span class="num">${y}</span></span></div>`})()}
     </div>
     ${(()=>{const ms=(l.members||[]).filter(m=>m.status==='active');if(ms.length<2)return '';const ps=new Set(ms.map(m=>m.price));
       return `<div class="d-sec"><div class="kicker">מפורסמת ב-${ms.length} מודעות</div><table class="hist" style="width:100%;border-collapse:collapse">${ms.map(m=>`<tr><td>${SRC[m.source]}</td><td><b>${ils(m.price)}</b></td><td class="muted caption" style="text-align:end">${ps.size>1&&m.price===Math.min(...ms.map(x=>x.price||Infinity))?'הזול מביניהם':''}</td></tr>`).join('')}</table></div>`})()}
