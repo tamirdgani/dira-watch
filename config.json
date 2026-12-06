@@ -26,13 +26,13 @@
         "שכונה-קרית-אילון-חולון-ישראל"
       ],
       "max_pages": 6,
-      "delay_seconds": 12,
+      "delay_seconds": 30,
       "nearby_slugs": [
         "שכונה-שדרת-המגדלים-חולון-ישראל"
       ],
-      "nearby_pages_per_run": 3,
-      "delay_jitter": 4,
-      "details_per_run": 3
+      "nearby_pages_per_run": 1,
+      "delay_jitter": 12,
+      "details_per_run": 2
     },
     "yad2": {
       "enabled": true,

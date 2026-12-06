@@ -13,7 +13,7 @@ NAME = "madlan"
 IMG_BASE = "https://images2.madlan.co.il/t:nonce:v=2;resize:height=300/"
 
 
-def _fetch(url, tries=3):
+def _fetch(url, tries=2):
     last = None
     for i in range(tries):
         try:
@@ -29,10 +29,10 @@ def _fetch(url, tries=3):
                 # The site is telling us to back off: stop now, never hammer it.
                 raise RuntimeError(f"blocked by site (HTTP {e.code}) - stopping this run") from None
             last = e
-            time.sleep(10 * (i + 1))
+            time.sleep(60 * (i + 1))
         except Exception as e:  # transient network error
             last = e
-            time.sleep(10 * (i + 1))
+            time.sleep(60 * (i + 1))
     raise RuntimeError(f"fetch failed: {url}: {last}")
 
 

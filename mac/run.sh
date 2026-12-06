@@ -18,6 +18,15 @@ notify() { # $1 = subtitle, $2 = message
   /usr/bin/osascript -e "display notification \"$t\" with title \"מעקב דירות\" subtitle \"$s\" sound name \"Funk\"" || true
 }
 
+# Go easy on Madlan: after a block, rest a full day (skip the next run), and start each run at a
+# random minute within ~25 minutes of its slot so the requests never arrive at the same clock time.
+BLOCK_FILE="logs/.madlan-blocked"
+if [ -f "$BLOCK_FILE" ] && [ $(( $(date +%s) - $(stat -f %m "$BLOCK_FILE") )) -lt 72000 ]; then
+  echo "madlan blocked us at $(date -r "$BLOCK_FILE" '+%d/%m %H:%M'); resting until a day has passed - skipping this run"
+  exit 0
+fi
+[ -z "${NO_WAIT:-}" ] && sleep $(( RANDOM % 1500 ))
+
 # wait up to ~2 minutes for the network after the Mac wakes up
 online=0
 for i in $(seq 1 12); do
@@ -34,13 +43,15 @@ else
   echo "$out"
   echo "$out" | grep "^ALERT" | while IFS=$'\t' read -r _ sub msg; do notify_alert "$sub" "$msg"; done
   if echo "$out" | grep -q "blocked by site"; then
-    problem="מדלן חסם את הבדיקה. לא אנסה שוב עד הבדיקה הבאה."
+    problem="מדלן חסם את הבדיקה. נותנים לו לנוח יום שלם ומדלגים על הבדיקה הבאה."
+    touch "$BLOCK_FILE"
   elif [ $status -ne 0 ]; then
     problem="הבדיקה נכשלה: $(echo "$out" | grep -m1 'FAILED' | sed 's/.*FAILED: //' | cut -c1-120)"
   elif echo "$out" | grep -q "skipping removals"; then
     problem="מדלן החזיר פחות מודעות מהרגיל. מודעות שחסרו לא סומנו כנמחקות."
   fi
 
+  echo "$out" | grep -q "blocked by site" || rm -f "$BLOCK_FILE"
   git add data docs/data.json
   if git diff --cached --quiet; then
     echo "no changes"
