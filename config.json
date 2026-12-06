@@ -44,5 +44,35 @@
   },
   "removal_after_missed_runs": 2,
   "min_healthy_ratio": 0.6,
-  "note": "אזור: כל קריית אילון (neighbourhood_keywords) ועוד כל דירה עד radius_m מבית הספר. neighbourhood_slugs נבדקות בכל בדיקה; nearby_slugs בסבב, עד nearby_pages_per_run עמודים. max_price מגביל מודעות חדשות. display.rooms_min/max מסנן רק את מה שמוצג בדשבורד; המעקב שומר את כל הדירות."
+  "note": "אזור: כל קריית אילון (neighbourhood_keywords) ועוד כל דירה עד radius_m מבית הספר. neighbourhood_slugs נבדקות בכל בדיקה; nearby_slugs בסבב, עד nearby_pages_per_run עמודים. max_price מגביל מודעות חדשות. display.rooms_min/max מסנן רק את מה שמוצג בדשבורד; המעקב שומר את כל הדירות.",
+  "schedule": {
+    "yad2": {
+      "minute": 7,
+      "hours": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "madlan": {
+      "minute": 41,
+      "hours": [
+        8,
+        11,
+        14,
+        17,
+        20
+      ]
+    }
+  }
 }

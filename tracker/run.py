@@ -245,6 +245,7 @@ def export_dashboard(state, cfg):
         "max_price": cfg.get("max_price"),
         "display": cfg.get("display", {}),
         "page_visits": state["meta"].get("page_visits", {}),
+        "schedule": cfg.get("schedule", {}),
         "pages_config": {"core": cfg["sources"].get("madlan", {}).get("neighbourhood_slugs", []), "nearby": cfg["sources"].get("madlan", {}).get("nearby_slugs", [])},
         "runs": state["meta"]["runs"][-60:],
         "listings": list(listings.values()),

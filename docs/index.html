@@ -1100,8 +1100,24 @@ function bindMarksBackup(){
     a.download=`dira-marks-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove()};
   if(im)im.onchange=async()=>{try{const x=JSON.parse(await im.files[0].text());for(const k of ['fav','hidden','notes']){Object.assign(MARKS[k],x[k]||{});for(const i of Object.keys(x[k]||{}))syncQueue(k,i)}saveMarks();syncSoon();render()}catch(e){alert('הקובץ לא נקרא: '+e.message)}};
 }
+/* runs as recorded, plus scheduled slots (from config.json "schedule") that left no record at all: those runs
+   never started or got stuck, and would otherwise be invisible. Covers the last 48 hours. */
+function runLog(){
+  const out=[...D.runs].map(r=>({...r}));
+  const sch=D.schedule||{},now=Date.now(),from=now-48*3600e3;
+  const started=s=>D.runs.filter(r=>r.sources[s]).map(r=>+new Date(r.ts));
+  for(const[src,c]of Object.entries(sch)){
+    const ts=started(src);
+    const slots=[];for(let d=new Date(from);d<=now;d=new Date(+d+864e5))for(const h of c.hours){const t=new Date(d);t.setHours(h,c.minute,0,0);slots.push(+t)}
+    slots.sort((a,b)=>a-b);
+    slots.forEach((t,k)=>{const end=Math.min(slots[k+1]||t+3*3600e3,t+3*3600e3);
+      if(t<from||t>now-75*60e3)return;          // give a run 75 minutes before calling it missing
+      if(!ts.some(x=>x>=t-15*60e3&&x<end+60*60e3))out.push({ts:new Date(t).toISOString(),missed:true,src,sources:{}})});
+  }
+  return out.sort((a,b)=>b.ts.localeCompare(a.ts));
+}
 function pageSettings(){
-  const runs=[...D.runs].reverse().slice(0,20);
+  const runs=runLog().slice(0,30);
   $('#page').innerHTML=header('הגדרות חיפוש','מה המעקב בודק','ההגדרות נשמרות בקובץ <span class="num">config.json</span> ב-GitHub. שינוי שם נכנס לתוקף בבדיקה הבאה.')+
    `<div class="cols"><section class="card"><div class="card-head"><div><div class="kicker">אזור ומחיר</div><div class="headline">החיפוש</div></div>
      <a class="btn" href="https://github.com/tamirdgani/dira-watch/edit/main/config.json" target="_blank" rel="noopener">${ic('ext',14)} עריכה</a></div>
@@ -1120,8 +1136,9 @@ function pageSettings(){
        <div class="caption muted" style="margin-top:6px">להעברת הסימונים למכשיר אחר. ייבוא מוסיף לסימונים הקיימים ולא מוחק אותם.</div></dd></dl></section>
     <section class="card"><div class="card-head"><div><div class="kicker">היסטוריה</div><div class="headline">בדיקות אחרונות</div></div></div>
      <div class="tbl-wrap"><table class="tbl" style="cursor:default"><thead><tr><th>מתי</th><th>מקור</th><th>תוצאה</th><th>מודעות</th><th>שינויים</th></tr></thead><tbody>
-     ${runs.map(r=>{const src=Object.keys(r.sources)[0]||'',s=r.sources[src]||{};return `<tr style="cursor:default"><td>${dateLabel(r.ts)} ${timeLabel(r.ts)}</td><td>${SRC[src]||esc(src)}</td>
-      <td class="${s.ok?'ok':'fail'}">${s.ok?'הצליחה':'נכשלה'}</td><td><span class="num">${s.in_area??'—'}</span></td><td><span class="num">${s.events??'—'}</span></td></tr>`}).join('')}
+     ${runs.map(r=>{if(r.missed)return `<tr style="cursor:default"><td>${dateLabel(r.ts)} ${timeLabel(r.ts)}</td><td>${SRC[r.src]}</td><td class="fail" title="הבדיקה המתוזמנת לא התחילה או נתקעה, למשל כשהיא ממתינה לאישור. לא נאספו נתונים.">לא רצה</td><td><span class="num">—</span></td><td><span class="num">—</span></td></tr>`;
+      const src=Object.keys(r.sources)[0]||'',s=r.sources[src]||{};return `<tr style="cursor:default"><td>${dateLabel(r.ts)} ${timeLabel(r.ts)}</td><td>${SRC[src]||esc(src)}</td>
+      <td class="${s.ok?'ok':'fail'}" title="${s.ok?'':esc(s.error||'')}">${s.ok?'הצליחה':'נכשלה'}</td><td><span class="num">${s.in_area??'—'}</span></td><td><span class="num">${s.events??'—'}</span></td></tr>`}).join('')}
      </tbody></table></div></section></div>`;
 }
 function pageNoData(){
