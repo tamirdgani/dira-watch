@@ -1205,6 +1205,7 @@ function contactHtml(l){
   return `<div class="d-sec"><div class="kicker">איש קשר</div>${ms.map(row).join('')}
     ${ms.some(m=>(m.details?.contact?.type||m.poc)!=='agent')?'<p class="caption muted" style="margin:8px 0 0">טלפון של מוכר פרטי לא מוצג כאן, כי האתר פתוח לכל מי שיש לו את הקישור.</p>':''}</div>`;
 }
+const buildingYear=l=>(l.members||[l]).map(m=>m.building_year).find(Boolean)||l.building_year||null;
 function openDrawer(id){
   const l=byId[id];if(!l)return;st.drawer=id;
   const h=[...l.price_history].sort((a,b)=>a.date.localeCompare(b.date));
@@ -1231,11 +1232,13 @@ function openDrawer(id){
       <div><span class="caption muted">פורסמה</span><b>${l.source_first_seen?dateLabel(l.source_first_seen):'—'}</b></div>
       ${(()=>{const d=l.details;const v=(k)=>!d?'<span class="muted">טרם נבדק</span>':k==='parking'?(d.parking==null?'<span class="muted">לא צוין</span>':d.parking?`${d.parking}`:'אין'):d[k]===true?'יש':d[k]===false?'אין':'<span class="muted">לא צוין</span>';
         return `<div><span class="caption muted">מעלית</span><b>${v('elevator')}</b></div><div><span class="caption muted">חניה</span><b>${v('parking')}</b></div><div><span class="caption muted">ממ״ד</span><b>${v('secure_room')}</b></div>`})()}
+      ${(()=>{const y=buildingYear(l);if(!y)return `<div title="שנת הבנייה נאספת מעסקאות שדווחו באותו בניין, בבדיקות הקרובות של מדלן."><span class="caption muted">בן כמה הבניין</span><b><span class="muted">טרם ידוע</span></b></div>`;
+        const a=new Date().getFullYear()-y;return `<div><span class="caption muted">בן כמה הבניין</span><b>${a<=0?'חדש':a===1?'שנה':`<span class="num">${a}</span> שנים`}</b><span class="caption muted">נבנה ב-<span class="num">${y}</span></span></div>`})()}
     </div>
     ${(()=>{const ms=(l.members||[]).filter(m=>m.status==='active');if(ms.length<2)return '';const ps=new Set(ms.map(m=>m.price));
       return `<div class="d-sec"><div class="kicker">מפורסמת ב-${ms.length} מודעות</div><table class="hist" style="width:100%;border-collapse:collapse">${ms.map(m=>`<tr><td>${SRC[m.source]}</td><td><b>${ils(m.price)}</b></td><td class="muted caption" style="text-align:end">${ps.size>1&&m.price===Math.min(...ms.map(x=>x.price||Infinity))?'הזול מביניהם':''}</td></tr>`).join('')}</table></div>`})()}
     <div class="d-sec"><div class="kicker">הערה</div><textarea class="note" rows="2" placeholder="למשל: דיברנו עם המוכר, גמיש במחיר" data-id="${esc(l.id)}">${esc(noteOf(l))}</textarea>
-      <div class="caption muted">נשמרת אוטומטית, במכשיר הזה בלבד.</div></div>
+      <div class="caption muted">${syncOn()?'נשמרת אוטומטית ומשותפת לכל המכשירים המחוברים.':'נשמרת אוטומטית, במכשיר הזה בלבד.'}</div></div>
     ${(()=>{const x=daysOnMarket(l),v=vsDeals(l),s=listedSince(l);if(!x&&!v)return '';
       return `<div class="d-sec"><div class="kicker">תובנות</div><div class="ins">
       ${x?`<div><span class="caption muted">ימים בשוק</span><b>${x.exact?'':'לפחות '}<span class="num">${x.days}</span></b><span class="caption muted">${x.exact?'מפרסום ראשון ':'מתחילת המעקב '}${dateLabel(s.date)}</span></div>`:''}

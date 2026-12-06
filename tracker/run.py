@@ -221,6 +221,11 @@ def export_dashboard(state, cfg):
     for l in listings.values():   # repair image addresses saved with a double slash (fixed in the source)
         if l.get("image") and "300//" in l["image"]:
             l["image"] = l["image"].replace("300//", "300/")
+    years = state["meta"].get("building_years", {})
+    for l in listings.values():
+        y = years.get(building_key(l.get("street"), l.get("street_number")) or "")
+        if y:
+            l["building_year"] = y["year"]
     out = {
         "generated_at": state["meta"].get("last_run"),
         "area_name": cfg["area_name"],
@@ -248,6 +253,17 @@ def export_dashboard(state, cfg):
     export_madlan_known(state, cfg)
 
 
+def building_key(street, number):
+    """Same building across sites: street as dedupe compares it (no spaces/quotes, no leading ה) + house number."""
+    from .dedupe import _street
+    try:
+        n = int(str(number).strip().split("-")[0].split("/")[0])
+    except (TypeError, ValueError):
+        return None
+    st = _street({"street": street})
+    return f"{st}|{n}" if st else None
+
+
 def export_madlan_known(state, cfg):
     """What the Chrome collector (docs/madlan-collect.js) needs: tracked ids and prices, the pages to read
     this time (core + the nearby page due on rotation), the area test, and which listings need details."""
@@ -265,6 +281,10 @@ def export_madlan_known(state, cfg):
                  "kw": cfg.get("neighbourhood_keywords", [])},
         "needDetails": [l["id"].split(":", 1)[1] for l in details_todo(state, cfg, "madlan", ts)][:10],
         "detailsPerRun": scfg.get("details_per_run", 2),
+        # buildings whose construction year is still unknown (read from deal records on Madlan listing pages)
+        "needYears": sorted({k for l in state["listings"].values() if l["status"] == "active"
+                             for k in [building_key(l.get("street"), l.get("street_number"))]
+                             if k and k not in meta.get("building_years", {})})[:80],
     }, compact=True)
 
 

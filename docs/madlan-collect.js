@@ -104,6 +104,23 @@
     const phone = kind === 'agent' ? (person.phone || office.phone || poc.displayNumber || null) : null;
     return [kind, person.name || null, poc.officeName || office.name || null, phone];
   };
+  // construction years: the page lists deals in this building and on the street, each with yearBuilt.
+  // Kept for the buildings the tracker still needs (known.needYears), the most common year per building.
+  const normSt = (x) => { const t = String(x || '').replace(/[\s"'׳״\-.]|רחוב/g, ''); return t.startsWith('ה') && t.length > 3 ? t.slice(1) : t; };
+  const need = new Set(known.needYears || []), tally = {};
+  const collectYears = (st) => {
+    const w = (o) => {
+      if (!o || typeof o !== 'object') return;
+      if (Array.isArray(o)) { o.forEach(w); return; }
+      const a = o.addressRecord;
+      if (o.yearBuilt && a && a.stName && a.hNo != null) {
+        const k = normSt(a.stName) + '|' + parseInt(a.hNo, 10);
+        if (need.has(k)) { tally[k] = tally[k] || {}; tally[k][o.yearBuilt] = (tally[k][o.yearBuilt] || 0) + 1; }
+      }
+      for (const k in o) w(o[k]);
+    };
+    w(st);
+  };
   const details = {}, detailsFailed = [];
   const want = (known.needDetails || []).filter((id) => seen.has(id) || fresh.some(([b]) => b.id === id));
   for (const id of want.slice(0, known.detailsPerRun || 2)) {
@@ -116,11 +133,13 @@
       if (o.id === id && o.amenities && o.amenities.__typename === 'AmenitiesList') { rec = o; return; }
       for (const k in o) walk(o[k]);
     };
-    if (g.state) walk(g.state);
+    if (g.state) { walk(g.state); collectYears(g.state); }
     if (!rec) { detailsFailed.push(id); continue; }
     details[id] = { e: rec.amenities.elevator ?? null, pk: Number.isInteger(rec.parking) ? rec.parking : null,
                     s: rec.amenities.secureRoom ?? null, c: contact(rec.poc) };
   }
 
-  return { ok: true, v: 1, at: new Date().toISOString(), read, seen: seen.size, known: kn, rows, details, detailsFailed };
+  const years = {};
+  for (const k in tally) years[k] = +Object.entries(tally[k]).sort((a, b) => b[1] - a[1] || b[0] - a[0])[0][0];
+  return { ok: true, v: 1, at: new Date().toISOString(), read, seen: seen.size, known: kn, rows, details, detailsFailed, years };
 })();

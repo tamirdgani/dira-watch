@@ -101,6 +101,14 @@ def main(path):
                               "secure_room": d.get("s"), "ts": ts}
             rec.pop("details_error", None)
             log(f"  details: {rec['address']} - elevator={d.get('e')} parking={d.get('pk')} safe_room={d.get('s')}")
+        by = state["meta"].setdefault("building_years", {})
+        for key, year in (got.get("years") or {}).items():
+            st, _, num = key.rpartition("|")
+            k = R.building_key(st, num)
+            if k and isinstance(year, int) and 1900 < year <= int(ts[:4]) + 3:
+                by[k] = {"year": year, "ts": ts}
+        if got.get("years"):
+            log(f"  building years: {len(got['years'])} buildings")
         for bid in got.get("detailsFailed") or []:
             rec = state["listings"].get(f"madlan:{bid}")
             if rec is not None:
