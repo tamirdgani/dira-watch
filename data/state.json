@@ -21,7 +21,7 @@
    "price": 2880000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -85,7 +85,7 @@
    "price": 2950000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -143,7 +143,7 @@
    "price": 2380000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -191,7 +191,7 @@
    "price": 2750000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -256,7 +256,7 @@
    "price": 2980000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -277,7 +277,18 @@
    ],
    "via": [
     "שכונה-קרית-אילון-חולון-ישראל"
-   ]
+   ],
+   "details": {
+    "contact": {
+     "type": "private",
+     "name": "יעקב כהן",
+     "office": null
+    },
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "ts": "2026-12-06T06:13:02Z"
+   }
   },
   "madlan:vfdOrsoW6vO": {
    "address": "פנחס לבון 24, חולון",
@@ -300,7 +311,7 @@
    "price": 2450000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -325,7 +336,19 @@
    ],
    "via": [
     "שכונה-קרית-אילון-חולון-ישראל"
-   ]
+   ],
+   "details": {
+    "contact": {
+     "type": "agent",
+     "name": "אלי משען",
+     "office": "קבוצת ME נדל''ן אלי משען",
+     "phone": "0535637337"
+    },
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "ts": "2026-12-06T06:13:02Z"
+   }
   },
   "madlan:63htx15J7ND": {
    "address": "ההדס 8, חולון",
@@ -348,7 +371,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -394,7 +417,7 @@
    "price": 2599990,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -409,7 +432,19 @@
    "images": [],
    "via": [
     "שכונה-קרית-אילון-חולון-ישראל"
-   ]
+   ],
+   "details": {
+    "contact": {
+     "type": "agent",
+     "name": "דור בולנדי",
+     "office": "צוות בולנדי | עולם הנדל״ן",
+     "phone": "0533454601"
+    },
+    "elevator": true,
+    "parking": 1,
+    "secure_room": true,
+    "ts": "2026-12-06T06:13:02Z"
+   }
   },
   "madlan:qdBHneIh1ms": {
    "address": "יגאל ידין 12, חולון",
@@ -432,7 +467,7 @@
    "price": 2670000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -492,7 +527,7 @@
    "price": 2850000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -538,7 +573,7 @@
    "price": 2690000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -584,7 +619,7 @@
    "price": 3050000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -636,7 +671,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -682,7 +717,7 @@
    "price": 3090000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -728,7 +763,7 @@
    "price": 2550000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -772,7 +807,7 @@
    "price": 3095000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -827,7 +862,7 @@
    "price": 1225000,
    "status": "active",
    "first_seen": "2026-12-04T10:12:59Z",
-   "last_seen": "2026-12-05T16:43:06Z",
+   "last_seen": "2026-12-06T06:13:02Z",
    "missed": 0,
    "price_history": [
     {
@@ -3203,23 +3238,40 @@
       ]
      }
     }
+   },
+   {
+    "ts": "2026-12-06T06:13:02Z",
+    "sources": {
+     "madlan": {
+      "ok": true,
+      "healthy": true,
+      "fetched": 114,
+      "total_reported": 162,
+      "in_area": 17,
+      "events": 0,
+      "pages": [
+       "שכונה-קרית-אילון-חולון-ישראל",
+       "שכונה-שדרת-המגדלים-חולון-ישראל"
+      ]
+     }
+    }
    }
   ],
-  "last_run": "2026-12-05T16:43:06Z",
+  "last_run": "2026-12-06T06:13:02Z",
   "page_visits": {
    "שכונה-קרית-אילון-חולון-ישראל": {
-    "ts": "2026-12-05T16:43:06Z",
-    "seq": 1,
+    "ts": "2026-12-06T06:13:02Z",
+    "seq": 3,
     "pages": 3,
     "found": 17
    },
    "שכונה-שדרת-המגדלים-חולון-ישראל": {
-    "ts": "2026-12-05T16:43:06Z",
-    "seq": 2,
+    "ts": "2026-12-06T06:13:02Z",
+    "seq": 4,
     "pages": 1,
     "found": 0
    }
   },
-  "visit_seq": 2
+  "visit_seq": 4
  }
 }
