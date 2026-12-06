@@ -897,7 +897,7 @@ function detailsStatus(){
   if(!apts.length)return '—';
   if(!todo.length)return `כל <span class="num">${apts.length}</span> הדירות נבדקו.`;
   const eta=[waitY&&`${waitY} מיד2 (כ-${Math.ceil(waitY/6)} ${Math.ceil(waitY/6)===1?'שעה':'שעות'}, 6 בשעה)`,
-             waitM&&`${waitM} ממדלן (כ-${Math.ceil(waitM/6)} ${Math.ceil(waitM/6)===1?'יום':'ימים'}, 3 בכל בדיקה)`].filter(Boolean).join(' ו-');
+             waitM&&`${waitM} ממדלן (כ-${Math.ceil(waitM/10)} ${Math.ceil(waitM/10)===1?'יום':'ימים'}, 2 בכל בדיקה)`].filter(Boolean).join(' ו-');
   return `<span class="num">${done.length}</span> מתוך <span class="num">${apts.length}</span> נבדקו.${eta?` ממתינות: ${eta}.`:''}`+
     (failed.length?`<br><span class="muted">לא ניתן לבדוק ${failed.length}: ${failed.map(l=>`${esc(l.address)} (${esc(l.members.find(m=>m.details_error).details_error.reason)})`).join(', ')}. ייבדקו שוב בעוד שבוע.</span>`:'');
 }
@@ -1104,11 +1104,11 @@ function bindMarksBackup(){
    never started or got stuck, and would otherwise be invisible. Covers the last 48 hours. */
 function runLog(){
   const out=[...D.runs].map(r=>({...r}));
-  const sch=D.schedule||{},now=Date.now(),from=now-48*3600e3;
+  const sch=D.schedule||{},now=Date.now();
   const started=s=>D.runs.filter(r=>r.sources[s]).map(r=>+new Date(r.ts));
   for(const[src,c]of Object.entries(sch)){
-    const ts=started(src);
-    const slots=[];for(let d=new Date(from);d<=now;d=new Date(+d+864e5))for(const h of c.hours){const t=new Date(d);t.setHours(h,c.minute,0,0);slots.push(+t)}
+    const ts=started(src),from=Math.max(now-48*3600e3,c.since?+new Date(c.since):0);
+    const slots=[];for(let d=new Date(from-864e5);d<=now;d=new Date(+d+864e5))for(const h of c.hours){const t=new Date(d);t.setHours(h,c.minute,0,0);slots.push(+t)}
     slots.sort((a,b)=>a-b);
     slots.forEach((t,k)=>{const end=Math.min(slots[k+1]||t+3*3600e3,t+3*3600e3);
       if(t<from||t>now-75*60e3)return;          // give a run 75 minutes before calling it missing
@@ -1127,7 +1127,7 @@ function pageSettings(){
      <dt>חדרים בתצוגה</dt><dd>${(()=>{const[lo,hi]=roomRange();return hi<99?`${lo} עד ${hi} (המעקב שומר את כל הדירות)`:'הכל'})()}</dd>
      <dt>חובה בדירה</dt><dd>${(((D.display||{}).require)||[]).map(k=>AMEN[k].label).join(', ')||'—'}</dd>
      <dt>בדיקת פרטים</dt><dd>${detailsStatus()}</dd>
-     <dt>מקורות</dt><dd>מדלן: קריית אילון${(D.pages_config?.nearby||[]).length?` ועוד ${D.pages_config.nearby.length===1?'שכונה סמוכה':D.pages_config.nearby.length+' שכונות סמוכות'} בסבב`:''}, פעמיים ביום מהמק.<br>יד2: קריית אילון, כל שעה בין 08:00 ל-20:00, מהכרום שלך.</dd>
+     <dt>מקורות</dt><dd>מדלן: קריית אילון${(D.pages_config?.nearby||[]).length?` ועוד ${D.pages_config.nearby.length===1?'שכונה סמוכה':D.pages_config.nearby.length+' שכונות סמוכות'} בסבב`:''}, כל 3 שעות בין 08:41 ל-20:41, מהכרום שלך.<br>יד2: קריית אילון, כל שעה בין 08:00 ל-20:00, מהכרום שלך.</dd>
      <dt>מודעה נמחקה</dt><dd>אחרי שתי בדיקות רצופות שבהן לא הופיעה</dd>
      <dt>סנכרון</dt><dd><div>${syncStatus()}</div>${syncOn()?`<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="syShare">${navigator.share?'שליחת קישור הצטרפות':'העתקת קישור הצטרפות'}</button><button class="btn" id="syNow">סנכרון עכשיו</button><button class="btn" id="syOff">ניתוק המכשיר הזה</button></div>
        <div class="caption muted" style="margin-top:6px">מי שפותח את הקישור רואה ועורך את אותן מועדפות, מוסתרות והערות. שולחים אותו רק למי שמחפש איתך.</div>`:''}</dd>
