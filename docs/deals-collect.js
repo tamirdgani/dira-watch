@@ -52,6 +52,7 @@
   let pages = 0, firstSerial = null;
   for (let p = 1; p <= PAGES; p++) {
     const rows = await waitRows(firstSerial);
+    if (!rows && pages && window.__ddYears) break;   // the site stops paging at some point: keep what was read
     if (!rows) return { ok: false, reason: pages ? 'paging' : 'no-table', page: p, total };
     pages++;
     firstSerial = rows[0][0];
