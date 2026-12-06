@@ -223,7 +223,15 @@ def export_dashboard(state, cfg):
         if l.get("image") and "300//" in l["image"]:
             l["image"] = l["image"].replace("300//", "300/")
     years = state["meta"].get("building_years", {})
+    by_street = {}
+    for k, v in years.items():
+        by_street.setdefault(k.split("|")[0], []).append(v["year"])
     for l in listings.values():
+        l.pop("street_years", None)
+        if not l.get("street_number") and l.get("street"):
+            ys = sorted(by_street.get(norm_street(l["street"]), []))
+            if len(ys) >= 2:   # no house number: the range of buildings on that street, as an estimate
+                l["street_years"] = [ys[0], ys[len(ys) // 2], ys[-1], len(ys)]
         y = years.get(building_key(l.get("street"), l.get("street_number")) or "")
         if y:
             l["building_year"] = y["year"]
