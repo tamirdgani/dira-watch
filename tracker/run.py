@@ -259,6 +259,7 @@ def export_dashboard(state, cfg):
 def norm_street(street):
     s = re.sub(r'["\'׳״.]|רחוב', "", street or "")
     words = [w[1:] if w.startswith("ה") and len(w) > 3 else w for w in re.split(r"[\s\-]+", s) if w]
+    words = [w for w in words if w not in ("אלוף", "שדרות", "שד")] or words   # "האלוף אהרון יריב" = "אהרון יריב"
     return "".join(sorted(words))
 
 
