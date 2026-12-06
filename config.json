@@ -32,7 +32,8 @@
       ],
       "nearby_pages_per_run": 1,
       "delay_jitter": 12,
-      "details_per_run": 2
+      "details_per_run": 2,
+      "collect": "chrome"
     },
     "yad2": {
       "enabled": true,

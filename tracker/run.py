@@ -348,6 +348,10 @@ def main():
     if pruned:
         log(f"area: {pruned} tracked listings are outside the configured area now - removed from tracking")
     any_ok = False
+    mac_sources = [n for n, sc in cfg["sources"].items() if sc.get("enabled") and n in SOURCES and sc.get("collect") != "chrome"]
+    if not mac_sources:
+        log("nothing to fetch from the Mac: every source is collected in Chrome")
+        return 0
     for name, scfg in cfg["sources"].items():
         if not scfg.get("enabled") or name not in SOURCES or scfg.get("collect") == "chrome":
             continue

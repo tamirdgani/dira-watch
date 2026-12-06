@@ -50,7 +50,10 @@
   for (const slug of known.slugs) {
     let pages = 0, prev = null, total = null;
     for (let p = 1; p <= (known.max_pages || 6); p++) {
-      const g = await get('https://www.madlan.co.il/for-sale/' + encodeURIComponent(slug) + (p > 1 ? '?page=' + p : ''));
+      // the first page is the one already open in this tab: read it from the page itself, no extra request
+      const here = p === 1 && !read.length && decodeURIComponent(location.pathname) === '/for-sale/' + slug && !location.search;
+      const hs = here ? ssr(document.documentElement.outerHTML) : null;
+      const g = hs ? { state: hs } : await get('https://www.madlan.co.il/for-sale/' + encodeURIComponent(slug) + (p > 1 ? '?page=' + p : ''));
       if (g.blocked) return { ok: false, reason: 'verification', page: slug + ' p' + p, status: g.blocked };
       if (g.missing) break;
       const res = g.state?.reduxInitialState?.domainData?.searchList?.data?.searchPoiV2 || {};
