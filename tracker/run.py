@@ -4,6 +4,7 @@ Usage:  python -m tracker.run
 """
 import json
 import math
+import re
 import os
 import random
 import sys
@@ -226,6 +227,8 @@ def export_dashboard(state, cfg):
         y = years.get(building_key(l.get("street"), l.get("street_number")) or "")
         if y:
             l["building_year"] = y["year"]
+            if y.get("floors"):
+                l["building_floors"] = y["floors"]
     out = {
         "generated_at": state["meta"].get("last_run"),
         "area_name": cfg["area_name"],
@@ -253,14 +256,19 @@ def export_dashboard(state, cfg):
     export_madlan_known(state, cfg)
 
 
+def norm_street(street):
+    s = re.sub(r'["\'׳״.]|רחוב', "", street or "")
+    words = [w[1:] if w.startswith("ה") and len(w) > 3 else w for w in re.split(r"[\s\-]+", s) if w]
+    return "".join(sorted(words))
+
+
 def building_key(street, number):
-    """Same building across sites: street as dedupe compares it (no spaces/quotes, no leading ה) + house number."""
-    from .dedupe import _street
+    """Same building across sources: street words (any order, no quotes, no leading ה) + house number."""
     try:
-        n = int(str(number).strip().split("-")[0].split("/")[0])
-    except (TypeError, ValueError):
+        n = int(re.match(r"\s*(\d+)", str(number)).group(1))
+    except (TypeError, AttributeError):
         return None
-    st = _street({"street": street})
+    st = norm_street(street)
     return f"{st}|{n}" if st else None
 
 

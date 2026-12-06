@@ -106,7 +106,8 @@
   };
   // construction years: the page lists deals in this building and on the street, each with yearBuilt.
   // Kept for the buildings the tracker still needs (known.needYears), the most common year per building.
-  const normSt = (x) => { const t = String(x || '').replace(/[\s"'׳״\-.]|רחוב/g, ''); return t.startsWith('ה') && t.length > 3 ? t.slice(1) : t; };
+  const normSt = (x) => String(x || '').replace(/["'׳״.]|רחוב/g, '').split(/[\s\-]+/).filter(Boolean)
+    .map((w) => (w.startsWith('ה') && w.length > 3 ? w.slice(1) : w)).sort().join('');
   const need = new Set(known.needYears || []), tally = {};
   const collectYears = (st) => {
     const w = (o) => {

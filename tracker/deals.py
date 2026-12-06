@@ -88,6 +88,21 @@ def main(path):
             state["deals"][d["key"]] = d
             fresh.append(d)
             added += 1
+        ys = got.get("years") or {}
+        if ys:
+            have = state["meta"].setdefault("year_addresses", [])
+            tstate = R.load_json(R.STATE, None)
+            by = tstate["meta"].setdefault("building_years", {})
+            for addr, (year, floors) in ys.items():
+                mnum = re.match(r"^(.*?)\s+(\d+)", addr.strip())
+                k = mnum and R.building_key(mnum.group(1), mnum.group(2))
+                if k and isinstance(year, int) and 1900 < year <= int(ts[:4]) + 5:
+                    by[k] = {"year": year, "floors": floors, "src": "gov", "ts": ts}
+                if addr not in have:
+                    have.append(addr)
+            R.save_json(R.STATE, tstate)
+            R.export_dashboard(tstate, R.load_json(R.CONFIG, None))
+            log(f"[deals] construction year for {len(ys)} buildings")
         state["runs"].append({"ts": ts, "ok": True, "new": 0 if baseline else added, "total_reported": got.get("total")})
         log(f"[deals] {added} deals {'saved as the starting point' if baseline else 'newly reported'}, "
             f"{len(state['deals'])} stored, the site lists {got.get('total')} in the neighbourhood")
@@ -99,7 +114,8 @@ def main(path):
     R.save_json(DASH, {"generated_at": ts, "neighbourhood": "קרית פנחס איילון, חולון",
                        "source_url": "https://www.nadlan.gov.il/?view=neighborhood&id=65210428&page=deals",
                        "runs": state["runs"][-30:], "deals": deals}, compact=True)
-    R.save_json(KNOWN, {"keys": [d["key"] for d in deals[:300]]}, compact=True)
+    R.save_json(KNOWN, {"keys": [d["key"] for d in deals[:300]],
+                        "haveYears": state["meta"].get("year_addresses", [])}, compact=True)
     if status == 0:
         from . import alerts
         alerts.emit(alerts.deal_alerts(fresh, R.load_json(R.CONFIG, {})), log)

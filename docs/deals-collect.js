@@ -5,18 +5,34 @@
 (async () => {
   // 10 deals a page, newest deal date first. Daily: 3 pages. A one-time backfill sets window.__ddUntil
   // ('YYYY-MM-DD') and pages on until the deals are older than that (at most 80 pages).
+  // window.__ddYears = N: a one-time pass over N pages only to learn construction years of buildings.
   const UNTIL = window.__ddUntil || null;
-  const PAGES = UNTIL ? 80 : 3;
+  const PAGES = window.__ddYears || (UNTIL ? 80 : 3);
   const iso = (d) => { const [dd, mm, yy] = (d || '').split('/'); return yy ? `${yy}-${mm}-${dd}` : ''; };
   const KNOWN = 'https://tamirdgani.github.io/dira-watch/deals-known.json';
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
 
-  let known = [], knownOk = true;
+  let known = [], knownOk = true, haveYears = [];
   try {
     const r = await fetch(KNOWN + '?' + Date.now(), { cache: 'no-store' });
-    if (r.ok) known = (await r.json()).keys || []; else knownOk = r.status === 404;
+    if (r.ok) { const k = await r.json(); known = k.keys || []; haveYears = k.haveYears || []; } else knownOk = r.status === 404;
   } catch (e) { knownOk = false; }
+  // construction year and building floors: shown when a deal row is opened (the page already has them; no request)
+  const years = {}, gotYear = new Set(haveYears);
+  const readYears = async () => {
+    for (const tr of [...document.querySelectorAll('table tbody tr')]) {
+      const c = [...tr.querySelectorAll('td')].map((td) => clean(td.innerText));
+      const addr = c[1];
+      if (!(c.length >= 9 && /^\d+$/.test(c[0])) || !addr || !/\d/.test(addr) || gotYear.has(addr)) continue;
+      tr.click();
+      let txt = '';
+      for (let i = 0; i < 10 && !/שנת בנייה/.test(txt); i++) { await sleep(150); txt = clean(tr.nextElementSibling?.innerText); }
+      const m = txt.match(/שנת בנייה.*?קומות\s*(\d{4}|-)?\s*(?:[\d,]+\s*₪|-)?\s*(\d{1,3})?/);
+      if (m && m[1] && m[1] !== '-') { years[addr] = [+m[1], m[2] ? +m[2] : null]; gotYear.add(addr); }
+      if (/שנת בנייה/.test(txt)) { tr.click(); await sleep(80); }   // close it again
+    }
+  };
   const seen = new Set(known);
 
   const readRows = () => [...document.querySelectorAll('table tr')].slice(1)
@@ -39,6 +55,7 @@
     if (!rows) return { ok: false, reason: pages ? 'paging' : 'no-table', page: p, total };
     pages++;
     firstSerial = rows[0][0];
+    await readYears();
     for (const c of rows) {
       // c: serial, address, sqm, date, price, gush-helka-sub, type, rooms, floor, trend
       const price = parseInt((c[4] || '').replace(/[^\d]/g, ''), 10) || null;
@@ -55,5 +72,5 @@
       await sleep(1500 + Math.random() * 1500);
     }
   }
-  return { ok: true, v: 1, at: new Date().toISOString(), total, pages, knownOk, backfill: !!UNTIL, rows: fresh };
+  return { ok: true, v: 1, at: new Date().toISOString(), total, pages, knownOk, backfill: !!UNTIL, rows: window.__ddYears ? [] : fresh, years };
 })();
